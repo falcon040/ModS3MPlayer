@@ -1,0 +1,59 @@
+name: Windows Build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Windows ${{ matrix.platform }}
+    runs-on: windows-2022
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: x86
+            output: Win32
+          - platform: x64
+            output: x64
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v3
+        with:
+          vs-version: '[17.0,18.0)'
+          msbuild-architecture: x64
+
+      - name: Build ModS3MPlayer
+        run: >
+          msbuild ModS3MPlayer.sln
+          /m
+          /t:Rebuild
+          /p:Configuration=Release
+          /p:Platform=${{ matrix.platform }}
+          /verbosity:minimal
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ModS3MPlayer-Windows-${{ matrix.platform }}
+          path: build/${{ matrix.output }}/Release/ModS3MPlayer.exe
+          if-no-files-found: error
+          retention-days: 7
