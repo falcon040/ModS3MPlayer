@@ -1,6 +1,6 @@
 # ModS3MPlayer
 
-**A compact native Windows player for tracker music, chiptunes and classic computer sound formats.**
+**Retro music and chiptune player for Windows – Amiga, C64, Atari, MSX and PC trackers. 14 replay engines, Float32 audio, SoXR, advanced DSP and customizable FLAT-Glass GUI.**
 
 Amiga · Commodore 64 · Atari ST/STE · Atari 8-bit · MSX · Consoles · PC trackers
 
