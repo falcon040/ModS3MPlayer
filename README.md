@@ -204,9 +204,9 @@ The following 32-page technical reference manuals describe replay engines, forma
 | English | [Codec and Format Overview (PDF)](docs/ModS3MPlayer_Reference_EN.pdf) |
 | Deutsch | [Codec- und Formatübersicht (PDF)](docs/ModS3MPlayer_Reference_DE.pdf) |
 
-The PDFs describe the **DSP Suite SoXR Controls Fix** snapshot. The later portable configuration and revised UI themes are documented in the current source tree's [Portable Config update](PORTABLE_CONFIG_UPDATE.md) and [Palette revision](UI_THEME_PALETTE_REVISION.md). The manuals have not been revised for those subsequent UI changes.
+The PDFs describe the **DSP Suite SoXR Controls Fix** snapshot. The later portable configuration and revised UI themes are documented in the current source tree's [Portable Config update](docs/development/PORTABLE_CONFIG_UPDATE.md) and [Palette revision](docs/development/UI_THEME_PALETTE_REVISION.md). The manuals have not been revised for those subsequent UI changes.
 
-Additional development notes in the source tree: [DSP Suite](DSP_SUITE_UPDATE.md), [DSP control ranges](DSP_CONTROLS_RANGE_UPDATE.md), [Float32 audio](AUDIO_FLOAT32_UPDATE.md) and [MikMod integration](MIKMOD_INTEGRATION.md). Older StereoWidener notes are historical only.
+Additional development notes in the source tree: [DSP Suite](docs/development/DSP_SUITE_UPDATE.md), [DSP control ranges](docs/development/DSP_CONTROLS_RANGE_UPDATE.md), [Float32 audio](docs/development/AUDIO_FLOAT32_UPDATE.md) and [MikMod integration](docs/development/MIKMOD_INTEGRATION.md). Older StereoWidener notes are historical only.
 
 ## Build from source
 
