@@ -1,5 +1,7 @@
 # ModS3MPlayer
 
+[![Windows Build](https://github.com/falcon040/ModS3MPlayer/actions/workflows/build.yml/badge.svg)](https://github.com/falcon040/ModS3MPlayer/actions/workflows/build.yml)
+
 **Retro music and chiptune player for Windows – Amiga, C64, Atari, MSX and PC trackers. 14 replay engines, Float32 audio, SoXR, advanced DSP and customizable FLAT-Glass GUI.**
 
 Amiga · Commodore 64 · Atari ST/STE · Atari 8-bit · MSX · Consoles · PC trackers
