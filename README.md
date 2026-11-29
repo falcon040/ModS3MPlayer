@@ -10,6 +10,7 @@
 
 [![Download Windows x64](https://img.shields.io/badge/DOWNLOAD-WINDOWS_x64-238636?style=for-the-badge&logo=windows)](https://github.com/falcon040/ModS3MPlayer/releases/latest/download/ModS3MPlayer-Windows-x64.zip)
 [![Download Windows x86](https://img.shields.io/badge/DOWNLOAD-WINDOWS_x86-0078D4?style=for-the-badge&logo=windows)](https://github.com/falcon040/ModS3MPlayer/releases/latest/download/ModS3MPlayer-Windows-x86.zip)
+[![Example Songs](https://img.shields.io/badge/DOWNLOAD-EXAMPLE_SONGS-8957b5?style=for-the-badge&logo=musicbrainz)](https://github.com/falcon040/ModS3MPlayer/releases/latest/download/ModS3MPlayer-Example-Songs.zip)
 
 **Latest release** | Portable | No installer required
 

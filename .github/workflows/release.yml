@@ -147,6 +147,9 @@ jobs:
             sha256sum ModS3MPlayer-Windows-*.zip > SHA256SUMS-latest.txt
           )
 
+          # Include example music archive
+          cp release-assets/ModS3MPlayer-Example-Songs.zip dist/
+
           cp docs/ModS3MPlayer_Reference_EN.pdf dist/
           cp docs/ModS3MPlayer_Reference_DE.pdf dist/
 
