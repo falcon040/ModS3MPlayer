@@ -94,3 +94,12 @@ Desktop.ini
 # remaining fixtures and embedded resources for redistribution rights separately.
 # In particular keep OpenMPT's build/svn_version and build/vs2022win7 sources.
 # .gitignore is NOT a license audit and does not remove already-tracked files.
+
+# Local release downloads
+/ModS3MPlayer-*.zip
+/ModS3MPlayer_Reference_*.pdf
+/SHA256SUMS*.txt
+
+# Local Git helper scripts
+/gitupdate.sh
+/update_git.sh
