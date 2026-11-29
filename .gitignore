@@ -1,0 +1,96 @@
+# ModS3MPlayer — Visual Studio 2022 / native C and C++
+# Keep .sln, .vcxproj, .vcxproj.filters, sources, licenses, and required resources.
+
+# Visual Studio per-user state, caches, and local settings
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.ipch
+*.ncb
+*.aps
+*.sdf
+*.opensdf
+ipch/
+
+# Project-specific build output (do NOT ignore every directory named build)
+/build/
+/Debug/
+/Release/
+/Win32/
+/x86/
+/x64/
+/obj/
+/bin/
+/third_party/openmpt/build/lib/
+/third_party/openmpt/build/obj/
+/third_party/uade/bin/
+/third_party/uade/obj/
+/third_party/sidplayfp/Debug/
+/third_party/sidplayfp/Release/
+
+# Compiler/linker output anywhere
+*.obj
+*.o
+*.pch
+*.pdb
+*.ipdb
+*.iobj
+*.idb
+*.ilk
+*.exp
+*.tlog
+*.lastbuildstate
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+# Preserve MikMod and any other original COPYING.LIB license texts.
+!**/COPYING.LIB
+!**/copying.lib
+
+# Temporary tooling and test output (keep historical test reports)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/Testing/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake-build-*/
+*.tmp
+*.temp
+*.bak
+*~
+*.dmp
+*.stackdump
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Local release packages and private music libraries
+/ModS3MPlayer_VS2022_*.zip
+/releases/
+/dist/
+/music/
+/downloads/
+/private/
+
+# Unreviewed sample music in the development snapshot.
+# Keep locally; publish only individual files with documented redistribution rights.
+/examples/
+/third_party/uade/Songs/
+
+# Do not globally ignore .bin, .zip, .lha, .mod, .sid, .c or .h files:
+# some are required source resources or synthetic test fixtures. Review all
+# remaining fixtures and embedded resources for redistribution rights separately.
+# In particular keep OpenMPT's build/svn_version and build/vs2022win7 sources.
+# .gitignore is NOT a license audit and does not remove already-tracked files.
