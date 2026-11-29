@@ -137,6 +137,16 @@ jobs:
             )
           done
 
+          # Stable download filenames
+          for ARCH in x86 x64; do
+            cp "dist/ModS3MPlayer-${VERSION}-Windows-${ARCH}.zip" "dist/ModS3MPlayer-Windows-${ARCH}.zip"
+          done
+
+          (
+            cd dist
+            sha256sum ModS3MPlayer-Windows-*.zip > SHA256SUMS-latest.txt
+          )
+
           cp docs/ModS3MPlayer_Reference_EN.pdf dist/
           cp docs/ModS3MPlayer_Reference_DE.pdf dist/
 
@@ -198,7 +208,7 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             dist/*.zip \
             dist/*.pdf \
-            dist/SHA256SUMS.txt \
+            dist/SHA256SUMS*.txt \
             --title "ModS3MPlayer $GITHUB_REF_NAME" \
             --notes-file release-notes.md \
             --verify-tag \

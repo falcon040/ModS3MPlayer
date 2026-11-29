@@ -8,13 +8,13 @@
 [![Release](https://img.shields.io/github/v/release/falcon040/ModS3MPlayer)](https://github.com/falcon040/ModS3MPlayer/releases)
 [![Downloads](https://img.shields.io/github/downloads/falcon040/ModS3MPlayer/total)](https://github.com/falcon040/ModS3MPlayer/releases)
 
-[![Download Windows x64](https://img.shields.io/badge/DOWNLOAD-WINDOWS_x64-238636?style=for-the-badge&logo=windows)](https://github.com/falcon040/ModS3MPlayer/releases/download/v1.3.0/ModS3MPlayer-v1.3.0-Windows-x64.zip)
-[![Download Windows x86](https://img.shields.io/badge/DOWNLOAD-WINDOWS_x86-0078D4?style=for-the-badge&logo=windows)](https://github.com/falcon040/ModS3MPlayer/releases/download/v1.3.0/ModS3MPlayer-v1.3.0-Windows-x86.zip)
+[![Download Windows x64](https://img.shields.io/badge/DOWNLOAD-WINDOWS_x64-238636?style=for-the-badge&logo=windows)](https://github.com/falcon040/ModS3MPlayer/releases/latest/download/ModS3MPlayer-Windows-x64.zip)
+[![Download Windows x86](https://img.shields.io/badge/DOWNLOAD-WINDOWS_x86-0078D4?style=for-the-badge&logo=windows)](https://github.com/falcon040/ModS3MPlayer/releases/latest/download/ModS3MPlayer-Windows-x86.zip)
 
-**Version 1.3.0** | Portable | No installer required
+**Latest release** | Portable | No installer required
 
 [All releases](https://github.com/falcon040/ModS3MPlayer/releases) |
-[SHA256 checksums](https://github.com/falcon040/ModS3MPlayer/releases/download/v1.3.0/SHA256SUMS.txt)
+[SHA256 checksums](https://github.com/falcon040/ModS3MPlayer/releases/latest/download/SHA256SUMS-latest.txt)
 
 Microsoft Visual C++ Runtime (if required):
 [x64](https://aka.ms/vc14/vc_redist.x64.exe) |
