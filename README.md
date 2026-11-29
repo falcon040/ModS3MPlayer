@@ -285,11 +285,44 @@ Once the project is publicly released, reproducible reports and contributions ar
 
 ## License and credits
 
-**The full project is not yet cleared for public source or binary distribution.** GPL-2.0-or-later is the proposed license for original project contributions, subject to adoption by the relevant rights holders and confirmation of compatibility for the combined program. No final license grant for the entire project is implied by this README.
+The original ModS3MPlayer project code is licensed under the **GNU General Public License, version 2 or later (GPL-2.0-or-later)**.
 
-Outstanding checks include the Ootake PSG notice in libvgm, UADE replayers and embedded binary resources, legacy code provenance, compatible GPL versions, LGPL static-linking requirements (including SoXR) and redistribution rights for music, fixtures and artwork. Preserve all upstream notices and supply the required corresponding source and relinking materials when applicable. The earlier [license review draft](docs/license-review-draft.md) is included for reference; its component list predates the current DSP suite and must be updated before release.
+You are free to use, study, modify and redistribute this code in accordance with the terms of the GNU General Public License.
 
-Thanks to the authors and contributors of NSPmod, OpenMPT, UADE/UAE, the internal Amiga replay code, Sidplay, reSID, FastSID/VICE, libsidplayfp/reSIDfp, StSound, AtariAudio/Musashi, Game Music Emu, libvgm, ASAP, libmikmod, SoXR, Audacious EQ and Crystalizer, and Bauer BS2B. This integration does not replace the original authors' copyrights or license terms.
+ModS3MPlayer incorporates several third-party replay engines, emulation cores and audio processing libraries. These components retain their respective original licenses, copyright notices and attribution requirements. Distribution of the combined application is subject to all applicable third-party license terms.
+
+The software is provided without warranty, including any implied warranty of merchantability or fitness for a particular purpose.
+
+### Third-party components and acknowledgements
+
+Special thanks to the original authors and contributors of:
+
+- NSPmod
+- OpenMPT
+- UADE / UAE
+- Internal Amiga replay engines
+- Sidplay
+- reSID
+- FastSID / VICE
+- libsidplayfp / reSIDfp
+- StSound
+- AtariAudio / Musashi
+- Game Music Emu
+- libvgm
+- ASAP
+- libmikmod
+- SoXR
+- Audacious Equalizer and Crystalizer
+- Bauer Stereophonic-to-Binaural (BS2B)
+
+This project would not have been possible without the work of the original developers and the open-source and retro-computing communities.
+
+All original copyright and license notices remain applicable.
+
+Music files, samples and other media are subject to their respective copyright and licensing terms and are not automatically covered by the software license.
+
+For the complete GPL version 2 license text, see:
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
 ---
 
