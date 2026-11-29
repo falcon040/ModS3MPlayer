@@ -1,0 +1,205 @@
+name: Windows Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Release Build ${{ matrix.platform }}
+    runs-on: windows-2022
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: x86
+            output: Win32
+          - platform: x64
+            output: x64
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v3
+        with:
+          vs-version: '[17.0,18.0)'
+          msbuild-architecture: x64
+
+      - name: Build ModS3MPlayer
+        run: >
+          msbuild ModS3MPlayer.sln
+          /m
+          /t:Rebuild
+          /p:Configuration=Release
+          /p:Platform=${{ matrix.platform }}
+          /verbosity:minimal
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-${{ matrix.platform }}
+          path: build/${{ matrix.output }}/Release/ModS3MPlayer.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Create GitHub Release Draft
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Download Windows builds
+        uses: actions/download-artifact@v7
+        with:
+          pattern: release-*
+          path: artifacts
+
+      - name: Create portable packages
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          VERSION="$GITHUB_REF_NAME"
+
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid version tag: $VERSION"
+            exit 1
+          fi
+
+          mkdir -p dist
+
+          cat > README.txt <<'README'
+          ModS3MPlayer
+          Retro Music and Chiptune Player for Windows
+
+          Installation:
+          Extract the ZIP archive and start ModS3MPlayer.exe.
+          No application installer is required.
+
+          Microsoft Visual C++ Runtime:
+          If MSVCP140.dll, VCRUNTIME140.dll or
+          VCRUNTIME140_1.dll is missing, install the
+          appropriate Microsoft Visual C++ Redistributable.
+
+          x64:
+          https://aka.ms/vc14/vc_redist.x64.exe
+
+          x86:
+          https://aka.ms/vc14/vc_redist.x86.exe
+
+          Project and corresponding source code:
+          https://github.com/falcon040/ModS3MPlayer
+
+          Official Windows distribution package.
+          README
+
+          for ARCH in x86 x64; do
+            STAGE="package-$ARCH"
+            mkdir -p "$STAGE/legal"
+
+            cp "artifacts/release-$ARCH/ModS3MPlayer.exe" "$STAGE/"
+            cp README.txt "$STAGE/"
+
+            # Preserve existing license and author notices.
+            shopt -s nocasematch
+
+            while IFS= read -r -d '' FILE; do
+              case "${FILE##*/}" in
+                LICENSE*|COPYING*|COPYRIGHT*|NOTICE*|AUTHORS*|THIRD_PARTY_NOTICES*)
+                  mkdir -p "$STAGE/legal/$(dirname "$FILE")"
+                  cp -- "$FILE" "$STAGE/legal/$FILE"
+                  ;;
+              esac
+            done < <(git ls-files -z)
+
+            shopt -u nocasematch
+
+            (
+              cd "$STAGE"
+              zip -qr "../dist/ModS3MPlayer-${VERSION}-Windows-${ARCH}.zip" .
+            )
+          done
+
+          cp docs/ModS3MPlayer_Reference_EN.pdf dist/
+          cp docs/ModS3MPlayer_Reference_DE.pdf dist/
+
+          (
+            cd dist
+            sha256sum *.zip *.pdf > SHA256SUMS.txt
+          )
+
+      - name: Create release notes
+        shell: bash
+        run: |
+          cat > release-notes.md <<'NOTES'
+          ## ModS3MPlayer
+
+          Retro music and chiptune player for Windows.
+
+          ### Features
+
+          - 14 integrated replay-engine families
+          - Eight native Float32 decoder paths
+          - Blackman FIR and SoXR resampling
+          - 2x, 4x and 8x oversampling
+          - 16-bit PCM and 32-bit Float32 audio output
+          - 10-band equalizer, preamp, Crystalizer and BS2B
+          - FFT spectrum analyzer and waveform visualization
+          - Eight GUI themes including Amiga Workbench
+          - Portable configuration
+          - ZIP and LHA/LZH archive support
+
+          ### Installation
+
+          Download the appropriate Windows ZIP archive,
+          extract it and start ModS3MPlayer.exe.
+
+          If Microsoft Visual C++ runtime DLLs are missing,
+          install the official redistributable:
+
+          - [Windows x64](https://aka.ms/vc14/vc_redist.x64.exe)
+          - [Windows x86](https://aka.ms/vc14/vc_redist.x86.exe)
+
+          ### Documentation
+
+          English and German technical reference manuals
+          are included as separate PDF downloads.
+
+          SHA256 checksums are provided for verification.
+
+          ### Release status
+
+          Runtime testing and third-party
+          redistribution requirements must be reviewed
+          before public publication.
+          NOTES
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/*.zip \
+            dist/*.pdf \
+            dist/SHA256SUMS.txt \
+            --title "ModS3MPlayer $GITHUB_REF_NAME" \
+            --notes-file release-notes.md \
+            --verify-tag \
+            --draft
