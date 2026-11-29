@@ -1,0 +1,12 @@
+/mnt/data/Jade.sap 88200 ASAP and GME: 2s output matches explicitly zero-padded reference PASS
+/mnt/data/Jade.sap 96000 ASAP and GME: 2s output matches explicitly zero-padded reference PASS
+/mnt/data/Jade.sap 176400 ASAP and GME: 2s output matches explicitly zero-padded reference PASS
+/mnt/data/Jade.sap 192000 ASAP and GME: 2s output matches explicitly zero-padded reference PASS
+/mnt/data/Jade.sap 352800 ASAP and GME: 2s output matches explicitly zero-padded reference PASS
+/mnt/data/Jade.sap 384000 ASAP and GME: 2s output matches explicitly zero-padded reference PASS
+/mnt/data/Mental_Age.sap 88200 ASAP and GME: 2s output matches explicitly zero-padded reference PASS
+/mnt/data/Mental_Age.sap 96000 ASAP and GME: 2s output matches explicitly zero-padded reference PASS
+/mnt/data/Mental_Age.sap 176400 ASAP and GME: 2s output matches explicitly zero-padded reference PASS
+/mnt/data/Mental_Age.sap 192000 ASAP and GME: 2s output matches explicitly zero-padded reference PASS
+/mnt/data/Mental_Age.sap 352800 ASAP and GME: 2s output matches explicitly zero-padded reference PASS
+/mnt/data/Mental_Age.sap 384000 ASAP and GME: 2s output matches explicitly zero-padded reference PASS

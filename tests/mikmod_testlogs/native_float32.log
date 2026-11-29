@@ -1,0 +1,6 @@
+88200 Hz: native fractional Float32; 4 active scopes; audio bit-identical with/without scope PASS
+96000 Hz: native fractional Float32; 4 active scopes; audio bit-identical with/without scope PASS
+176400 Hz: native fractional Float32; 4 active scopes; audio bit-identical with/without scope PASS
+192000 Hz: native fractional Float32; 4 active scopes; audio bit-identical with/without scope PASS
+352800 Hz: native fractional Float32; 4 active scopes; audio bit-identical with/without scope PASS
+384000 Hz: native fractional Float32; 4 active scopes; audio bit-identical with/without scope PASS

@@ -1,0 +1,1 @@
+48 SoXR WaveOut short/long stream / exact duration / direct-reference sample cases (effects off/on) OK

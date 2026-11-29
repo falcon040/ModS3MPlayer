@@ -1,0 +1,134 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/uadesmall03
+[  2%] Building C object CMakeFiles/uadeengine.dir/uadecore/newcpu.c.o
+[  4%] Building C object CMakeFiles/uadeengine.dir/uadecore/custom.c.o
+[  9%] Building CXX object CMakeFiles/uaderesgen.dir/tools/uaderesgen.cpp.o
+[  9%] Building C object CMakeFiles/uadeengine.dir/uadecore/memory.c.o
+[ 11%] Building C object CMakeFiles/uadeengine.dir/uadecore/cia.c.o
+[ 13%] Building C object CMakeFiles/uadeengine.dir/uadecore/audio.c.o
+[ 18%] Building C object CMakeFiles/uadeengine.dir/uadecore/missing.c.o
+[ 18%] Building C object CMakeFiles/uadeengine.dir/uadecore/compiler.c.o
+[ 20%] Building C object CMakeFiles/uadeengine.dir/uadecore/sd-sound.c.o
+[ 23%] Building C object CMakeFiles/uadeengine.dir/uadecore/md-support.c.o
+[ 25%] Building C object CMakeFiles/uadeengine.dir/uadecore/fpp.c.o
+[ 27%] Building C object CMakeFiles/uadeengine.dir/uadecore/cfgfile.c.o
+[ 30%] Building C object CMakeFiles/uadeengine.dir/uadecore/debug.c.o
+[ 32%] Building C object CMakeFiles/uadeengine.dir/uadecore/readcpu.c.o
+[ 34%] Building C object CMakeFiles/uadeengine.dir/uadecore/uade.c.o
+[ 37%] Building C object CMakeFiles/uadeengine.dir/uadecore/uadeipc.c.o
+[ 39%] Building C object CMakeFiles/uadeengine.dir/uadecore/uademain.c.o
+[ 41%] Building C object CMakeFiles/uadeengine.dir/uadecore/sinctable.c.o
+[ 44%] Building C object CMakeFiles/uadeengine.dir/uadecore/text_scope.c.o
+[ 46%] Building C object CMakeFiles/uadeengine.dir/common/amifilemagic.c.o
+[ 48%] Building C object CMakeFiles/uadeengine.dir/common/eagleplayer.c.o
+[ 51%] Building C object CMakeFiles/uadeengine.dir/common/effects.c.o
+[ 53%] Building C object CMakeFiles/uadeengine.dir/common/uadeconf.c.o
+[ 55%] Building C object CMakeFiles/uadeengine.dir/common/support.c.o
+[ 58%] Building CXX object CMakeFiles/uaderesgen.dir/tools/resource_lzma_encode.cpp.o
+[ 60%] Building C object CMakeFiles/uadeengine.dir/common/uadecontrol.c.o
+[ 62%] Building C object CMakeFiles/uadeengine.dir/generated/cpudefs.c.o
+[ 65%] Building C object CMakeFiles/uadeengine.dir/generated/cpuemu.c.o
+[ 67%] Building C object CMakeFiles/uadeengine.dir/generated/cpustbl.c.o
+[ 69%] Building C object CMakeFiles/uaderesgen.dir/engine/resource_lzma.c.o
+[ 72%] Building C object CMakeFiles/uadeengine.dir/generated/uade_resources.c.o
+[ 74%] Building C object CMakeFiles/uadeengine.dir/engine/vfs.c.o
+[ 76%] Building C object CMakeFiles/uadeengine.dir/engine/resource_lzma.c.o
+[ 81%] Linking CXX executable uaderesgen
+[ 81%] Building C object CMakeFiles/uadeengine.dir/engine/legacy_support.c.o
+[ 81%] Built target uaderesgen
+[ 83%] Building C object CMakeFiles/uadeengine.dir/engine/uadeengine.c.o
+[ 86%] Building CXX object CMakeFiles/uadeengine.dir/engine/platform.cpp.o
+cc1plus: warning: command-line option '-fgnu89-inline' is valid for C/ObjC but not for C++
+[ 88%] Linking CXX static library libuadeengine.a
+[ 88%] Built target uadeengine
+[ 93%] Building CXX object CMakeFiles/uadeexample.dir/example/main.cpp.o
+[ 93%] Building CXX object CMakeFiles/uadetest.dir/tests/main.cpp.o
+[ 95%] Building CXX object CMakeFiles/uadetest.dir/tests/archive.cpp.o
+[ 97%] Linking CXX executable uadeexample
+[ 97%] Built target uadeexample
+[100%] Linking CXX executable uadetest
+[100%] Built target uadetest
+PASS Archive: 171 files, 162 compressed, 1496016 -> 638623 bytes, 171 compared with source files; CRC, seek, two open handles, invalid and truncated streams
+PASS Create 44100
+PASS Single-instance guard
+PASS Input 4mat - Madness.mod
+PASS RAM load 4mat - Madness.mod
+PASS PCM 4mat - Madness.mod
+PASS Stop 4mat - Madness.mod
+PASS File load 4mat - Madness.mod
+PASS File/RAM PCM identical 4mat - Madness.mod
+PASS Stop disk
+PASS Input Dr.Awesome - Intromusic3.mod
+PASS RAM load Dr.Awesome - Intromusic3.mod
+PASS PCM Dr.Awesome - Intromusic3.mod
+PASS Stop Dr.Awesome - Intromusic3.mod
+PASS File load Dr.Awesome - Intromusic3.mod
+PASS File/RAM PCM identical Dr.Awesome - Intromusic3.mod
+PASS Stop disk
+PASS Input GLOBULUS.HIP
+PASS RAM load GLOBULUS.HIP
+PASS PCM GLOBULUS.HIP
+PASS Stop GLOBULUS.HIP
+PASS File load GLOBULUS.HIP
+PASS File/RAM PCM identical GLOBULUS.HIP
+PASS Stop disk
+PASS Input J.Hippel-Astaroth.FC4
+PASS RAM load J.Hippel-Astaroth.FC4
+PASS PCM J.Hippel-Astaroth.FC4
+PASS Stop J.Hippel-Astaroth.FC4
+PASS File load J.Hippel-Astaroth.FC4
+PASS File/RAM PCM identical J.Hippel-Astaroth.FC4
+PASS Stop disk
+PASS Input auf_wiedersehen_monty.fc3
+PASS RAM load auf_wiedersehen_monty.fc3
+PASS PCM auf_wiedersehen_monty.fc3
+PASS Stop auf_wiedersehen_monty.fc3
+PASS File load auf_wiedersehen_monty.fc3
+PASS File/RAM PCM identical auf_wiedersehen_monty.fc3
+PASS Stop disk
+PASS Input rings_of_medusa.hp
+PASS RAM load rings_of_medusa.hp
+PASS PCM rings_of_medusa.hp
+PASS Stop rings_of_medusa.hp
+PASS File load rings_of_medusa.hp
+PASS File/RAM PCM identical rings_of_medusa.hp
+PASS Stop disk
+PASS S3M explicitly unsupported by bundled player table
+PASS Stop after rejection
+PASS Reference load
+PASS Reset song
+PASS Reset deterministic PCM
+PASS Stop reference
+PASS Hippel load for subsong
+PASS Hippel subsong range
+PASS Subsong selection
+PASS Subsong reported
+PASS Subsong PCM
+PASS Invalid format handled
+PASS Null buffer handled
+PASS 128 randomized unknown-format buffers rejected
+PASS Repeated load/render/stop: 100
+uadecore: No more songs to play.
+PASS Destroy/recreate at 48000: 1
+uadecore: No more input. Exiting succesfully.
+PASS Destroy/recreate at 48000: 2
+uadecore: No more input. Exiting succesfully.
+PASS Destroy/recreate at 48000: 3
+uadecore: No more input. Exiting succesfully.
+Errors: 0

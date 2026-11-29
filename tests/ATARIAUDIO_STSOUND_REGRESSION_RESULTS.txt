@@ -1,0 +1,6 @@
+test3b.ym YM3b frames=17 hz=50
+test5_0.ym YM5 frames=17 hz=59
+test5_1.ym YM5 frames=17 hz=59
+test6_0.ym YM6 frames=17 hz=59
+test6_1.ym YM6 frames=17 hz=59
+ym_archive.lha YM3b frames=17 hz=50

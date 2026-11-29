@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Core"><UniqueIdentifier>{407E8B88-CA70-5297-B9E6-C277B95AEE2A}</UniqueIdentifier></Filter>
+    <Filter Include="Common"><UniqueIdentifier>{71EA491D-429A-572C-BF6E-C757C49C8B2E}</UniqueIdentifier></Filter>
+    <Filter Include="Generated"><UniqueIdentifier>{8BB7B263-766A-582F-8B61-ADAC6040524D}</UniqueIdentifier></Filter>
+    <Filter Include="Engine"><UniqueIdentifier>{77DDAE0E-0181-5D1E-9451-5928F98C8536}</UniqueIdentifier></Filter>
+    <Filter Include="Headers"><UniqueIdentifier>{3BB31A49-C775-5023-B301-AE63F91C1632}</UniqueIdentifier></Filter>
+    <Filter Include="Tools"><UniqueIdentifier>{6A3EB6DB-3F44-5905-ACBE-0089CF8EBBEA}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files"><UniqueIdentifier>{E46061F8-B56C-5AE6-80AD-4989E20D0A4D}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(UADE_ROOT)uadecore\build68k.c"><Filter>Tools</Filter></ClCompile>
+  </ItemGroup>
+</Project>

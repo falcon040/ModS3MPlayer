@@ -1,0 +1,5 @@
+/tmp/atorig/AtariAudio-1.31/example/AtariAudio2Wav/musics/Avenger.sndh subsongs=1 253.44 s
+/tmp/atorig/AtariAudio-1.31/example/AtariAudio2Wav/musics/Blink.sndh subsongs=1 199.46 s
+/tmp/atorig/AtariAudio-1.31/example/AtariAudio2Wav/musics/Enchanted_Land.sndh subsongs=11 232.96 291.84 378.24 256.18 276.48 318.08 51.2 61.44 56.74 5.78 107.52 s
+/tmp/atorig/AtariAudio-1.31/example/AtariAudio2Wav/musics/The_Final_BitchSlap.sndh subsongs=1 244 s
+/tmp/atorig/AtariAudio-1.31/example/AtariAudio2Wav/musics/BLITZWAV.SND subsongs=1 0 s

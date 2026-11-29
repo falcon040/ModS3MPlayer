@@ -1,0 +1,1 @@
+Real adapter: 18 playback/cancellation cases, file and RAM, 3 scopes, legacy switching OK

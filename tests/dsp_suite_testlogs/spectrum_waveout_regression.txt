@@ -1,0 +1,1 @@
+12 configurations: final output samples at playback cursor, mix/gain/quantization, pause/resume, stop and track change OK

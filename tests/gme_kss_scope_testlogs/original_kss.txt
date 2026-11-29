@@ -1,0 +1,18 @@
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss voices=8 warning=FM sound not supported
+sec 0 peak=0 warning=(null)
+sec 1 peak=0 warning=(null)
+sec 2 peak=0 warning=(null)
+sec 3 peak=0 warning=(null)
+sec 4 peak=0 warning=(null)
+sec 5 peak=0 warning=(null)
+sec 6 peak=0 warning=(null)
+sec 7 peak=0 warning=(null)
+/mnt/data/Dandan - Xtazy intro part1.kss voices=8 warning=FM sound not supported
+sec 0 peak=0 warning=(null)
+sec 1 peak=0 warning=(null)
+sec 2 peak=0 warning=(null)
+sec 3 peak=0 warning=(null)
+sec 4 peak=0 warning=(null)
+sec 5 peak=0 warning=(null)
+sec 6 peak=0 warning=(null)
+sec 7 peak=0 warning=(null)

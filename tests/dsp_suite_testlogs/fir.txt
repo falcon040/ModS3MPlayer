@@ -1,0 +1,1 @@
+12 float FIR combinations; sub-LSB precision, split-block equivalence, normalization, tracker staging and UADE Ultra cap OK

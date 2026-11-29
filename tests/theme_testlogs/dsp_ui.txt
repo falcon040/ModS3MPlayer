@@ -1,0 +1,1 @@
+123 DSP menu handler checks OK (50/70/100% scale)

@@ -1,0 +1,6 @@
+Microwire shift / busy / 128-cycle completion PASS
+8-byte DMA FIFO / RAM mutation / drain PASS
+MFP pending / mask / priority / software EOI / vector PASS
+Blitter smudge PASS
+68000 timed PSG pulse (22 samples) PASS
+6 STF/PWM filter-response comparisons PASS

@@ -1,0 +1,31 @@
+7 prescalers: exact deadlines, zero=256 and split clock equivalence PASS
+Free-running counter / IER / IMR PASS
+88200 Hz: 614 real 68000 IRQ calls PASS
+96000 Hz: 614 real 68000 IRQ calls PASS
+176400 Hz: 614 real 68000 IRQ calls PASS
+192000 Hz: 614 real 68000 IRQ calls PASS
+352800 Hz: 614 real 68000 IRQ calls PASS
+384000 Hz: 614 real 68000 IRQ calls PASS
+Microwire shift / busy / 128-cycle completion PASS
+8-byte DMA FIFO / RAM mutation / drain PASS
+MFP pending / mask / priority / software EOI / vector PASS
+Blitter smudge PASS
+68000 timed PSG pulse (22 samples) PASS
+6 STF/PWM filter-response comparisons PASS
+Intensity 88200 Hz peak=27686 rails=0 stereo=1
+Intensity 96000 Hz peak=27687 rails=0 stereo=1
+Intensity 176400 Hz peak=27692 rails=0 stereo=1
+Intensity 192000 Hz peak=27694 rails=0 stereo=1
+Intensity 352800 Hz peak=27709 rails=0 stereo=1
+Intensity 384000 Hz peak=27709 rails=0 stereo=1
+Lethal Xcess 88200 Hz peak=4421 rails=0 stereo=1
+Lethal Xcess 96000 Hz peak=4421 rails=0 stereo=1
+Lethal Xcess 176400 Hz peak=4422 rails=0 stereo=1
+Lethal Xcess 192000 Hz peak=4422 rails=0 stereo=1
+Lethal Xcess 352800 Hz peak=4423 rails=0 stereo=1
+Lethal Xcess 384000 Hz peak=4423 rails=0 stereo=1
+24 YM ABC direction tests PASS
+4 LMC control and tone-response matrices PASS
+24 YM4 stereo/mono and 6 sinus SID rendering tests PASS
+6 SNDH duration/unknown tests PASS
+10000 deterministic malformed-input mutations PASS; accepted=3017, YM renders=1059

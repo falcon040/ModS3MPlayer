@@ -1,0 +1,24 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/uadebuild
+[  2%] Building CXX object CMakeFiles/uaderesgen.dir/tools/uaderesgen.cpp.o
+[  5%] Building C object CMakeFiles/uadeengine.dir/uadecore/uade.c.o
+[  7%] Building C object CMakeFiles/uadeengine.dir/engine/legacy_support.c.o
+[ 10%] Building C object CMakeFiles/uadeengine.dir/engine/uadeengine.c.o
+[ 12%] Linking CXX static library libuadeengine.a
+[ 87%] Built target uadeengine
+[ 89%] Building CXX object CMakeFiles/uadeexample.dir/example/main.cpp.o
+[ 92%] Linking CXX executable uadetest
+[ 94%] Built target uadetest
+[ 97%] Linking CXX executable uaderesgen
+[ 97%] Built target uaderesgen
+[100%] Linking CXX executable uadeexample
+[100%] Built target uadeexample
+[  5%] Built target uaderesgen
+[  7%] Building C object CMakeFiles/uadeengine.dir/generated/uade_resources.c.o
+[ 10%] Linking CXX static library libuadeengine.a
+[ 89%] Built target uadeengine
+[ 94%] Linking CXX executable uadetest
+[ 94%] Linking CXX executable uadeexample
+[ 97%] Built target uadetest
+[100%] Built target uadeexample

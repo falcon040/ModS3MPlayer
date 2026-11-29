@@ -1,0 +1,11 @@
+4mat - Madness.mod: Song length: 06:47.182 (17956732 frames); 1 s WAV matches Fix04 byte for byte
+Dr.Awesome - Intromusic3.mod: Song length: 01:02.845 (2771452 frames); 1 s WAV matches Fix04 byte for byte
+GLOBULUS.HIP: Song length: 05:53.363 (15583297 frames); 1 s WAV matches Fix04 byte for byte
+J.Hippel-Astaroth.FC4: Song length: 06:33.674 (17361029 frames); 1 s WAV matches Fix04 byte for byte
+auf_wiedersehen_monty.fc3: Song length: 02:16.387 (6014647 frames); 1 s WAV matches Fix04 byte for byte
+rings_of_medusa.hp: Song length: 05:59.076 (15835236 frames); 1 s WAV matches Fix04 byte for byte
+Memory input scan and reset: 1 s WAV identical to file input
+Cooperative SIGINT during render: exit 0, valid WAV, 538624 frames
+Repeat/once: 2771452-frame reference repeated bit-identically in 5733000-frame output (2 full cycles and partial third).
+Scan capped to 1 s: unknown length as expected.
+GCC/Linux, linked against unchanged Fix03 release library also used by Fix04. No MSVC or real WaveOut test.

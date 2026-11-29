@@ -1,0 +1,9 @@
+Standalone LHA and ZIP->LHA / ZIP pair import, default/manual codec, FC distinction and missing sidecar: PASS
+12 imported RAM tracks rendered with mock sink: PASS
+ZIP Stored/Deflate -> LHA LH0/4/5/6/7; real MOD bytes, mixed members, companion isolation, malformed CRC, limits OK
+Standalone LHA and ZIP->LHA, 5 extra tracker fixtures: identical bytes PASS
+Playlist navigation: all assertions passed (reverse skips, wrap, repeat, stop, reset, forward, empty, 5000 entries)
+Codec priority regression passed.
+180 codec/settings combinations; live values, idle and failed endpoint OK; 36 additional SidplayFP chip-count configurations
+12 float FIR combinations; sub-LSB precision, split-block equivalence, normalization, tracker staging and UADE Ultra cap OK
+12 output configurations; float precision, mix/gain, clip, frame cursor and rejected-format recovery OK

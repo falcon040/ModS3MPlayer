@@ -1,0 +1,4 @@
+12 seconds of 1.sap, 44.1 kHz output; raw stereo Float32 after the common FIR, before crossfeed and listening-test level normalization. Compared with the previous experimental C (channel-3 paired writes, unchanged DC filter). All samples equal in each configuration (cmp).
+2x: 042a7f2fe54b68abff1bcffc5dfcb9806954adf047847d6b7048ef34099c6338
+4x: 537c72099d60fbe26ba6d230a2e1e6dd1be206d5252f8544e4447a325427e47f
+8x: 3e1aae671bfbe7311f8533f3a443115e13a131aab9affc6b835ece215b9d7b7d

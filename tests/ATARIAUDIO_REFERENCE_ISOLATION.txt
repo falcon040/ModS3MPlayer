@@ -1,0 +1,6 @@
+Intensity_200hz weighted RMS difference (PCM16 counts) 174.482 correlation 0.99838796
+Intensity_200hz clock RMS difference (PCM16 counts) 3419.461 correlation 0.35641567
+Intensity_200hz current RMS difference (PCM16 counts) 4381.645 correlation -0.02700669
+Thunderdome weighted RMS difference (PCM16 counts) 772.502 correlation 0.98921186
+Thunderdome clock RMS difference (PCM16 counts) 5899.967 correlation 0.38394883
+Thunderdome current RMS difference (PCM16 counts) 5928.557 correlation 0.37298167

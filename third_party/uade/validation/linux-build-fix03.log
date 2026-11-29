@@ -1,0 +1,68 @@
+[  9%] Building C object CMakeFiles/uaderesgen.dir/engine/resource_lzma.c.o
+[  9%] Building CXX object CMakeFiles/uaderesgen.dir/tools/resource_lzma_encode.cpp.o
+[  9%] Building CXX object CMakeFiles/uaderesgen.dir/tools/uaderesgen.cpp.o
+[  9%] Building C object CMakeFiles/uadeengine.dir/uadecore/newcpu.c.o
+[ 11%] Building C object CMakeFiles/uadeengine.dir/uadecore/memory.c.o
+[ 14%] Building C object CMakeFiles/uadeengine.dir/uadecore/custom.c.o
+[ 16%] Building C object CMakeFiles/uadeengine.dir/uadecore/cia.c.o
+[ 19%] Building C object CMakeFiles/uadeengine.dir/uadecore/audio.c.o
+[ 21%] Building C object CMakeFiles/uadeengine.dir/uadecore/compiler.c.o
+[ 23%] Building C object CMakeFiles/uadeengine.dir/uadecore/missing.c.o
+[ 26%] Building C object CMakeFiles/uadeengine.dir/uadecore/sd-sound.c.o
+[ 28%] Building C object CMakeFiles/uadeengine.dir/uadecore/md-support.c.o
+[ 30%] Building C object CMakeFiles/uadeengine.dir/uadecore/cfgfile.c.o
+[ 33%] Building C object CMakeFiles/uadeengine.dir/uadecore/fpp.c.o
+[ 35%] Building C object CMakeFiles/uadeengine.dir/uadecore/debug.c.o
+[ 38%] Building C object CMakeFiles/uadeengine.dir/uadecore/readcpu.c.o
+[ 40%] Building C object CMakeFiles/uadeengine.dir/uadecore/uade.c.o
+[ 42%] Linking CXX executable uaderesgen
+[ 42%] Built target uaderesgen
+[ 45%] Building C object CMakeFiles/uadeengine.dir/uadecore/uadeipc.c.o
+[ 47%] Building C object CMakeFiles/uadeengine.dir/uadecore/uademain.c.o
+[ 50%] Building C object CMakeFiles/uadeengine.dir/uadecore/sinctable.c.o
+[ 52%] Building C object CMakeFiles/uadeengine.dir/uadecore/text_scope.c.o
+[ 54%] Building C object CMakeFiles/uadeengine.dir/common/amifilemagic.c.o
+[ 57%] Building C object CMakeFiles/uadeengine.dir/common/eagleplayer.c.o
+[ 59%] Building C object CMakeFiles/uadeengine.dir/common/effects.c.o
+[ 61%] Building C object CMakeFiles/uadeengine.dir/common/uadeconf.c.o
+[ 64%] Building C object CMakeFiles/uadeengine.dir/common/support.c.o
+[ 66%] Building C object CMakeFiles/uadeengine.dir/common/uadecontrol.c.o
+[ 69%] Building C object CMakeFiles/uadeengine.dir/generated/cpuemu.c.o
+[ 71%] Building C object CMakeFiles/uadeengine.dir/generated/cpudefs.c.o
+[ 73%] Building C object CMakeFiles/uadeengine.dir/generated/cpustbl.c.o
+[ 76%] Building C object CMakeFiles/uadeengine.dir/generated/uade_resources.c.o
+[ 78%] Building C object CMakeFiles/uadeengine.dir/engine/vfs.c.o
+[ 80%] Building C object CMakeFiles/uadeengine.dir/engine/resource_lzma.c.o
+[ 83%] Building C object CMakeFiles/uadeengine.dir/engine/legacy_support.c.o
+[ 85%] Building C object CMakeFiles/uadeengine.dir/engine/uadeengine.c.o
+[ 88%] Building CXX object CMakeFiles/uadeengine.dir/engine/platform.cpp.o
+cc1plus: warning: command-line option '-fgnu89-inline' is valid for C/ObjC but not for C++
+[  2%] Building C object CMakeFiles/uaderesgen.dir/engine/resource_lzma.c.o
+[  4%] Building CXX object CMakeFiles/uaderesgen.dir/tools/resource_lzma_encode.cpp.o
+[  6%] Building C object CMakeFiles/uadeengine.dir/generated/cpuemu.c.o
+[  9%] Building C object CMakeFiles/uadeengine.dir/engine/resource_lzma.c.o
+[ 11%] Linking CXX executable uaderesgen
+[ 13%] Built target uaderesgen
+[ 16%] Linking CXX static library libuadeengine.a
+[ 88%] Built target uadeengine
+[ 90%] Building CXX object CMakeFiles/uadetest.dir/tests/archive.cpp.o
+[ 93%] Building CXX object CMakeFiles/uadeexample.dir/example/main.cpp.o
+[ 95%] Building CXX object CMakeFiles/uadetest.dir/tests/main.cpp.o
+[ 97%] Linking CXX executable uadeexample
+[ 97%] Built target uadeexample
+[100%] Linking CXX executable uadetest
+[100%] Built target uadetest
+Linking CXX static library libuadeengine.a
+Built target uadeengine
+Linking CXX executable uadeexample
+Linking CXX executable uadetest
+Built target uadeexample
+Built target uadetest
+[  2%] Building CXX object CMakeFiles/uaderesgen.dir/tools/uaderesgen.cpp.o
+[ 81%] Built target uadeengine
+[ 83%] Building CXX object CMakeFiles/uadetest.dir/tests/archive.cpp.o
+[ 88%] Built target uadeexample
+[ 90%] Linking CXX executable uadetest
+[ 93%] Built target uadetest
+[ 95%] Linking CXX executable uaderesgen
+[100%] Built target uaderesgen

@@ -1,0 +1,57 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "ModS3MPlayer", "ModS3MPlayer.vcxproj", "{A40E2D99-A3C2-42D7-9425-F266DB6E2180}"
+EndProject
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "libopenmpt-mod-s3m", "third_party\openmpt\build\vs2022win7\libopenmpt-mod-s3m.vcxproj", "{25560ABD-41FC-444C-9E71-F8502BC7EE96}"
+EndProject
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "uadeengine", "third_party\uade\uadeengine.vcxproj", "{3AB73465-37B9-5F16-85D1-A6498BE25168}"
+EndProject
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "sidplayfp", "third_party\sidplayfp\sidplayfp.vcxproj", "{D797C3A1-4014-4D53-AB28-CFDC2D164212}"
+EndProject
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|x64 = Debug|x64
+        Release|x64 = Release|x64
+        Debug|x86 = Debug|x86
+        Release|x86 = Release|x86
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+        {D797C3A1-4014-4D53-AB28-CFDC2D164212}.Debug|x64.ActiveCfg = Debug|x64
+        {D797C3A1-4014-4D53-AB28-CFDC2D164212}.Debug|x64.Build.0 = Debug|x64
+        {D797C3A1-4014-4D53-AB28-CFDC2D164212}.Debug|x86.ActiveCfg = Debug|Win32
+        {D797C3A1-4014-4D53-AB28-CFDC2D164212}.Debug|x86.Build.0 = Debug|Win32
+        {D797C3A1-4014-4D53-AB28-CFDC2D164212}.Release|x64.ActiveCfg = Release|x64
+        {D797C3A1-4014-4D53-AB28-CFDC2D164212}.Release|x64.Build.0 = Release|x64
+        {D797C3A1-4014-4D53-AB28-CFDC2D164212}.Release|x86.ActiveCfg = Release|Win32
+        {D797C3A1-4014-4D53-AB28-CFDC2D164212}.Release|x86.Build.0 = Release|Win32
+        {3AB73465-37B9-5F16-85D1-A6498BE25168}.Debug|x64.ActiveCfg = Debug|x64
+        {3AB73465-37B9-5F16-85D1-A6498BE25168}.Debug|x64.Build.0 = Debug|x64
+        {3AB73465-37B9-5F16-85D1-A6498BE25168}.Debug|x86.ActiveCfg = Debug|Win32
+        {3AB73465-37B9-5F16-85D1-A6498BE25168}.Debug|x86.Build.0 = Debug|Win32
+        {3AB73465-37B9-5F16-85D1-A6498BE25168}.Release|x64.ActiveCfg = Release|x64
+        {3AB73465-37B9-5F16-85D1-A6498BE25168}.Release|x64.Build.0 = Release|x64
+        {3AB73465-37B9-5F16-85D1-A6498BE25168}.Release|x86.ActiveCfg = Release|Win32
+        {3AB73465-37B9-5F16-85D1-A6498BE25168}.Release|x86.Build.0 = Release|Win32
+        {A40E2D99-A3C2-42D7-9425-F266DB6E2180}.Debug|x64.ActiveCfg = Debug|x64
+        {A40E2D99-A3C2-42D7-9425-F266DB6E2180}.Debug|x64.Build.0 = Debug|x64
+        {A40E2D99-A3C2-42D7-9425-F266DB6E2180}.Release|x64.ActiveCfg = Release|x64
+        {A40E2D99-A3C2-42D7-9425-F266DB6E2180}.Release|x64.Build.0 = Release|x64
+        {A40E2D99-A3C2-42D7-9425-F266DB6E2180}.Debug|x86.ActiveCfg = Debug|Win32
+        {A40E2D99-A3C2-42D7-9425-F266DB6E2180}.Debug|x86.Build.0 = Debug|Win32
+        {A40E2D99-A3C2-42D7-9425-F266DB6E2180}.Release|x86.ActiveCfg = Release|Win32
+        {A40E2D99-A3C2-42D7-9425-F266DB6E2180}.Release|x86.Build.0 = Release|Win32
+        {25560ABD-41FC-444C-9E71-F8502BC7EE96}.Debug|x64.ActiveCfg = Debug|x64
+        {25560ABD-41FC-444C-9E71-F8502BC7EE96}.Debug|x64.Build.0 = Debug|x64
+        {25560ABD-41FC-444C-9E71-F8502BC7EE96}.Release|x64.ActiveCfg = Release|x64
+        {25560ABD-41FC-444C-9E71-F8502BC7EE96}.Release|x64.Build.0 = Release|x64
+        {25560ABD-41FC-444C-9E71-F8502BC7EE96}.Debug|x86.ActiveCfg = Debug|Win32
+        {25560ABD-41FC-444C-9E71-F8502BC7EE96}.Debug|x86.Build.0 = Debug|Win32
+        {25560ABD-41FC-444C-9E71-F8502BC7EE96}.Release|x86.ActiveCfg = Release|Win32
+        {25560ABD-41FC-444C-9E71-F8502BC7EE96}.Release|x86.Build.0 = Release|Win32
+    EndGlobalSection
+    GlobalSection(SolutionProperties) = preSolution
+        HideSolutionNode = FALSE
+    EndGlobalSection
+EndGlobal

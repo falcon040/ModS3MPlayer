@@ -1,0 +1,44 @@
+[  5%] Building C object CMakeFiles/uadeengine.dir/uadecore/custom.c.o
+[  2%] Building C object CMakeFiles/uadeengine.dir/uadecore/newcpu.c.o
+[  7%] Building C object CMakeFiles/uadeengine.dir/uadecore/cia.c.o
+[ 10%] Building C object CMakeFiles/uadeengine.dir/uadecore/memory.c.o
+[ 12%] Building C object CMakeFiles/uadeengine.dir/uadecore/audio.c.o
+[ 15%] Building CXX object CMakeFiles/uaderesgen.dir/tools/uaderesgen.cpp.o
+[ 17%] Building C object CMakeFiles/uadeengine.dir/uadecore/compiler.c.o
+[ 20%] Building C object CMakeFiles/uadeengine.dir/uadecore/missing.c.o
+[ 23%] Building C object CMakeFiles/uadeengine.dir/uadecore/sd-sound.c.o
+[ 25%] Building C object CMakeFiles/uadeengine.dir/uadecore/md-support.c.o
+[ 28%] Building C object CMakeFiles/uadeengine.dir/uadecore/cfgfile.c.o
+[ 30%] Building C object CMakeFiles/uadeengine.dir/uadecore/fpp.c.o
+[ 33%] Building C object CMakeFiles/uadeengine.dir/uadecore/debug.c.o
+[ 35%] Building C object CMakeFiles/uadeengine.dir/uadecore/uade.c.o
+[ 38%] Building C object CMakeFiles/uadeengine.dir/uadecore/readcpu.c.o
+[ 41%] Building C object CMakeFiles/uadeengine.dir/uadecore/uadeipc.c.o
+[ 43%] Building C object CMakeFiles/uadeengine.dir/uadecore/uademain.c.o
+[ 46%] Building C object CMakeFiles/uadeengine.dir/uadecore/sinctable.c.o
+[ 48%] Building C object CMakeFiles/uadeengine.dir/uadecore/text_scope.c.o
+[ 51%] Building C object CMakeFiles/uadeengine.dir/common/amifilemagic.c.o
+[ 53%] Building C object CMakeFiles/uadeengine.dir/common/eagleplayer.c.o
+[ 56%] Building C object CMakeFiles/uadeengine.dir/common/effects.c.o
+[ 58%] Building C object CMakeFiles/uadeengine.dir/common/uadeconf.c.o
+[ 61%] Building C object CMakeFiles/uadeengine.dir/common/support.c.o
+[ 64%] Building C object CMakeFiles/uadeengine.dir/common/uadecontrol.c.o
+[ 66%] Building C object CMakeFiles/uadeengine.dir/generated/cpudefs.c.o
+[ 69%] Building C object CMakeFiles/uadeengine.dir/generated/cpuemu.c.o
+[ 71%] Building C object CMakeFiles/uadeengine.dir/generated/cpustbl.c.o
+[ 74%] Building C object CMakeFiles/uadeengine.dir/generated/uade_resources.c.o
+[ 76%] Building C object CMakeFiles/uadeengine.dir/engine/vfs.c.o
+[ 79%] Building C object CMakeFiles/uadeengine.dir/engine/legacy_support.c.o
+[ 82%] Building C object CMakeFiles/uadeengine.dir/engine/uadeengine.c.o
+[ 84%] Building CXX object CMakeFiles/uadeengine.dir/engine/platform.cpp.o
+cc1plus: warning: command-line option '-fgnu89-inline' is valid for C/ObjC but not for C++
+[ 87%] Linking CXX executable uaderesgen
+[ 87%] Built target uaderesgen
+[ 89%] Linking CXX static library libuadeengine.a
+[ 89%] Built target uadeengine
+[ 94%] Building CXX object CMakeFiles/uadetest.dir/tests/main.cpp.o
+[ 94%] Building CXX object CMakeFiles/uadeexample.dir/example/main.cpp.o
+[ 97%] Linking CXX executable uadeexample
+[ 97%] Built target uadeexample
+[100%] Linking CXX executable uadetest
+[100%] Built target uadetest

@@ -1,0 +1,1089 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <ItemGroup>
+    <Filter Include="Player-Code">
+      <UniqueIdentifier>{DD653DBF-119B-405F-9B1B-C1AC1708CD8C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="libnspmod-Port">
+      <UniqueIdentifier>{58CC7B2C-1818-462F-B341-DF88C963F9F7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header">
+      <UniqueIdentifier>{064886EF-1591-4811-A3C5-17F9C4A48C76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Beispiele">
+      <UniqueIdentifier>{B3632D0D-287C-4D81-99C5-CAB3458050CC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TFMX/LHA-Verarbeitung">
+      <UniqueIdentifier>{0D733749-8A52-40A3-86BA-A1B4DFA9E671}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SID-Emulator">
+      <UniqueIdentifier>{F6FBDAD4-F5DB-4B99-BCF8-DF3D7E61065A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="libtfmxaudiodecoder">
+      <UniqueIdentifier>{B049BDA4-9490-4463-82AE-7EAC78373A4A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Ressourcen">
+      <UniqueIdentifier>{116EBD39-A9D1-423B-84D5-C92F44179DF6}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\instrument_names.cpp">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mod_validation.cpp">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="src\s3m_validation.cpp">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="src\tfmx_archive.cpp">
+      <Filter>TFMX/LHA-Verarbeitung</Filter>
+    </ClCompile>
+    <ClCompile Include="src\tfmx_lha.cpp">
+      <Filter>TFMX/LHA-Verarbeitung</Filter>
+    </ClCompile>
+    <ClCompile Include="src\tfmx_engine.cpp">
+      <Filter>TFMX/LHA-Verarbeitung</Filter>
+    </ClCompile>
+    <ClCompile Include="src\zip_memory.cpp">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="src\main.cpp">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libsoxr\soxr.c">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libsoxr\data-io.c">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libsoxr\dbesi0.c">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libsoxr\filter.c">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libsoxr\fft4g64.c">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libsoxr\cr.c">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\libsoxr\cr64.c">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="src\player_engine.cpp">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="src\audio_waveout.cpp">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="nsp\dacio_win.c">
+      <Filter>libnspmod-Port</Filter>
+    </ClCompile>
+    <ClCompile Include="nsp\hirev.c">
+      <Filter>libnspmod-Port</Filter>
+    </ClCompile>
+    <ClCompile Include="nsp\inst.c">
+      <Filter>libnspmod-Port</Filter>
+    </ClCompile>
+    <ClCompile Include="nsp\magic.c">
+      <Filter>libnspmod-Port</Filter>
+    </ClCompile>
+    <ClCompile Include="nsp\mem.c">
+      <Filter>libnspmod-Port</Filter>
+    </ClCompile>
+    <ClCompile Include="nsp\play-mod.c">
+      <Filter>libnspmod-Port</Filter>
+    </ClCompile>
+    <ClCompile Include="nsp\play-s3m.c">
+      <Filter>libnspmod-Port</Filter>
+    </ClCompile>
+    <ClCompile Include="nsp\playnote.c">
+      <Filter>libnspmod-Port</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sid_engine.cpp">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\6510_.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\6581_.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\eeconfig.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\envelope.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\fformat_.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\info_.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\mixing.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\mus_.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\player.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\pp_.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\psid_.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\samples.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\sid_.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="sid\sidtune.cpp">
+      <Filter>SID-Emulator</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\CRCLight.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Chris\ByChecksum.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Chris\DNS\DNSDecoder.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Chris\Macro.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Chris\MergedFiles.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Chris\Modulation.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Chris\Pattern.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Chris\SamplesFile.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Chris\Sequencer.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Chris\Songs.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Chris\TFMXDecoder.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Decoder.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\DecoderProxy.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Dump.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Filter.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\Analyze.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\COSO.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\Envelope.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\FC.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\HippelDecoder.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\Instrument.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\MCMD.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\ModPack.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\Portamento.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\Probe.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\SMOD.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\SampleSets.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\TFMX.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\TFMX7V.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\TraitsByChecksum.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\Jochen\Vibrato.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\LamePaulaMixer.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\LamePaulaVoice.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\PaulaVoice.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="fc\tfmxaudiodecoder.cpp">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClCompile>
+    <ClCompile Include="src\fc_engine.cpp">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+    <ClCompile Include="src\uade_codec.cpp" />
+    <ClCompile Include="src\openmpt_codec.cpp">
+      <Filter>Player-Code</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\mod_validation.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="src\s3m_validation.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="src\instrument_names.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="src\spectrum_analyzer.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui_theme.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\player_config.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\spectrum_colors.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\audio_waveout.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\audio_dsp.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\soxr_stream.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\stereo_mono_mix.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\pcm_volume.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\audio_info_model.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\audio_settings.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="include\voice_scope_mapping.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\configurable_downsampler.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\amiga_oversampling.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sid_memory_compat.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="src\sid_oversampling.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\track_display_info.h" />
+    <ClInclude Include="src\playlist_popup_model.h"><Filter>Player-Code</Filter></ClInclude>
+    <ClInclude Include="src\playlist_navigation.h"><Filter>Player-Code</Filter></ClInclude>
+    <ClInclude Include="src\tracker_oversampling.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="src\archive_playlist.h" />
+    <ClInclude Include="src\tfmx_lha.h" />
+    <ClInclude Include="src\zip_memory.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="src\player_engine.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="include\dacio.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="include\defs.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="include\hirev.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="include\inst.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="include\magic.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="include\mem.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="include\nspmod.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="include\play-mod.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="include\play-s3m.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="include\playnote.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sid_engine.h">
+      <Filter>Player-Code</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\6510_.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\compconf.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\eeconfig.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\emucfg.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\enve_dl.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\envelope.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\fformat.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\fixpoint.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\info_.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\libcfg.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\mus_.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\myendian.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\mytypes.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\opstruct.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\player.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\pp.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\pp_.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\psid_.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\samples.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\sid_.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\sidtune.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\smart.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\version.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\wave6581.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\wave8580.h">
+      <Filter>SID-Emulator</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fc_engine.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\CRCLight.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\Chris\DNS\DNSDecoder.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\Chris\TFMXDecoder.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\Config.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\Decoder.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\DecoderProxy.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\Dump.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\Filter.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\Jochen\Analyze.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\Jochen\HippelDecoder.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\Jochen\LiveFix.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\LamePaulaMixer.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\LamePaulaVoice.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\MyEndian.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\MyTypes.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\PaulaVoice.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\SmartPtr.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="fc\tfmxaudiodecoder.h">
+      <Filter>libtfmxaudiodecoder</Filter>
+    </ClInclude>
+    <ClInclude Include="src\uade_codec.h" />
+    <ClInclude Include="src\codec_support.h" />
+    <ClInclude Include="src\openmpt_codec.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="src\openmpt_s3m_scope_gain.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="src\tracker_codec.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="examples\test.mod">
+      <Filter>Beispiele</Filter>
+    </None>
+    <None Include="examples\demo.s3m">
+      <Filter>Beispiele</Filter>
+    </None>
+    <None Include="examples\Commando.sid">
+      <Filter>Beispiele</Filter>
+    </None>
+    <None Include="examples\Lightforce.sid">
+      <Filter>Beispiele</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="player_resources.rc">
+      <Filter>Ressourcen</Filter>
+    </ResourceCompile>
+    <ClInclude Include="resource.h">
+      <Filter>Ressourcen</Filter>
+    </ClInclude>
+    <None Include="resources\retro_floppy.ico">
+      <Filter>Ressourcen</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\resid_backend.cpp">
+      <Filter>reSID</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\resid\dac.cc">
+      <Filter>reSID</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\resid\envelope.cc">
+      <Filter>reSID</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\resid\extfilt.cc">
+      <Filter>reSID</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\resid\filter8580new.cc">
+      <Filter>reSID</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\resid\pot.cc">
+      <Filter>reSID</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\resid\sid.cc">
+      <Filter>reSID</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\resid\version.cc">
+      <Filter>reSID</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\resid\voice.cc">
+      <Filter>reSID</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\resid\wave.cc">
+      <Filter>reSID</Filter>
+    </ClCompile>
+    <ClInclude Include="src\resid_backend.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="sid\resid_hooks.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\dac.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\filter8580new.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\resid-config.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\wave6581_PST.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\wave6581_PS_.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\wave6581_P_T.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\wave6581__ST.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\wave8580_PST.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\wave8580_PS_.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\wave8580_P_T.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\wave8580__ST.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\envelope.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\extfilt.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\filter.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\pot.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\sid.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\siddefs.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\spline.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\voice.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\resid\wave.h">
+      <Filter>reSID</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="reSID">
+      <UniqueIdentifier>{79A53B3C-5AD7-40BC-962B-8BA531C0676B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\fastsid_backend.cpp">
+      <Filter>FastSID</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\fastsid\fastsid_core.cpp">
+      <Filter>FastSID</Filter>
+    </ClCompile>
+    <ClInclude Include="src\fastsid_backend.h">
+      <Filter>FastSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\fastsid\fastsid_core.h">
+      <Filter>FastSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\fastsid\wave6581.h">
+      <Filter>FastSID</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\fastsid\wave8580.h">
+      <Filter>FastSID</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="FastSID"><UniqueIdentifier>{1A0D933F-E91C-4D57-829C-83521B7D1F82}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\ym_codec.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\stsound\Ym2149Ex.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\stsound\digidrum.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClInclude Include="src\ym_codec.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\stsound\Ym2149Ex.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\stsound\digidrum.h"><Filter>Header</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\sidfp_backend.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClInclude Include="src\sidfp_backend.h"><Filter>Header</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\atari_codec.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\ym2149c.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\YmRenderer.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\SndhRenderer.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\SteDac.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\Blitter.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\AtariMachine.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\AtariAudioRenderer.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\Mk68901.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\external\ice_24.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\external\Musashi\m68kops.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\external\Musashi\m68k.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\atariaudio\src\external\Musashi\m68kcpu.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClInclude Include="src\atari_codec.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="third_party\atariaudio\src\AtariAudio.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\AtariAudioRenderer.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\AtariMachine.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\Blitter.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\Mk68901.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\SndhRenderer.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\SteDac.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\YmRenderer.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\external\Musashi\m68k.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\external\Musashi\m68kconf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\external\Musashi\m68kcpu.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\external\Musashi\m68kops.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\external\ice_24.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\external\timedb_compact.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\ym2149_tables.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\ym2149c.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\atariaudio\src\ym2data.h"><Filter>Header</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup><Filter Include="libgme"><UniqueIdentifier>{31D8ED45-C162-4A52-925C-12994F030854}</UniqueIdentifier></Filter></ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="third_party\libgme\gme\Ay_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Ay_Cpu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Ay_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Blip_Buffer.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Classic_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Data_Reader.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Dual_Resampler.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Effects_Buffer.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Fir_Resampler.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Gb_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Gb_Cpu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Gb_Oscs.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Gbs_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Gme_File.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Gym_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Hes_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Hes_Apu_Adpcm.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Hes_Cpu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Hes_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Kss_Cpu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Kss_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Kss_Scc_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\M3u_Playlist.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Multi_Buffer.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Music_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Nes_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Nes_Cpu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Nes_Fds_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Nes_Fme7_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Nes_Namco_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Nes_Oscs.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Nes_Vrc6_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Nes_Vrc7_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Nsf_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Nsfe_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Sap_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Sap_Cpu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Sap_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Sms_Apu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Snes_Spc.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Spc_Cpu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Spc_Dsp.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Spc_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Spc_Filter.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Vgm_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Vgm_Emu_Impl.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Ym2413_Emu.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\Ym2612_Nuked.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\ext\emu2413.c"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\ext\emu8950.c"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\ext\emuadpcm.c"><Filter>libgme</Filter></ClCompile>
+    <ClCompile Include="third_party\libgme\gme\gme.cpp"><Filter>libgme</Filter></ClCompile>
+    <ClInclude Include="third_party\libgme\gme\Ay_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Ay_Cpu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Ay_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Blip_Buffer.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Classic_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Data_Reader.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Dual_Resampler.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Effects_Buffer.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Fir_Resampler.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Gb_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Gb_Cpu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Gb_Oscs.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Gbs_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Gme_File.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Gym_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Hes_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Hes_Apu_Adpcm.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Hes_Cpu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Hes_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Kss_Cpu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Kss_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Kss_Scc_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\M3u_Playlist.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Multi_Buffer.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Music_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Nes_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Nes_Cpu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Nes_Fds_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Nes_Fme7_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Nes_Mmc5_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Nes_Namco_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Nes_Oscs.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Nes_Vrc6_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Nes_Vrc7_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Nsf_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Nsfe_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Sap_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Sap_Cpu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Sap_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Sms_Apu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Sms_Oscs.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Snes_Spc.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Spc_Cpu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Spc_Dsp.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Spc_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Spc_Filter.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Vgm_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Vgm_Emu_Impl.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Ym2413_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Ym2612_Emu.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\Ym2612_Nuked.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\blargg_common.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\blargg_config.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\blargg_endian.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\blargg_source.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\ext\emu2413.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\ext\emu8950.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\ext\emuadpcm.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\gb_cpu_io.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\gme.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\gme_types.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\hes_cpu_io.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\nes_cpu_io.h"><Filter>libgme</Filter></ClInclude>
+    <ClInclude Include="third_party\libgme\gme\sap_cpu_io.h"><Filter>libgme</Filter></ClInclude>
+    <ClCompile Include="src\gme_codec.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClInclude Include="src\gme_codec.h"><Filter>Player-Code</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\mikmod_codec.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClInclude Include="src\mikmod_codec.h"><Filter>Header</Filter></ClInclude>
+    <ClCompile Include="third_party\libmikmod\drivers\drv_nos.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_669.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_amf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_asy.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_dsm.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_far.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_gdm.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_imf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_it.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_m15.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_med.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_mod.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_mtm.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_okt.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_s3m.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_stm.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_stx.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_ult.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_umx.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_uni.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\loaders\load_xm.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\mmio\mmalloc.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\mmio\mmerror.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\mmio\mmio.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\posix\strcasecmp.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\mdriver.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\mdulaw.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\mloader.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\mlreg.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\mlutil.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\mplayer.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\munitrk.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\npertab.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\sloader.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\virtch.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\virtch2.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libmikmod\playercode\virtch_common.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClInclude Include="third_party\libmikmod\include\mikmod.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libmikmod\include\mikmod_ctype.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libmikmod\include\mikmod_internals.h"><Filter>Header</Filter></ClInclude>
+    <ClCompile Include="src\asap_codec.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\asap\asap.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="src\vgm_codec.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\Resampler.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\SoundEmu.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\2151intf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\2413intf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\2612intf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\262intf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\Ootake_PSG.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\ayintf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\bsmt2000.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\c140.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\c219.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\c352.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\c6280intf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\emu2149.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\emu2413.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\es5503.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\es5506.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\fmopl.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\fmopn.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\gbintf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\ics2115.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\iremga20.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\k005289.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\k007232.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\k051649.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\k053260.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\k054539.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\mikey.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\msm5205.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\msm5232.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\multipcm.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\nesintf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\np_nes_apu.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\np_nes_dmc.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\np_nes_fds.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\nukedopl3.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\nukedopm.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\okiadpcm.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\okim6258.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\okim6295.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\oplintf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\opnintf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\pokey.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\pwm.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\qsound_ctr.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\qsoundintf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\rf5c68.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\rf5cintf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\saa1099_mame.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\saaintf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\sameboy_apu.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\scsp.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\scspdsp.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\segapcm.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\sn76496.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\sn764intf.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\upd7759.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\vsu.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\ws_audio.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\x1_010.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\ym3438.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\ymdeltat.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\ymf271.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\ymf278b.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\cores\ymz280b.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\dac_control.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\logging.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\emu\panning.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\player\dblk_compr.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\player\droplayer.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\player\gymplayer.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\player\helper.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\player\playerbase.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\player\s98player.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\player\vgmplayer.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\player\vgmplayer_cmdhandler.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\utils\DataLoader.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\utils\MemoryLoader.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\libvgm\utils\StrUtils-CPConv_Win.c"><Filter>Player-Code</Filter></ClCompile>
+    <ClInclude Include="src\asap_codec.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\asap\asap.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\sap_legacy_block.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="src\vgm_codec.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\stdtype.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\common_def.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\_stdbool.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\SoundEmu.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\dac_control.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\logging.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\panning.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\Resampler.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\EmuStructs.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\EmuCores.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\EmuHelper.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\SoundDevs.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\snddef.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\RatioCntr.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\utils\OSThread.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\utils\OSMutex.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\utils\OSSignal.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\utils\MemoryLoader.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\utils\StrUtils.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\utils\FileLoader.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\utils\DataLoader.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\player\dblk_compr.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\player\s98player.hpp"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\player\vgmplayer.hpp"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\player\playera.hpp"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\player\gymplayer.hpp"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\player\helper.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\player\droplayer.hpp"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\player\playerbase.hpp"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\scspdsp.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ayintf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\emutypes.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\emu2149.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\opll_281btone.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ym2413.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\qsound_ctr.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\nes_defs.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\multipcm.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\saa1099_vb.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\opnintf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\nukedopm.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ym3438_int.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\sn76489.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\bsmt2000.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\Ootake_PSG.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ymfmintf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\np_nes_dmc.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\nes_apu.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ym3438.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\c352.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ym2612.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\saaintf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ymf262.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\okim6258.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\scd_pcm.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\rf5cintf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\emu2149_private.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\fmopl.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\es5506.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ws_initialIo.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\k005289.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\k053260.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\emu2413_private.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\opll_vrc7tone.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\msm5205.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\2413intf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\msm5232.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\c219.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\sn764intf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\Ootake_PSG_private.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ym2612_int.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\c6280_mame.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\mikey.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\nukedopm_int.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\nukedopl3.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\nukedopll.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\vsu.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\pwm.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\nukedopll_int.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\rf5c68.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\scsp.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\oplintf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\2612intf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\k051649.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\c6280intf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\sn76496.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\fmopn.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\sameboy_apu_private.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\emu2413.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\np_nes_apu.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ws_audio.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ymf271.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ymf278b.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\nukedopl3_int.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\262intf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\sameboy_apu.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ymf271_opx.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\segapcm.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\es5503.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\adlibemu.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\gb_mame.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\opll_2413tone.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\c140.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\qsound_mame.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\upd7759.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\adlibemu_opl_inc.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ymdeltat.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ics2115.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ymz280b.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\k007232.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\qsoundintf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\okiadpcm.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\np_nes_fds.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\fmopn_2608rom.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\2151intf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ay8910.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\gbintf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\iremga20.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\nesintf.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\x1_010.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\pokey.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ym2151.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\k054539.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\sn76489_private.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\okim6295.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\saa1099_mame.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ymfm\ymfm_fm.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ymfm\ymfm.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ymfm\ymfm_opz.h"><Filter>Header</Filter></ClInclude>
+    <ClInclude Include="third_party\libvgm\emu\cores\ymfm\ymfm_fm.ipp"><Filter>Header</Filter></ClInclude>
+  </ItemGroup>
+</Project>

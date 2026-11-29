@@ -1,0 +1,31 @@
+g++ (Debian 14.2.0-19) 14.2.0
+Original, ASan/LSan enabled: exit 23
+SUMMARY: AddressSanitizer: 17408000 byte(s) leaked in 4000 allocation(s).
+Fixed, ASan/LSan enabled: exit 0, stderr empty
+Original (LSan disabled for output capture) versus fixed: stdout identical, 24 PCM fingerprints
+Detection: 2000 rejected inputs and 1000 accepted FC inputs OK (SMOD / Future Composer 1.0-1.3 (AMIGA))
+PCM examples/Chambers of Shaolin - test of balance - repaired.fc | 88200 Hz | 130243 nonzero | 0e8674c8e6811b67
+PCM examples/Chambers of Shaolin - test of balance - repaired.fc | 96000 Hz | 130224 nonzero | c37e9e98fd81208d
+PCM examples/Chambers of Shaolin - test of balance - repaired.fc | 176400 Hz | 129936 nonzero | f8239beaff493961
+PCM examples/Chambers of Shaolin - test of balance - repaired.fc | 192000 Hz | 129935 nonzero | eeeebc0dff73a30b
+PCM examples/Chambers of Shaolin - test of balance - repaired.fc | 352800 Hz | 129201 nonzero | 8066c85ffbdb985e
+PCM examples/Chambers of Shaolin - test of balance - repaired.fc | 384000 Hz | 129217 nonzero | 70e7fd1347114692
+PCM examples/Chambers of Shaolin - test of fire - repaired.fc | 88200 Hz | 131057 nonzero | 224b6bdfd9cd7c1b
+PCM examples/Chambers of Shaolin - test of fire - repaired.fc | 96000 Hz | 131056 nonzero | f46ea86cbcac3ac5
+PCM examples/Chambers of Shaolin - test of fire - repaired.fc | 176400 Hz | 131057 nonzero | 0dfd66bb83ffcf26
+PCM examples/Chambers of Shaolin - test of fire - repaired.fc | 192000 Hz | 131067 nonzero | 0ac36842bdd9df27
+PCM examples/Chambers of Shaolin - test of fire - repaired.fc | 352800 Hz | 131066 nonzero | 904f154dfa8f109a
+PCM examples/Chambers of Shaolin - test of fire - repaired.fc | 384000 Hz | 131065 nonzero | 3cc18048c23946b0
+PCM examples/Chambers of Shaolin - test of the stick - repaired.fc | 88200 Hz | 130993 nonzero | 92e0f883b11d343e
+PCM examples/Chambers of Shaolin - test of the stick - repaired.fc | 96000 Hz | 131018 nonzero | 04e29e7798d40078
+PCM examples/Chambers of Shaolin - test of the stick - repaired.fc | 176400 Hz | 130999 nonzero | 91b5bd6a0a7628d7
+PCM examples/Chambers of Shaolin - test of the stick - repaired.fc | 192000 Hz | 130988 nonzero | a37912dced964e7e
+PCM examples/Chambers of Shaolin - test of the stick - repaired.fc | 352800 Hz | 130966 nonzero | 315d44fa4db67f2b
+PCM examples/Chambers of Shaolin - test of the stick - repaired.fc | 384000 Hz | 130938 nonzero | f90c89af07f4159d
+PCM examples/Chambers of Shaolin - trapped in china - repaired.fc | 88200 Hz | 130999 nonzero | 65781ac1dfa48324
+PCM examples/Chambers of Shaolin - trapped in china - repaired.fc | 96000 Hz | 131030 nonzero | 634de175491ab85e
+PCM examples/Chambers of Shaolin - trapped in china - repaired.fc | 176400 Hz | 131037 nonzero | eeaf64fd7be6a93b
+PCM examples/Chambers of Shaolin - trapped in china - repaired.fc | 192000 Hz | 131039 nonzero | 17fc08740cd15701
+PCM examples/Chambers of Shaolin - trapped in china - repaired.fc | 352800 Hz | 131021 nonzero | db98bdc724106e7b
+PCM examples/Chambers of Shaolin - trapped in china - repaired.fc | 384000 Hz | 131006 nonzero | 80f75392d629ee92
+No native MSVC build or full-player long-duration test performed.

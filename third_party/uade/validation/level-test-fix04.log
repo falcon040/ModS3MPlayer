@@ -1,0 +1,8 @@
+Linux GCC example built against existing Fix03 library. 30 seconds at 44100 Hz stereo.
+4mat - Madness.mod: frames=1323000 raw peak=25075, raw full-scale=0, half peak=12538, original PCM identical at gain=1; gain=0.5 exact rounding verified
+Dr.Awesome - Intromusic3.mod: frames=1323000 raw peak=23047, raw full-scale=0, half peak=11524, original PCM identical at gain=1; gain=0.5 exact rounding verified
+GLOBULUS.HIP: frames=1323000 raw peak=32003, raw full-scale=0, half peak=16002, original PCM identical at gain=1; gain=0.5 exact rounding verified
+J.Hippel-Astaroth.FC4: frames=1323000 raw peak=28034, raw full-scale=0, half peak=14017, original PCM identical at gain=1; gain=0.5 exact rounding verified
+auf_wiedersehen_monty.fc3: frames=1323000 raw peak=16631, raw full-scale=0, half peak=8316, original PCM identical at gain=1; gain=0.5 exact rounding verified
+rings_of_medusa.hp: frames=1323000 raw peak=26755, raw full-scale=0, half peak=13378, original PCM identical at gain=1; gain=0.5 exact rounding verified
+No native MSVC or WaveOut test.

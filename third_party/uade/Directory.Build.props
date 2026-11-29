@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <UADE_ROOT>$(MSBuildThisFileDirectory)</UADE_ROOT>
+    <OutDir>$(UADE_ROOT)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(UADE_ROOT)obj\$(Platform)\$(Configuration)\$(MSBuildProjectName)\</IntDir>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,67 @@
+PASS Create 44100
+PASS Single-instance guard
+PASS Input 4mat - Madness.mod
+PASS RAM load 4mat - Madness.mod
+PASS PCM 4mat - Madness.mod
+PASS Stop 4mat - Madness.mod
+PASS File load 4mat - Madness.mod
+PASS File/RAM PCM identical 4mat - Madness.mod
+PASS Stop disk
+PASS Input Dr.Awesome - Intromusic3.mod
+PASS RAM load Dr.Awesome - Intromusic3.mod
+PASS PCM Dr.Awesome - Intromusic3.mod
+PASS Stop Dr.Awesome - Intromusic3.mod
+PASS File load Dr.Awesome - Intromusic3.mod
+PASS File/RAM PCM identical Dr.Awesome - Intromusic3.mod
+PASS Stop disk
+PASS Input GLOBULUS.HIP
+PASS RAM load GLOBULUS.HIP
+PASS PCM GLOBULUS.HIP
+PASS Stop GLOBULUS.HIP
+PASS File load GLOBULUS.HIP
+PASS File/RAM PCM identical GLOBULUS.HIP
+PASS Stop disk
+PASS Input J.Hippel-Astaroth.FC4
+PASS RAM load J.Hippel-Astaroth.FC4
+PASS PCM J.Hippel-Astaroth.FC4
+PASS Stop J.Hippel-Astaroth.FC4
+PASS File load J.Hippel-Astaroth.FC4
+PASS File/RAM PCM identical J.Hippel-Astaroth.FC4
+PASS Stop disk
+PASS Input auf_wiedersehen_monty.fc3
+PASS RAM load auf_wiedersehen_monty.fc3
+PASS PCM auf_wiedersehen_monty.fc3
+PASS Stop auf_wiedersehen_monty.fc3
+PASS File load auf_wiedersehen_monty.fc3
+PASS File/RAM PCM identical auf_wiedersehen_monty.fc3
+PASS Stop disk
+PASS Input rings_of_medusa.hp
+PASS RAM load rings_of_medusa.hp
+PASS PCM rings_of_medusa.hp
+PASS Stop rings_of_medusa.hp
+PASS File load rings_of_medusa.hp
+PASS File/RAM PCM identical rings_of_medusa.hp
+PASS Stop disk
+PASS S3M explicitly unsupported by bundled player table
+PASS Stop after rejection
+PASS Reference load
+PASS Reset song
+PASS Reset deterministic PCM
+PASS Stop reference
+PASS Hippel load for subsong
+PASS Hippel subsong range
+PASS Subsong selection
+PASS Subsong reported
+PASS Subsong PCM
+PASS Invalid format handled
+PASS Null buffer handled
+PASS 128 randomized unknown-format buffers rejected
+PASS Repeated load/render/stop: 100
+uadecore: No more songs to play.
+PASS Destroy/recreate at 48000: 1
+uadecore: No more input. Exiting succesfully.
+PASS Destroy/recreate at 48000: 2
+uadecore: No more input. Exiting succesfully.
+PASS Destroy/recreate at 48000: 3
+uadecore: No more input. Exiting succesfully.
+Errors: 0

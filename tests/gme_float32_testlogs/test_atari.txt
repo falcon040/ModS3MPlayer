@@ -1,0 +1,36 @@
+TONE 44100 1000 PASS
+TONE 48000 1000 PASS
+TONE 88200 1000 PASS
+TONE 96000 1000 PASS
+TONE 176400 1000 PASS
+TONE 192000 1000 PASS
+TONE 352800 1000 PASS
+TONE 384000 1000 PASS
+DMA stereo mode 0 PASS
+DMA stereo mode 1 PASS
+DMA stereo mode 2 PASS
+DMA stereo mode 3 PASS
+test5_0.ym 44100 2 16 peak=29720 stereo=1 frames=12707 PASS
+test5_0.ym 44100 2 32 peak=29720 stereo=1 frames=12707 PASS
+test5_0.ym 44100 4 16 peak=30142 stereo=1 frames=12707 PASS
+test5_0.ym 44100 4 32 peak=30142 stereo=1 frames=12707 PASS
+test5_0.ym 44100 8 16 peak=30354 stereo=1 frames=12707 PASS
+test5_0.ym 44100 8 32 peak=30354 stereo=1 frames=12707 PASS
+test5_0.ym 48000 2 16 peak=29484 stereo=1 frames=13831 PASS
+test5_0.ym 48000 2 32 peak=29484 stereo=1 frames=13831 PASS
+test5_0.ym 48000 4 16 peak=29887 stereo=1 frames=13831 PASS
+test5_0.ym 48000 4 32 peak=29887 stereo=1 frames=13831 PASS
+test5_0.ym 48000 8 16 peak=30415 stereo=1 frames=13831 PASS
+test5_0.ym 48000 8 32 peak=30415 stereo=1 frames=13831 PASS
+ymt2_0_0.ym 44100 2 16 peak=18622 stereo=1 frames=8820 PASS
+ymt2_0_0.ym 44100 2 32 peak=18622 stereo=1 frames=8820 PASS
+ymt2_0_0.ym 44100 4 16 peak=18634 stereo=1 frames=8820 PASS
+ymt2_0_0.ym 44100 4 32 peak=18634 stereo=1 frames=8820 PASS
+ymt2_0_0.ym 44100 8 16 peak=18398 stereo=1 frames=8820 PASS
+ymt2_0_0.ym 44100 8 32 peak=18398 stereo=1 frames=8820 PASS
+ymt2_0_0.ym 48000 2 16 peak=18594 stereo=1 frames=9600 PASS
+ymt2_0_0.ym 48000 2 32 peak=18594 stereo=1 frames=9600 PASS
+ymt2_0_0.ym 48000 4 16 peak=18417 stereo=1 frames=9600 PASS
+ymt2_0_0.ym 48000 4 32 peak=18417 stereo=1 frames=9600 PASS
+ymt2_0_0.ym 48000 8 16 peak=18331 stereo=1 frames=9600 PASS
+ymt2_0_0.ym 48000 8 32 peak=18331 stereo=1 frames=9600 PASS

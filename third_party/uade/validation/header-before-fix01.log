@@ -1,0 +1,60 @@
+In file included from /tmp/uadefix/check.c:2:
+/tmp/uadefix/original/uadeconfstructure.h:81:31: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+   81 |         UADE_CHAR_CONFIG(action_keys);
+      |                                      ^
+/tmp/uadefix/original/uadeconfstructure.h:89:30: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+   89 |         UADE_INT_CONFIG(buffer_time);
+      |                                     ^
+/tmp/uadefix/original/uadeconfstructure.h:90:37: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+   90 |         UADE_CHAR_CONFIG(content_detection);
+      |                                            ^
+/tmp/uadefix/original/uadeconfstructure.h:91:43: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+   91 |         UADE_CHAR_CONFIG(cygwin_drive_workaround);
+      |                                                  ^
+/tmp/uadefix/original/uadeconfstructure.h:96:31: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+   96 |         UADE_CHAR_CONFIG(filter_type);
+      |                                      ^
+/tmp/uadefix/original/uadeconfstructure.h:97:28: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+   97 |         UADE_INT_CONFIG(frequency);
+      |                                   ^
+/tmp/uadefix/original/uadeconfstructure.h:98:30: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+   98 |         UADE_CHAR_CONFIG(led_forced);
+      |                                     ^
+/tmp/uadefix/original/uadeconfstructure.h:99:29: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+   99 |         UADE_CHAR_CONFIG(led_state);
+      |                                    ^
+/tmp/uadefix/original/uadeconfstructure.h:101:31: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+  101 |         UADE_CHAR_CONFIG(gain_enable);
+      |                                      ^
+/tmp/uadefix/original/uadeconfstructure.h:103:25: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+  103 |         UADE_FLOAT_CONFIG(gain);
+      |                                ^
+/tmp/uadefix/original/uadeconfstructure.h:105:30: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+  105 |         UADE_CHAR_CONFIG(headphones);
+      |                                     ^
+/tmp/uadefix/original/uadeconfstructure.h:106:31: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+  106 |         UADE_CHAR_CONFIG(headphones2);
+      |                                      ^
+/tmp/uadefix/original/uadeconfstructure.h:107:39: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+  107 |         UADE_CHAR_CONFIG(ignore_player_check);
+      |                                              ^
+/tmp/uadefix/original/uadeconfstructure.h:112:29: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+  112 |         UADE_CHAR_CONFIG(no_ep_end);
+      |                                    ^
+/tmp/uadefix/original/uadeconfstructure.h:113:29: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+  113 |         UADE_CHAR_CONFIG(no_filter);
+      |                                    ^
+/tmp/uadefix/original/uadeconfstructure.h:114:37: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+  114 |         UADE_CHAR_CONFIG(no_postprocessing);
+      |                                            ^
+/tmp/uadefix/original/uadeconfstructure.h:116:29: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+  116 |         UADE_CHAR_CONFIG(normalise);
+      |                                    ^
+/tmp/uadefix/original/uadeconfstructure.h:120:31: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+  120 |         UADE_CHAR_CONFIG(one_subsong);
+      |                                      ^
+/tmp/uadefix/original/uadeconfstructure.h:121:28: error: extra ';' inside a struct [-Werror,-Wextra-semi]
+  121 |         UADE_FLOAT_CONFIG(panning);             /* should be removed */
+      |                                   ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.

@@ -1,0 +1,1 @@
+21 scaled menu hit checks; save/read, no duplicate restart, codec-only change, failed writes/replacement, invalid/missing file and busy state OK (Win32 I/O stubs)

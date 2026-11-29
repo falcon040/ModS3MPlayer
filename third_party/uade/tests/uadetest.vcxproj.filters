@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Core"><UniqueIdentifier>{2339195E-5F56-527C-9CD5-3B4739446333}</UniqueIdentifier></Filter>
+    <Filter Include="Common"><UniqueIdentifier>{3BB24BB4-345A-50E4-9E6A-0E09D1153BAA}</UniqueIdentifier></Filter>
+    <Filter Include="Generated"><UniqueIdentifier>{D1D4BF70-4F45-5AF0-B039-B3B98159D069}</UniqueIdentifier></Filter>
+    <Filter Include="Engine"><UniqueIdentifier>{EB9CA3FB-3A2E-5B00-8672-D126751ECF1E}</UniqueIdentifier></Filter>
+    <Filter Include="Headers"><UniqueIdentifier>{81B4F24A-CE1B-5E5D-8A78-75B02D16D3A4}</UniqueIdentifier></Filter>
+    <Filter Include="Tools"><UniqueIdentifier>{8A809D76-484F-5B48-9D2E-BFBCC09200CA}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files"><UniqueIdentifier>{93015E83-E76F-52C7-A148-2027383DEDFC}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(UADE_ROOT)tests\main.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)tests\archive.cpp"><Filter>Source Files</Filter></ClCompile>
+  </ItemGroup>
+</Project>

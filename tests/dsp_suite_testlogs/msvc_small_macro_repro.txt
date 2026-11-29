@@ -1,0 +1,40 @@
+before: exit 1
+/tmp/dsp_msvc_fix/before.cpp: In member function ‘void Player::DrawDspPopup(Graphics&) const’:
+/tmp/dsp_msvc_fix/before.cpp:6:15: error: expected unqualified-id before ‘char’
+    6 | #define small char
+      |               ^~~~
+/tmp/dsp_msvc_fix/before.cpp:33:65: note: in expansion of macro ‘small’
+   33 |         Font normal(L"Verdana",14.f,FontStyleRegular,UnitPixel),small(L"Verdana",12.f,FontStyleRegular,UnitPixel);
+      |                                                                 ^~~~~
+/tmp/dsp_msvc_fix/before.cpp:6:15: error: expected primary-expression before ‘char’
+    6 | #define small char
+      |               ^~~~
+/tmp/dsp_msvc_fix/before.cpp:49:35: note: in expansion of macro ‘small’
+   49 |             DrawGuiText(g,freq[i],small,RectF(r.X-1,r.Y-20,r.Width+2,18),&center,muted);
+      |                                   ^~~~~
+/tmp/dsp_msvc_fix/before.cpp:6:15: error: expected primary-expression before ‘char’
+    6 | #define small char
+      |               ^~~~
+/tmp/dsp_msvc_fix/before.cpp:53:41: note: in expansion of macro ‘small’
+   53 |             DrawGuiText(g,value.c_str(),small,RectF(r.X-1,r.GetBottom()+4,r.Width+2,18),&center,ink);
+      |                                         ^~~~~
+/tmp/dsp_msvc_fix/before.cpp:6:15: error: expected primary-expression before ‘char’
+    6 | #define small char
+      |               ^~~~
+/tmp/dsp_msvc_fix/before.cpp:60:44: note: in expansion of macro ‘small’
+   60 |             DrawGuiText(g,horizontal[i-10],small,RectF(r.X,r.Y-19,r.Width*.57f,18),&left,muted);
+      |                                            ^~~~~
+/tmp/dsp_msvc_fix/before.cpp:6:15: error: expected primary-expression before ‘char’
+    6 | #define small char
+      |               ^~~~
+/tmp/dsp_msvc_fix/before.cpp:61:48: note: in expansion of macro ‘small’
+   61 |             DrawGuiText(g,values[i-10].c_str(),small,RectF(r.X+r.Width*.54f,r.Y-19,r.Width*.46f,18),&right,ink);
+      |                                                ^~~~~
+/tmp/dsp_msvc_fix/before.cpp:6:15: error: expected primary-expression before ‘char’
+    6 | #define small char
+      |               ^~~~
+/tmp/dsp_msvc_fix/before.cpp:64:63: note: in expansion of macro ‘small’
+   64 |         if(audioConfigPending_) DrawGuiText(g,L"Switching...",small,RectF(panel.X+15,panel.GetBottom()-19,320,16),&left,muted);
+      |                                                               ^~~~~
+
+after: exit 0

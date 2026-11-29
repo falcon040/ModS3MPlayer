@@ -1,0 +1,312 @@
+TONE 44100 1000 PASS
+TONE 48000 1000 PASS
+TONE 88200 1000 PASS
+TONE 96000 1000 PASS
+TONE 176400 1000 PASS
+TONE 192000 1000 PASS
+TONE 352800 1000 PASS
+TONE 384000 1000 PASS
+DMA stereo mode 0 PASS
+DMA stereo mode 1 PASS
+DMA stereo mode 2 PASS
+DMA stereo mode 3 PASS
+Avenger.sndh 44100 2 16 peak=18541 stereo=0 frames=44544 PASS
+Avenger.sndh 44100 2 32 peak=18541 stereo=0 frames=44544 PASS
+Avenger.sndh 44100 4 16 peak=18476 stereo=0 frames=44544 PASS
+Avenger.sndh 44100 4 32 peak=18476 stereo=0 frames=44544 PASS
+Avenger.sndh 44100 8 16 peak=18801 stereo=0 frames=44544 PASS
+Avenger.sndh 44100 8 32 peak=18801 stereo=0 frames=44544 PASS
+Avenger.sndh 48000 2 16 peak=18731 stereo=0 frames=48128 PASS
+Avenger.sndh 48000 2 32 peak=18731 stereo=0 frames=48128 PASS
+Avenger.sndh 48000 4 16 peak=18631 stereo=0 frames=48128 PASS
+Avenger.sndh 48000 4 32 peak=18631 stereo=0 frames=48128 PASS
+Avenger.sndh 48000 8 16 peak=18530 stereo=0 frames=48128 PASS
+Avenger.sndh 48000 8 32 peak=18530 stereo=0 frames=48128 PASS
+BLITZWAV.SND 44100 2 16 peak=8702 stereo=1 frames=44544 PASS
+BLITZWAV.SND 44100 2 32 peak=8702 stereo=1 frames=44544 PASS
+BLITZWAV.SND 44100 4 16 peak=8725 stereo=1 frames=44544 PASS
+BLITZWAV.SND 44100 4 32 peak=8725 stereo=1 frames=44544 PASS
+BLITZWAV.SND 44100 8 16 peak=8707 stereo=1 frames=44544 PASS
+BLITZWAV.SND 44100 8 32 peak=8707 stereo=1 frames=44544 PASS
+BLITZWAV.SND 48000 2 16 peak=8653 stereo=1 frames=48128 PASS
+BLITZWAV.SND 48000 2 32 peak=8653 stereo=1 frames=48128 PASS
+BLITZWAV.SND 48000 4 16 peak=8635 stereo=1 frames=48128 PASS
+BLITZWAV.SND 48000 4 32 peak=8635 stereo=1 frames=48128 PASS
+BLITZWAV.SND 48000 8 16 peak=8621 stereo=1 frames=48128 PASS
+BLITZWAV.SND 48000 8 32 peak=8621 stereo=1 frames=48128 PASS
+Blink.sndh 44100 2 16 peak=17732 stereo=0 frames=44544 PASS
+Blink.sndh 44100 2 32 peak=17732 stereo=0 frames=44544 PASS
+Blink.sndh 44100 4 16 peak=16860 stereo=0 frames=44544 PASS
+Blink.sndh 44100 4 32 peak=16860 stereo=0 frames=44544 PASS
+Blink.sndh 44100 8 16 peak=16212 stereo=0 frames=44544 PASS
+Blink.sndh 44100 8 32 peak=16212 stereo=0 frames=44544 PASS
+Blink.sndh 48000 2 16 peak=17263 stereo=0 frames=48128 PASS
+Blink.sndh 48000 2 32 peak=17263 stereo=0 frames=48128 PASS
+Blink.sndh 48000 4 16 peak=16792 stereo=0 frames=48128 PASS
+Blink.sndh 48000 4 32 peak=16792 stereo=0 frames=48128 PASS
+Blink.sndh 48000 8 16 peak=15880 stereo=0 frames=48128 PASS
+Blink.sndh 48000 8 32 peak=15880 stereo=0 frames=48128 PASS
+BrainDamage.ym 44100 2 16 peak=13666 stereo=0 frames=44544 PASS
+BrainDamage.ym 44100 2 32 peak=13666 stereo=0 frames=44544 PASS
+BrainDamage.ym 44100 4 16 peak=14541 stereo=0 frames=44544 PASS
+BrainDamage.ym 44100 4 32 peak=14541 stereo=0 frames=44544 PASS
+BrainDamage.ym 44100 8 16 peak=13733 stereo=0 frames=44544 PASS
+BrainDamage.ym 44100 8 32 peak=13733 stereo=0 frames=44544 PASS
+BrainDamage.ym 48000 2 16 peak=13952 stereo=0 frames=48128 PASS
+BrainDamage.ym 48000 2 32 peak=13952 stereo=0 frames=48128 PASS
+BrainDamage.ym 48000 4 16 peak=14332 stereo=0 frames=48128 PASS
+BrainDamage.ym 48000 4 32 peak=14332 stereo=0 frames=48128 PASS
+BrainDamage.ym 48000 8 16 peak=13990 stereo=0 frames=48128 PASS
+BrainDamage.ym 48000 8 32 peak=13990 stereo=0 frames=48128 PASS
+Cuddly Knuckle Buster.ym 44100 2 16 peak=10292 stereo=0 frames=44544 PASS
+Cuddly Knuckle Buster.ym 44100 2 32 peak=10292 stereo=0 frames=44544 PASS
+Cuddly Knuckle Buster.ym 44100 4 16 peak=10652 stereo=0 frames=44544 PASS
+Cuddly Knuckle Buster.ym 44100 4 32 peak=10652 stereo=0 frames=44544 PASS
+Cuddly Knuckle Buster.ym 44100 8 16 peak=10542 stereo=0 frames=44544 PASS
+Cuddly Knuckle Buster.ym 44100 8 32 peak=10542 stereo=0 frames=44544 PASS
+Cuddly Knuckle Buster.ym 48000 2 16 peak=10374 stereo=0 frames=48128 PASS
+Cuddly Knuckle Buster.ym 48000 2 32 peak=10374 stereo=0 frames=48128 PASS
+Cuddly Knuckle Buster.ym 48000 4 16 peak=10441 stereo=0 frames=48128 PASS
+Cuddly Knuckle Buster.ym 48000 4 32 peak=10441 stereo=0 frames=48128 PASS
+Cuddly Knuckle Buster.ym 48000 8 16 peak=10308 stereo=0 frames=48128 PASS
+Cuddly Knuckle Buster.ym 48000 8 32 peak=10308 stereo=0 frames=48128 PASS
+Cuddly Tcb fullscreen.ym 44100 2 16 peak=19206 stereo=0 frames=44544 PASS
+Cuddly Tcb fullscreen.ym 44100 2 32 peak=19206 stereo=0 frames=44544 PASS
+Cuddly Tcb fullscreen.ym 44100 4 16 peak=18849 stereo=0 frames=44544 PASS
+Cuddly Tcb fullscreen.ym 44100 4 32 peak=18849 stereo=0 frames=44544 PASS
+Cuddly Tcb fullscreen.ym 44100 8 16 peak=20814 stereo=0 frames=44544 PASS
+Cuddly Tcb fullscreen.ym 44100 8 32 peak=20814 stereo=0 frames=44544 PASS
+Cuddly Tcb fullscreen.ym 48000 2 16 peak=18728 stereo=0 frames=48128 PASS
+Cuddly Tcb fullscreen.ym 48000 2 32 peak=18728 stereo=0 frames=48128 PASS
+Cuddly Tcb fullscreen.ym 48000 4 16 peak=19742 stereo=0 frames=48128 PASS
+Cuddly Tcb fullscreen.ym 48000 4 32 peak=19742 stereo=0 frames=48128 PASS
+Cuddly Tcb fullscreen.ym 48000 8 16 peak=20842 stereo=0 frames=48128 PASS
+Cuddly Tcb fullscreen.ym 48000 8 32 peak=20842 stereo=0 frames=48128 PASS
+Enchanted_Land.sndh 44100 2 16 peak=8925 stereo=0 frames=44544 PASS
+Enchanted_Land.sndh 44100 2 32 peak=8925 stereo=0 frames=44544 PASS
+Enchanted_Land.sndh 44100 4 16 peak=8892 stereo=0 frames=44544 PASS
+Enchanted_Land.sndh 44100 4 32 peak=8892 stereo=0 frames=44544 PASS
+Enchanted_Land.sndh 44100 8 16 peak=10009 stereo=0 frames=44544 PASS
+Enchanted_Land.sndh 44100 8 32 peak=10009 stereo=0 frames=44544 PASS
+Enchanted_Land.sndh 48000 2 16 peak=8633 stereo=0 frames=48128 PASS
+Enchanted_Land.sndh 48000 2 32 peak=8633 stereo=0 frames=48128 PASS
+Enchanted_Land.sndh 48000 4 16 peak=8814 stereo=0 frames=48128 PASS
+Enchanted_Land.sndh 48000 4 32 peak=8814 stereo=0 frames=48128 PASS
+Enchanted_Land.sndh 48000 8 16 peak=9438 stereo=0 frames=48128 PASS
+Enchanted_Land.sndh 48000 8 32 peak=9438 stereo=0 frames=48128 PASS
+The_Final_BitchSlap.sndh 44100 2 16 peak=16254 stereo=0 frames=44544 PASS
+The_Final_BitchSlap.sndh 44100 2 32 peak=16254 stereo=0 frames=44544 PASS
+The_Final_BitchSlap.sndh 44100 4 16 peak=17034 stereo=0 frames=44544 PASS
+The_Final_BitchSlap.sndh 44100 4 32 peak=17034 stereo=0 frames=44544 PASS
+The_Final_BitchSlap.sndh 44100 8 16 peak=13864 stereo=0 frames=44544 PASS
+The_Final_BitchSlap.sndh 44100 8 32 peak=13864 stereo=0 frames=44544 PASS
+The_Final_BitchSlap.sndh 48000 2 16 peak=16318 stereo=0 frames=48128 PASS
+The_Final_BitchSlap.sndh 48000 2 32 peak=16318 stereo=0 frames=48128 PASS
+The_Final_BitchSlap.sndh 48000 4 16 peak=16114 stereo=0 frames=48128 PASS
+The_Final_BitchSlap.sndh 48000 4 32 peak=16114 stereo=0 frames=48128 PASS
+The_Final_BitchSlap.sndh 48000 8 16 peak=14475 stereo=0 frames=48128 PASS
+The_Final_BitchSlap.sndh 48000 8 32 peak=14475 stereo=0 frames=48128 PASS
+synthdream7.ym 44100 2 16 peak=17912 stereo=0 frames=44544 PASS
+synthdream7.ym 44100 2 32 peak=17912 stereo=0 frames=44544 PASS
+synthdream7.ym 44100 4 16 peak=16055 stereo=0 frames=44544 PASS
+synthdream7.ym 44100 4 32 peak=16055 stereo=0 frames=44544 PASS
+synthdream7.ym 44100 8 16 peak=15550 stereo=0 frames=44544 PASS
+synthdream7.ym 44100 8 32 peak=15550 stereo=0 frames=44544 PASS
+synthdream7.ym 48000 2 16 peak=16856 stereo=0 frames=48128 PASS
+synthdream7.ym 48000 2 32 peak=16856 stereo=0 frames=48128 PASS
+synthdream7.ym 48000 4 16 peak=15517 stereo=0 frames=48128 PASS
+synthdream7.ym 48000 4 32 peak=15517 stereo=0 frames=48128 PASS
+synthdream7.ym 48000 8 16 peak=15997 stereo=0 frames=48128 PASS
+synthdream7.ym 48000 8 32 peak=15997 stereo=0 frames=48128 PASS
+ROFM2_1.YM 44100 2 16 peak=3561 stereo=0 frames=44544 PASS
+ROFM2_1.YM 44100 2 32 peak=3561 stereo=0 frames=44544 PASS
+ROFM2_1.YM 44100 4 16 peak=3574 stereo=0 frames=44544 PASS
+ROFM2_1.YM 44100 4 32 peak=3574 stereo=0 frames=44544 PASS
+ROFM2_1.YM 44100 8 16 peak=3398 stereo=0 frames=44544 PASS
+ROFM2_1.YM 44100 8 32 peak=3398 stereo=0 frames=44544 PASS
+ROFM2_1.YM 48000 2 16 peak=3423 stereo=0 frames=48128 PASS
+ROFM2_1.YM 48000 2 32 peak=3423 stereo=0 frames=48128 PASS
+ROFM2_1.YM 48000 4 16 peak=3548 stereo=0 frames=48128 PASS
+ROFM2_1.YM 48000 4 32 peak=3548 stereo=0 frames=48128 PASS
+ROFM2_1.YM 48000 8 16 peak=3414 stereo=0 frames=48128 PASS
+ROFM2_1.YM 48000 8 32 peak=3414 stereo=0 frames=48128 PASS
+test3b.ym 44100 2 16 peak=17672 stereo=0 frames=14995 PASS
+test3b.ym 44100 2 32 peak=17672 stereo=0 frames=14995 PASS
+test3b.ym 44100 4 16 peak=17950 stereo=0 frames=14995 PASS
+test3b.ym 44100 4 32 peak=17950 stereo=0 frames=14995 PASS
+test3b.ym 44100 8 16 peak=18407 stereo=0 frames=14995 PASS
+test3b.ym 44100 8 32 peak=18407 stereo=0 frames=14995 PASS
+test3b.ym 48000 2 16 peak=17933 stereo=0 frames=16321 PASS
+test3b.ym 48000 2 32 peak=17933 stereo=0 frames=16321 PASS
+test3b.ym 48000 4 16 peak=18047 stereo=0 frames=16321 PASS
+test3b.ym 48000 4 32 peak=18047 stereo=0 frames=16321 PASS
+test3b.ym 48000 8 16 peak=18560 stereo=0 frames=16321 PASS
+test3b.ym 48000 8 32 peak=18560 stereo=0 frames=16321 PASS
+test5_0.ym 44100 2 16 peak=17917 stereo=0 frames=12707 PASS
+test5_0.ym 44100 2 32 peak=17917 stereo=0 frames=12707 PASS
+test5_0.ym 44100 4 16 peak=18064 stereo=0 frames=12707 PASS
+test5_0.ym 44100 4 32 peak=18064 stereo=0 frames=12707 PASS
+test5_0.ym 44100 8 16 peak=18177 stereo=0 frames=12707 PASS
+test5_0.ym 44100 8 32 peak=18177 stereo=0 frames=12707 PASS
+test5_0.ym 48000 2 16 peak=18208 stereo=0 frames=13831 PASS
+test5_0.ym 48000 2 32 peak=18208 stereo=0 frames=13831 PASS
+test5_0.ym 48000 4 16 peak=18557 stereo=0 frames=13831 PASS
+test5_0.ym 48000 4 32 peak=18557 stereo=0 frames=13831 PASS
+test5_0.ym 48000 8 16 peak=18508 stereo=0 frames=13831 PASS
+test5_0.ym 48000 8 32 peak=18508 stereo=0 frames=13831 PASS
+test5_1.ym 44100 2 16 peak=17917 stereo=0 frames=12707 PASS
+test5_1.ym 44100 2 32 peak=17917 stereo=0 frames=12707 PASS
+test5_1.ym 44100 4 16 peak=18064 stereo=0 frames=12707 PASS
+test5_1.ym 44100 4 32 peak=18064 stereo=0 frames=12707 PASS
+test5_1.ym 44100 8 16 peak=18177 stereo=0 frames=12707 PASS
+test5_1.ym 44100 8 32 peak=18177 stereo=0 frames=12707 PASS
+test5_1.ym 48000 2 16 peak=18208 stereo=0 frames=13831 PASS
+test5_1.ym 48000 2 32 peak=18208 stereo=0 frames=13831 PASS
+test5_1.ym 48000 4 16 peak=18557 stereo=0 frames=13831 PASS
+test5_1.ym 48000 4 32 peak=18557 stereo=0 frames=13831 PASS
+test5_1.ym 48000 8 16 peak=18508 stereo=0 frames=13831 PASS
+test5_1.ym 48000 8 32 peak=18508 stereo=0 frames=13831 PASS
+test6_0.ym 44100 2 16 peak=17917 stereo=0 frames=12707 PASS
+test6_0.ym 44100 2 32 peak=17917 stereo=0 frames=12707 PASS
+test6_0.ym 44100 4 16 peak=18064 stereo=0 frames=12707 PASS
+test6_0.ym 44100 4 32 peak=18064 stereo=0 frames=12707 PASS
+test6_0.ym 44100 8 16 peak=18177 stereo=0 frames=12707 PASS
+test6_0.ym 44100 8 32 peak=18177 stereo=0 frames=12707 PASS
+test6_0.ym 48000 2 16 peak=18208 stereo=0 frames=13831 PASS
+test6_0.ym 48000 2 32 peak=18208 stereo=0 frames=13831 PASS
+test6_0.ym 48000 4 16 peak=18557 stereo=0 frames=13831 PASS
+test6_0.ym 48000 4 32 peak=18557 stereo=0 frames=13831 PASS
+test6_0.ym 48000 8 16 peak=18508 stereo=0 frames=13831 PASS
+test6_0.ym 48000 8 32 peak=18508 stereo=0 frames=13831 PASS
+test6_1.ym 44100 2 16 peak=17917 stereo=0 frames=12707 PASS
+test6_1.ym 44100 2 32 peak=17917 stereo=0 frames=12707 PASS
+test6_1.ym 44100 4 16 peak=18064 stereo=0 frames=12707 PASS
+test6_1.ym 44100 4 32 peak=18064 stereo=0 frames=12707 PASS
+test6_1.ym 44100 8 16 peak=18177 stereo=0 frames=12707 PASS
+test6_1.ym 44100 8 32 peak=18177 stereo=0 frames=12707 PASS
+test6_1.ym 48000 2 16 peak=18208 stereo=0 frames=13831 PASS
+test6_1.ym 48000 2 32 peak=18208 stereo=0 frames=13831 PASS
+test6_1.ym 48000 4 16 peak=18557 stereo=0 frames=13831 PASS
+test6_1.ym 48000 4 32 peak=18557 stereo=0 frames=13831 PASS
+test6_1.ym 48000 8 16 peak=18508 stereo=0 frames=13831 PASS
+test6_1.ym 48000 8 32 peak=18508 stereo=0 frames=13831 PASS
+mix0.ym 44100 2 16 peak=18707 stereo=0 frames=8820 PASS
+mix0.ym 44100 2 32 peak=18707 stereo=0 frames=8820 PASS
+mix0.ym 44100 4 16 peak=15317 stereo=0 frames=8820 PASS
+mix0.ym 44100 4 32 peak=15317 stereo=0 frames=8820 PASS
+mix0.ym 44100 8 16 peak=13687 stereo=0 frames=8820 PASS
+mix0.ym 44100 8 32 peak=13687 stereo=0 frames=8820 PASS
+mix0.ym 48000 2 16 peak=19173 stereo=0 frames=9600 PASS
+mix0.ym 48000 2 32 peak=19173 stereo=0 frames=9600 PASS
+mix0.ym 48000 4 16 peak=14327 stereo=0 frames=9600 PASS
+mix0.ym 48000 4 32 peak=14327 stereo=0 frames=9600 PASS
+mix0.ym 48000 8 16 peak=13675 stereo=0 frames=9600 PASS
+mix0.ym 48000 8 32 peak=13675 stereo=0 frames=9600 PASS
+mix1.ym 44100 2 16 peak=18707 stereo=0 frames=8820 PASS
+mix1.ym 44100 2 32 peak=18707 stereo=0 frames=8820 PASS
+mix1.ym 44100 4 16 peak=15317 stereo=0 frames=8820 PASS
+mix1.ym 44100 4 32 peak=15317 stereo=0 frames=8820 PASS
+mix1.ym 44100 8 16 peak=13687 stereo=0 frames=8820 PASS
+mix1.ym 44100 8 32 peak=13687 stereo=0 frames=8820 PASS
+mix1.ym 48000 2 16 peak=19173 stereo=0 frames=9600 PASS
+mix1.ym 48000 2 32 peak=19173 stereo=0 frames=9600 PASS
+mix1.ym 48000 4 16 peak=14327 stereo=0 frames=9600 PASS
+mix1.ym 48000 4 32 peak=14327 stereo=0 frames=9600 PASS
+mix1.ym 48000 8 16 peak=13675 stereo=0 frames=9600 PASS
+mix1.ym 48000 8 32 peak=13675 stereo=0 frames=9600 PASS
+ymt1_0_0.ym 44100 2 16 peak=13188 stereo=0 frames=8820 PASS
+ymt1_0_0.ym 44100 2 32 peak=13188 stereo=0 frames=8820 PASS
+ymt1_0_0.ym 44100 4 16 peak=13030 stereo=0 frames=8820 PASS
+ymt1_0_0.ym 44100 4 32 peak=13030 stereo=0 frames=8820 PASS
+ymt1_0_0.ym 44100 8 16 peak=12878 stereo=0 frames=8820 PASS
+ymt1_0_0.ym 44100 8 32 peak=12878 stereo=0 frames=8820 PASS
+ymt1_0_0.ym 48000 2 16 peak=13218 stereo=0 frames=9600 PASS
+ymt1_0_0.ym 48000 2 32 peak=13218 stereo=0 frames=9600 PASS
+ymt1_0_0.ym 48000 4 16 peak=13301 stereo=0 frames=9600 PASS
+ymt1_0_0.ym 48000 4 32 peak=13301 stereo=0 frames=9600 PASS
+ymt1_0_0.ym 48000 8 16 peak=12865 stereo=0 frames=9600 PASS
+ymt1_0_0.ym 48000 8 32 peak=12865 stereo=0 frames=9600 PASS
+ymt1_0_1.ym 44100 2 16 peak=13188 stereo=0 frames=8820 PASS
+ymt1_0_1.ym 44100 2 32 peak=13188 stereo=0 frames=8820 PASS
+ymt1_0_1.ym 44100 4 16 peak=13030 stereo=0 frames=8820 PASS
+ymt1_0_1.ym 44100 4 32 peak=13030 stereo=0 frames=8820 PASS
+ymt1_0_1.ym 44100 8 16 peak=12878 stereo=0 frames=8820 PASS
+ymt1_0_1.ym 44100 8 32 peak=12878 stereo=0 frames=8820 PASS
+ymt1_0_1.ym 48000 2 16 peak=13218 stereo=0 frames=9600 PASS
+ymt1_0_1.ym 48000 2 32 peak=13218 stereo=0 frames=9600 PASS
+ymt1_0_1.ym 48000 4 16 peak=13301 stereo=0 frames=9600 PASS
+ymt1_0_1.ym 48000 4 32 peak=13301 stereo=0 frames=9600 PASS
+ymt1_0_1.ym 48000 8 16 peak=12865 stereo=0 frames=9600 PASS
+ymt1_0_1.ym 48000 8 32 peak=12865 stereo=0 frames=9600 PASS
+ymt1_1_0.ym 44100 2 16 peak=13188 stereo=0 frames=8820 PASS
+ymt1_1_0.ym 44100 2 32 peak=13188 stereo=0 frames=8820 PASS
+ymt1_1_0.ym 44100 4 16 peak=13030 stereo=0 frames=8820 PASS
+ymt1_1_0.ym 44100 4 32 peak=13030 stereo=0 frames=8820 PASS
+ymt1_1_0.ym 44100 8 16 peak=12878 stereo=0 frames=8820 PASS
+ymt1_1_0.ym 44100 8 32 peak=12878 stereo=0 frames=8820 PASS
+ymt1_1_0.ym 48000 2 16 peak=13218 stereo=0 frames=9600 PASS
+ymt1_1_0.ym 48000 2 32 peak=13218 stereo=0 frames=9600 PASS
+ymt1_1_0.ym 48000 4 16 peak=13301 stereo=0 frames=9600 PASS
+ymt1_1_0.ym 48000 4 32 peak=13301 stereo=0 frames=9600 PASS
+ymt1_1_0.ym 48000 8 16 peak=12865 stereo=0 frames=9600 PASS
+ymt1_1_0.ym 48000 8 32 peak=12865 stereo=0 frames=9600 PASS
+ymt1_1_1.ym 44100 2 16 peak=13188 stereo=0 frames=8820 PASS
+ymt1_1_1.ym 44100 2 32 peak=13188 stereo=0 frames=8820 PASS
+ymt1_1_1.ym 44100 4 16 peak=13030 stereo=0 frames=8820 PASS
+ymt1_1_1.ym 44100 4 32 peak=13030 stereo=0 frames=8820 PASS
+ymt1_1_1.ym 44100 8 16 peak=12878 stereo=0 frames=8820 PASS
+ymt1_1_1.ym 44100 8 32 peak=12878 stereo=0 frames=8820 PASS
+ymt1_1_1.ym 48000 2 16 peak=13218 stereo=0 frames=9600 PASS
+ymt1_1_1.ym 48000 2 32 peak=13218 stereo=0 frames=9600 PASS
+ymt1_1_1.ym 48000 4 16 peak=13301 stereo=0 frames=9600 PASS
+ymt1_1_1.ym 48000 4 32 peak=13301 stereo=0 frames=9600 PASS
+ymt1_1_1.ym 48000 8 16 peak=12865 stereo=0 frames=9600 PASS
+ymt1_1_1.ym 48000 8 32 peak=12865 stereo=0 frames=9600 PASS
+ymt2_0_0.ym 44100 2 16 peak=13854 stereo=0 frames=8820 PASS
+ymt2_0_0.ym 44100 2 32 peak=13854 stereo=0 frames=8820 PASS
+ymt2_0_0.ym 44100 4 16 peak=13309 stereo=0 frames=8820 PASS
+ymt2_0_0.ym 44100 4 32 peak=13309 stereo=0 frames=8820 PASS
+ymt2_0_0.ym 44100 8 16 peak=13228 stereo=0 frames=8820 PASS
+ymt2_0_0.ym 44100 8 32 peak=13228 stereo=0 frames=8820 PASS
+ymt2_0_0.ym 48000 2 16 peak=13764 stereo=0 frames=9600 PASS
+ymt2_0_0.ym 48000 2 32 peak=13764 stereo=0 frames=9600 PASS
+ymt2_0_0.ym 48000 4 16 peak=13278 stereo=0 frames=9600 PASS
+ymt2_0_0.ym 48000 4 32 peak=13278 stereo=0 frames=9600 PASS
+ymt2_0_0.ym 48000 8 16 peak=13480 stereo=0 frames=9600 PASS
+ymt2_0_0.ym 48000 8 32 peak=13480 stereo=0 frames=9600 PASS
+ymt2_0_1.ym 44100 2 16 peak=13854 stereo=0 frames=8820 PASS
+ymt2_0_1.ym 44100 2 32 peak=13854 stereo=0 frames=8820 PASS
+ymt2_0_1.ym 44100 4 16 peak=13309 stereo=0 frames=8820 PASS
+ymt2_0_1.ym 44100 4 32 peak=13309 stereo=0 frames=8820 PASS
+ymt2_0_1.ym 44100 8 16 peak=13228 stereo=0 frames=8820 PASS
+ymt2_0_1.ym 44100 8 32 peak=13228 stereo=0 frames=8820 PASS
+ymt2_0_1.ym 48000 2 16 peak=13764 stereo=0 frames=9600 PASS
+ymt2_0_1.ym 48000 2 32 peak=13764 stereo=0 frames=9600 PASS
+ymt2_0_1.ym 48000 4 16 peak=13278 stereo=0 frames=9600 PASS
+ymt2_0_1.ym 48000 4 32 peak=13278 stereo=0 frames=9600 PASS
+ymt2_0_1.ym 48000 8 16 peak=13480 stereo=0 frames=9600 PASS
+ymt2_0_1.ym 48000 8 32 peak=13480 stereo=0 frames=9600 PASS
+ymt2_1_0.ym 44100 2 16 peak=13854 stereo=0 frames=8820 PASS
+ymt2_1_0.ym 44100 2 32 peak=13854 stereo=0 frames=8820 PASS
+ymt2_1_0.ym 44100 4 16 peak=13309 stereo=0 frames=8820 PASS
+ymt2_1_0.ym 44100 4 32 peak=13309 stereo=0 frames=8820 PASS
+ymt2_1_0.ym 44100 8 16 peak=13228 stereo=0 frames=8820 PASS
+ymt2_1_0.ym 44100 8 32 peak=13228 stereo=0 frames=8820 PASS
+ymt2_1_0.ym 48000 2 16 peak=13764 stereo=0 frames=9600 PASS
+ymt2_1_0.ym 48000 2 32 peak=13764 stereo=0 frames=9600 PASS
+ymt2_1_0.ym 48000 4 16 peak=13278 stereo=0 frames=9600 PASS
+ymt2_1_0.ym 48000 4 32 peak=13278 stereo=0 frames=9600 PASS
+ymt2_1_0.ym 48000 8 16 peak=13480 stereo=0 frames=9600 PASS
+ymt2_1_0.ym 48000 8 32 peak=13480 stereo=0 frames=9600 PASS
+ymt2_1_1.ym 44100 2 16 peak=13854 stereo=0 frames=8820 PASS
+ymt2_1_1.ym 44100 2 32 peak=13854 stereo=0 frames=8820 PASS
+ymt2_1_1.ym 44100 4 16 peak=13309 stereo=0 frames=8820 PASS
+ymt2_1_1.ym 44100 4 32 peak=13309 stereo=0 frames=8820 PASS
+ymt2_1_1.ym 44100 8 16 peak=13228 stereo=0 frames=8820 PASS
+ymt2_1_1.ym 44100 8 32 peak=13228 stereo=0 frames=8820 PASS
+ymt2_1_1.ym 48000 2 16 peak=13764 stereo=0 frames=9600 PASS
+ymt2_1_1.ym 48000 2 32 peak=13764 stereo=0 frames=9600 PASS
+ymt2_1_1.ym 48000 4 16 peak=13278 stereo=0 frames=9600 PASS
+ymt2_1_1.ym 48000 4 32 peak=13278 stereo=0 frames=9600 PASS
+ymt2_1_1.ym 48000 8 16 peak=13480 stereo=0 frames=9600 PASS
+ymt2_1_1.ym 48000 8 32 peak=13480 stereo=0 frames=9600 PASS

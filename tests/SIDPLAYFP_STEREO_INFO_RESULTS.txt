@@ -1,0 +1,1 @@
+144 codec/settings combinations; live values, idle and failed endpoint OK; 36 additional SidplayFP chip-count configurations

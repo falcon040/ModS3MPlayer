@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseSmall|Win32"><Configuration>ReleaseSmall</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseSmall|x64"><Configuration>ReleaseSmall</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{3AB73465-37B9-5F16-85D1-A6498BE25168}</ProjectGuid>
+    <RootNamespace>uadeengine</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseSmall|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseSmall|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <UADE_ROOT>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..'))\</UADE_ROOT>
+    <OutDir>$(UADE_ROOT)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(UADE_ROOT)obj\$(Platform)\$(Configuration)\$(MSBuildProjectName)\</IntDir>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <PropertyGroup><TargetName>uadeengine</TargetName></PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <Optimization>Disabled</Optimization>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/bigobj /Zc:preprocessor %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;WIN32_LEAN_AND_MEAN;NOMINMAX;_WIN32_WINNT=0x0601;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);$(UADE_ROOT)engine;$(UADE_ROOT)uadecore;$(UADE_ROOT)uadecore\include;$(UADE_ROOT)common;$(UADE_ROOT)generated;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>compat.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/bigobj /Zc:preprocessor %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;WIN32_LEAN_AND_MEAN;NOMINMAX;_WIN32_WINNT=0x0601;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);$(UADE_ROOT)engine;$(UADE_ROOT)uadecore;$(UADE_ROOT)uadecore\include;$(UADE_ROOT)common;$(UADE_ROOT)generated;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>compat.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseSmall|Win32'">
+    <ClCompile>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <Optimization>MinSpace</Optimization>
+      <FavorSizeOrSpeed>Size</FavorSizeOrSpeed>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <DebugInformationFormat>None</DebugInformationFormat>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/bigobj /Zc:preprocessor /Gw %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;WIN32_LEAN_AND_MEAN;NOMINMAX;_WIN32_WINNT=0x0601;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);$(UADE_ROOT)engine;$(UADE_ROOT)uadecore;$(UADE_ROOT)uadecore\include;$(UADE_ROOT)common;$(UADE_ROOT)generated;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>compat.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <Optimization>Disabled</Optimization>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/bigobj /Zc:preprocessor %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;WIN32_LEAN_AND_MEAN;NOMINMAX;_WIN32_WINNT=0x0601;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);$(UADE_ROOT)engine;$(UADE_ROOT)uadecore;$(UADE_ROOT)uadecore\include;$(UADE_ROOT)common;$(UADE_ROOT)generated;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>compat.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/bigobj /Zc:preprocessor %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;WIN32_LEAN_AND_MEAN;NOMINMAX;_WIN32_WINNT=0x0601;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);$(UADE_ROOT)engine;$(UADE_ROOT)uadecore;$(UADE_ROOT)uadecore\include;$(UADE_ROOT)common;$(UADE_ROOT)generated;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>compat.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseSmall|x64'">
+    <ClCompile>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <Optimization>MinSpace</Optimization>
+      <FavorSizeOrSpeed>Size</FavorSizeOrSpeed>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <DebugInformationFormat>None</DebugInformationFormat>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/bigobj /Zc:preprocessor /Gw %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;WIN32_LEAN_AND_MEAN;NOMINMAX;_WIN32_WINNT=0x0601;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);$(UADE_ROOT)engine;$(UADE_ROOT)uadecore;$(UADE_ROOT)uadecore\include;$(UADE_ROOT)common;$(UADE_ROOT)generated;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>compat.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="$(UADE_ROOT)uadecore/newcpu.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/memory.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/custom.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/cia.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/audio.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/compiler.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/missing.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/sd-sound.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/md-support.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/cfgfile.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/fpp.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/debug.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/readcpu.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/uade.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/uadeipc.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/uademain.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/sinctable.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/text_scope.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)common/amifilemagic.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)common/eagleplayer.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)common/effects.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)common/uadeconf.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)common/support.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)common/uadecontrol.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(IntDir)cpudefs.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(IntDir)cpuemu.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(IntDir)cpustbl.c"><PreprocessorDefinitions>UADE_EMBEDDED_SOURCE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile Include="$(IntDir)uade_resources.c" />
+    <ClCompile Include="$(UADE_ROOT)engine/uadeengine.c" />
+    <ClCompile Include="$(UADE_ROOT)engine/legacy_support.c" />
+    <ClCompile Include="$(UADE_ROOT)engine/vfs.c" />
+    <ClCompile Include="$(UADE_ROOT)engine/resource_lzma.c" />
+    <ClCompile Include="$(UADE_ROOT)engine\platform.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="$(UADE_ROOT)common\amifilemagic.h" />
+    <ClInclude Include="$(UADE_ROOT)common\eagleplayer.h" />
+    <ClInclude Include="$(UADE_ROOT)common\effects.h" />
+    <ClInclude Include="$(UADE_ROOT)common\md5.h" />
+    <ClInclude Include="$(UADE_ROOT)common\songdb.h" />
+    <ClInclude Include="$(UADE_ROOT)common\songinfo.h" />
+    <ClInclude Include="$(UADE_ROOT)common\support.h" />
+    <ClInclude Include="$(UADE_ROOT)common\uadeconf.h" />
+    <ClInclude Include="$(UADE_ROOT)common\uadeconfstructure.h" />
+    <ClInclude Include="$(UADE_ROOT)common\uadecontrol.h" />
+    <ClInclude Include="$(UADE_ROOT)common\uadestate.h" />
+    <ClInclude Include="$(UADE_ROOT)common\unixwalkdir.h" />
+    <ClInclude Include="$(UADE_ROOT)common\vplist.h" />
+    <ClInclude Include="$(UADE_ROOT)engine\compat.h" />
+    <ClInclude Include="$(UADE_ROOT)engine\internal.h" />
+    <ClInclude Include="$(UADE_ROOT)engine\uadeengine.h" />
+    <ClInclude Include="$(UADE_ROOT)engine\vfs.h" />
+    <ClInclude Include="$(UADE_ROOT)engine\resource_lzma_model.h" />
+    <ClInclude Include="$(UADE_ROOT)engine\resource_lzma.h" />
+    <ClInclude Include="$(UADE_ROOT)generated\uade_resources.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\amigafilter.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\amigamsg.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\audio.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\cia.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\commpipe.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\compiler.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\compilersupport.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\custom.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\debug.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\events.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\execlib.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\gensound.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\memory.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\newcpu.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\options.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\osemu.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\ossupport.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\readcpu.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\sinctable.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\sysdeps.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\sysincludes.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\text_scope.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\uade.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\uadeconfig.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\uadeconstants.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\uadeipc.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\uadeutils.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\uae.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\unixatomic.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\include\unixsupport.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\machdep\m68k.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\machdep\maccess.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\sysconfig.h" />
+    <ClInclude Include="$(UADE_ROOT)uadecore\target.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(UADE_ROOT)tools\build68k\build68k.vcxproj"><Project>{0184738A-BB37-5796-BD7A-5A91754C0810}</Project><ReferenceOutputAssembly>false</ReferenceOutputAssembly><LinkLibraryDependencies>false</LinkLibraryDependencies></ProjectReference>
+    <ProjectReference Include="$(UADE_ROOT)tools\gencpu\gencpu.vcxproj"><Project>{591F7D48-8AC6-5554-86AD-BAA360B0F8C0}</Project><ReferenceOutputAssembly>false</ReferenceOutputAssembly><LinkLibraryDependencies>false</LinkLibraryDependencies></ProjectReference>
+    <ProjectReference Include="$(UADE_ROOT)tools\uaderesgen\uaderesgen.vcxproj"><Project>{F145202E-6C52-5EAC-89A1-6A8423C436E0}</Project><ReferenceOutputAssembly>false</ReferenceOutputAssembly><LinkLibraryDependencies>false</LinkLibraryDependencies></ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="GenerateCpu" BeforeTargets="ClCompile" DependsOnTargets="ResolveProjectReferences" Inputs="$(OutDir)build68k.exe;$(OutDir)gencpu.exe;$(UADE_ROOT)uadecore\table68k" Outputs="$(IntDir)cpudefs.c;$(IntDir)cpuemu.c;$(IntDir)cpustbl.c;$(IntDir)cputbl.h">
+    <MakeDir Directories="$(IntDir)" />
+    <Exec Command="&quot;$(OutDir)build68k.exe&quot; &lt; &quot;$(UADE_ROOT)uadecore\table68k&quot; &gt; &quot;$(IntDir)cpudefs.c&quot;" />
+    <Exec Command="&quot;$(OutDir)gencpu.exe&quot;" WorkingDirectory="$(IntDir)" />
+  </Target>
+  <Target Name="EmbedResources" BeforeTargets="ClCompile" DependsOnTargets="ResolveProjectReferences">
+    <MakeDir Directories="$(IntDir)" />
+    <Exec Command="&quot;$(OutDir)uaderesgen.exe&quot; &quot;$(UADE_ROOT)resources&quot; &quot;$(IntDir)uade_resources.c&quot;" />
+  </Target>
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

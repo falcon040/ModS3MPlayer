@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Core"><UniqueIdentifier>{BB8433ED-F4D2-5519-B2F9-9FB363328510}</UniqueIdentifier></Filter>
+    <Filter Include="Common"><UniqueIdentifier>{CA984B89-FD11-5538-8C17-CC1B5BD84DFB}</UniqueIdentifier></Filter>
+    <Filter Include="Generated"><UniqueIdentifier>{17BCB5E4-89DD-5167-8977-A2F5A98C874E}</UniqueIdentifier></Filter>
+    <Filter Include="Engine"><UniqueIdentifier>{5EE46A26-E5FB-5CF3-A78B-5B5802599137}</UniqueIdentifier></Filter>
+    <Filter Include="Headers"><UniqueIdentifier>{216232E4-4E10-5AC7-95CF-D9C77899C9E6}</UniqueIdentifier></Filter>
+    <Filter Include="Tools"><UniqueIdentifier>{C0EDD951-1572-55F1-9397-F0ED27CBA0CB}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files"><UniqueIdentifier>{19DBD3B5-9675-5778-BB69-034FC6374AF1}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(UADE_ROOT)tools\uaderesgen.cpp"><Filter>Tools</Filter></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)tools\resource_lzma_encode.cpp"><Filter>Tools</Filter></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)engine\resource_lzma.c"><Filter>Tools</Filter></ClCompile>
+    <ClInclude Include="$(UADE_ROOT)tools\resource_lzma_encode.h"><Filter>Headers</Filter></ClInclude>
+    <ClInclude Include="$(UADE_ROOT)engine\resource_lzma.h"><Filter>Headers</Filter></ClInclude>
+    <ClInclude Include="$(UADE_ROOT)engine\resource_lzma_model.h"><Filter>Headers</Filter></ClInclude>
+  </ItemGroup>
+</Project>

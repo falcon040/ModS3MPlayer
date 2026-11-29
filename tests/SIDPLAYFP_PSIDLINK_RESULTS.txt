@@ -1,0 +1,113 @@
+Baseline (Start Fade Fix):
+song=1 rate=88200 AC RMS=2997.68 scope span=61212 PASS
+song=2 rate=88200 AC RMS=22.905 scope span=0 FAIL
+song=3 rate=88200 AC RMS=22.8768 scope span=0 FAIL
+song=4 rate=88200 AC RMS=22.9093 scope span=0 FAIL
+1/4 active renders
+
+Corrected PSIDLINK mapping:
+song=1 rate=88200 AC RMS=2997.69 scope span=61212 PASS
+song=2 rate=88200 AC RMS=2193.29 scope span=60066 PASS
+song=3 rate=88200 AC RMS=1730.42 scope span=61176 PASS
+song=4 rate=88200 AC RMS=4077.37 scope span=61212 PASS
+song=5 rate=88200 AC RMS=3753.75 scope span=61212 PASS
+song=6 rate=88200 AC RMS=2396.06 scope span=61212 PASS
+song=7 rate=88200 AC RMS=2563.42 scope span=61176 PASS
+song=8 rate=88200 AC RMS=1671.75 scope span=61212 PASS
+song=9 rate=88200 AC RMS=1149.35 scope span=61121 PASS
+song=10 rate=88200 AC RMS=2033.52 scope span=60315 PASS
+song=11 rate=88200 AC RMS=2207.66 scope span=61212 PASS
+song=12 rate=88200 AC RMS=2368.86 scope span=60695 PASS
+song=13 rate=88200 AC RMS=2422.88 scope span=61192 PASS
+song=14 rate=88200 AC RMS=3657.13 scope span=61212 PASS
+song=15 rate=88200 AC RMS=2050.69 scope span=61212 PASS
+song=16 rate=88200 AC RMS=278.356 scope span=24496 PASS
+song=17 rate=88200 AC RMS=296.94 scope span=33368 PASS
+song=18 rate=88200 AC RMS=458.077 scope span=43278 PASS
+song=19 rate=88200 AC RMS=542.307 scope span=48185 PASS
+song=20 rate=88200 AC RMS=641.802 scope span=55362 PASS
+song=21 rate=88200 AC RMS=608.443 scope span=58876 PASS
+song=22 rate=88200 AC RMS=911.893 scope span=44550 PASS
+song=23 rate=88200 AC RMS=1531.82 scope span=61212 PASS
+song=24 rate=88200 AC RMS=401.64 scope span=39327 PASS
+song=25 rate=88200 AC RMS=368.826 scope span=36566 PASS
+song=26 rate=88200 AC RMS=360.189 scope span=37514 PASS
+song=27 rate=88200 AC RMS=442.802 scope span=49659 PASS
+song=28 rate=88200 AC RMS=594.264 scope span=51857 PASS
+song=29 rate=88200 AC RMS=358.97 scope span=17464 PASS
+song=30 rate=88200 AC RMS=463.858 scope span=39008 PASS
+song=31 rate=88200 AC RMS=834.491 scope span=58814 PASS
+song=32 rate=88200 AC RMS=841.376 scope span=60235 PASS
+song=33 rate=88200 AC RMS=446.995 scope span=50074 PASS
+song=34 rate=88200 AC RMS=275.53 scope span=19012 PASS
+song=35 rate=88200 AC RMS=913.502 scope span=61212 PASS
+song=36 rate=88200 AC RMS=1771.5 scope span=61011 PASS
+song=37 rate=88200 AC RMS=449.103 scope span=46514 PASS
+song=38 rate=88200 AC RMS=559.957 scope span=49937 PASS
+song=39 rate=88200 AC RMS=263.997 scope span=16049 PASS
+song=40 rate=88200 AC RMS=690.55 scope span=56441 PASS
+song=41 rate=88200 AC RMS=359.339 scope span=26497 PASS
+song=42 rate=88200 AC RMS=314.316 scope span=17602 PASS
+song=43 rate=88200 AC RMS=872.972 scope span=61212 PASS
+song=1 rate=96000 AC RMS=2996.7 scope span=61212 PASS
+song=2 rate=96000 AC RMS=2191.66 scope span=60066 PASS
+song=3 rate=96000 AC RMS=1729.35 scope span=61192 PASS
+song=4 rate=96000 AC RMS=4078.3 scope span=61212 PASS
+song=1 rate=176400 AC RMS=2996.62 scope span=61212 PASS
+song=2 rate=176400 AC RMS=2191.71 scope span=60066 PASS
+song=3 rate=176400 AC RMS=1729.91 scope span=61212 PASS
+song=4 rate=176400 AC RMS=4077.88 scope span=61212 PASS
+song=1 rate=192000 AC RMS=2997.37 scope span=61212 PASS
+song=2 rate=192000 AC RMS=2191.71 scope span=60066 PASS
+song=3 rate=192000 AC RMS=1730.14 scope span=61212 PASS
+song=4 rate=192000 AC RMS=4077.74 scope span=61212 PASS
+song=1 rate=352800 AC RMS=2997.41 scope span=61212 PASS
+song=2 rate=352800 AC RMS=2192.69 scope span=60066 PASS
+song=3 rate=352800 AC RMS=1730.68 scope span=61212 PASS
+song=4 rate=352800 AC RMS=4077.21 scope span=61212 PASS
+song=1 rate=384000 AC RMS=2998.44 scope span=61212 PASS
+song=2 rate=384000 AC RMS=2193.79 scope span=60066 PASS
+song=3 rate=384000 AC RMS=1730.83 scope span=61212 PASS
+song=4 rate=384000 AC RMS=4076.94 scope span=61212 PASS
+63/63 active renders
+
+Existing start-fade capture regression, previous/current, 36 configurations each:
+PCM: 0/36 exact; max delta 48 PCM16 units (independent process captures).
+DAC scopes: 36/36 exact; max delta 0.
+Restart: 0/36 exact; max delta 48 PCM16 units.
+/mnt/data/badcat_i.dat 88200 chips=1 capture OK
+/mnt/data/badcat_i.dat 96000 chips=1 capture OK
+/mnt/data/badcat_i.dat 176400 chips=1 capture OK
+/mnt/data/badcat_i.dat 192000 chips=1 capture OK
+/mnt/data/badcat_i.dat 352800 chips=1 capture OK
+/mnt/data/badcat_i.dat 384000 chips=1 capture OK
+/mnt/data/afterbur.dat 88200 chips=1 capture OK
+/mnt/data/afterbur.dat 96000 chips=1 capture OK
+/mnt/data/afterbur.dat 176400 chips=1 capture OK
+/mnt/data/afterbur.dat 192000 chips=1 capture OK
+/mnt/data/afterbur.dat 352800 chips=1 capture OK
+/mnt/data/afterbur.dat 384000 chips=1 capture OK
+/mnt/data/Echoes.sid 88200 chips=1 capture OK
+/mnt/data/Echoes.sid 96000 chips=1 capture OK
+/mnt/data/Echoes.sid 176400 chips=1 capture OK
+/mnt/data/Echoes.sid 192000 chips=1 capture OK
+/mnt/data/Echoes.sid 352800 chips=1 capture OK
+/mnt/data/Echoes.sid 384000 chips=1 capture OK
+/mnt/data/Echofied_6581.sid 88200 chips=1 capture OK
+/mnt/data/Echofied_6581.sid 96000 chips=1 capture OK
+/mnt/data/Echofied_6581.sid 176400 chips=1 capture OK
+/mnt/data/Echofied_6581.sid 192000 chips=1 capture OK
+/mnt/data/Echofied_6581.sid 352800 chips=1 capture OK
+/mnt/data/Echofied_6581.sid 384000 chips=1 capture OK
+tests/fixtures/sidfp_psid3_dual.sid 88200 chips=2 capture OK
+tests/fixtures/sidfp_psid3_dual.sid 96000 chips=2 capture OK
+tests/fixtures/sidfp_psid3_dual.sid 176400 chips=2 capture OK
+tests/fixtures/sidfp_psid3_dual.sid 192000 chips=2 capture OK
+tests/fixtures/sidfp_psid3_dual.sid 352800 chips=2 capture OK
+tests/fixtures/sidfp_psid3_dual.sid 384000 chips=2 capture OK
+tests/fixtures/sidfp_psid4_triple.sid 88200 chips=3 capture OK
+tests/fixtures/sidfp_psid4_triple.sid 96000 chips=3 capture OK
+tests/fixtures/sidfp_psid4_triple.sid 176400 chips=3 capture OK
+tests/fixtures/sidfp_psid4_triple.sid 192000 chips=3 capture OK
+tests/fixtures/sidfp_psid4_triple.sid 352800 chips=3 capture OK
+tests/fixtures/sidfp_psid4_triple.sid 384000 chips=3 capture OK

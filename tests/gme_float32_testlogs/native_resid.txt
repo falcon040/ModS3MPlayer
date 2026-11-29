@@ -1,0 +1,12 @@
+6581 filter=0 voice=1 L/R RMS=5555.61/159.268
+6581 filter=0 voice=2 L/R RMS=337.896/5718.65
+6581 filter=0 voice=3 L/R RMS=5555.56/159.274
+6581 filter=1 voice=1 L/R RMS=3908.44/168.944
+6581 filter=1 voice=2 L/R RMS=472.547/4212.66
+6581 filter=1 voice=3 L/R RMS=3908.15/168.915
+8580 filter=0 voice=1 L/R RMS=4202.06/25.378
+8580 filter=0 voice=2 L/R RMS=55.2114/4231.27
+8580 filter=0 voice=3 L/R RMS=4202.21/25.3547
+8580 filter=1 voice=1 L/R RMS=4289.2/18.4374
+8580 filter=1 voice=2 L/R RMS=24.2274/4292.41
+8580 filter=1 voice=3 L/R RMS=4289.24/18.3427

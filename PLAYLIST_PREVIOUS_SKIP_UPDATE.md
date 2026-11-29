@@ -1,0 +1,9 @@
+# Playlist: skip unplayable entries backwards
+
+Base: ModS3MPlayer_VS2022_VGM_IT_STM_MTM_669_MSVC_Fix.zip.
+
+Previously ChangeTrack(-1) selected the previous entry, but PlaybackFinished always advanced on a decoder/file failure, often bouncing back to the track just left. The UI-thread navigation model now preserves the backward direction across failed playback attempts. Previous retains the existing wrap-around at the beginning, with at most one complete pass (including the original track as the last candidate). All-invalid lists stop. Entries are never deleted or blacklisted. A successful natural end restores normal forward progression or repeat-one. Forward, Stop, direct playlist selection, new playlist, subsong and actual manual codec changes cancel the previous search. Idle Previous still selects without starting playback; a subsequent Play tries that entry and skips backwards on failure. Existing audio configuration restart sequencing is retained. A decoder failure is determined by its returned success status (or caught exception), not by file extension or sound level; a decoder that reports success on silent audio is not detected by this change.
+
+Changed: src/main.cpp, new src/playlist_navigation.h and its project/filter entries. No audio, decoder, layout, build-option or archive changes.
+
+Verification: Linux GCC C++17 portable test of the same navigation model used in main.cpp, with -Wall -Wextra -Werror and AddressSanitizer/UndefinedBehaviorSanitizer; all assertions passed (consecutive failed candidates, wrap, repeat, normal forward completion, manual overrides, empty/single/all-invalid lists and 5000 entries). Existing playlist_popup_regression also passed. Native Win32 GUI/VS2022 build and real playback interaction not executed. Existing optional SidplayFP filters file is not supplied in the base archive; no project changes for that issue.

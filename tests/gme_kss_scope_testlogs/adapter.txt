@@ -1,0 +1,48 @@
+/tmp/gme/test.nsf 44100 2 16 frames=22528 peak=0.554321 fractional=44462 scope=9346,10241,0,0 hash=1574710139611765899 PASS
+/tmp/gme/test.nsf 44100 2 32 frames=22528 peak=0.554321 fractional=44462 scope=9346,10241,0,0 hash=1574710139611765899 PASS
+/tmp/gme/test.nsf 44100 4 16 frames=22528 peak=0.543275 fractional=44508 scope=9346,10241,0,0 hash=14110873694887018585 PASS
+/tmp/gme/test.nsf 44100 4 32 frames=22528 peak=0.543275 fractional=44508 scope=9346,10241,0,0 hash=14110873694887018585 PASS
+/tmp/gme/test.nsf 44100 8 16 frames=22528 peak=0.549735 fractional=44516 scope=9346,10241,0,0 hash=284637009853491869 PASS
+/tmp/gme/test.nsf 44100 8 32 frames=22528 peak=0.549735 fractional=44516 scope=9346,10241,0,0 hash=284637009853491869 PASS
+/tmp/gme/test.nsf 48000 2 16 frames=24064 peak=0.547959 fractional=47460 scope=9347,10092,0,0 hash=16144652657633235079 PASS
+/tmp/gme/test.nsf 48000 2 32 frames=24064 peak=0.547959 fractional=47460 scope=9347,10092,0,0 hash=16144652657633235079 PASS
+/tmp/gme/test.nsf 48000 4 16 frames=24064 peak=0.551295 fractional=47548 scope=9347,10092,0,0 hash=3439674589758451689 PASS
+/tmp/gme/test.nsf 48000 4 32 frames=24064 peak=0.551295 fractional=47548 scope=9347,10092,0,0 hash=3439674589758451689 PASS
+/tmp/gme/test.nsf 48000 8 16 frames=24064 peak=0.559563 fractional=47552 scope=9347,10092,0,0 hash=14718892722393050825 PASS
+/tmp/gme/test.nsf 48000 8 32 frames=24064 peak=0.559563 fractional=47552 scope=9347,10092,0,0 hash=14718892722393050825 PASS
+/tmp/gme/test.vgz 44100 2 16 frames=22528 peak=0.356174 fractional=44923 scope=2740,4054,2044,6201 hash=6177477063941433399 PASS
+/tmp/gme/test.vgz 44100 2 32 frames=22528 peak=0.356174 fractional=44923 scope=2740,4054,2044,6201 hash=6177477063941433399 PASS
+/tmp/gme/test.vgz 44100 4 16 frames=22528 peak=0.356269 fractional=44927 scope=2740,4054,2044,6201 hash=17042474184776965027 PASS
+/tmp/gme/test.vgz 44100 4 32 frames=22528 peak=0.356269 fractional=44927 scope=2740,4054,2044,6201 hash=17042474184776965027 PASS
+/tmp/gme/test.vgz 44100 8 16 frames=22528 peak=0.35662 fractional=44909 scope=2740,4054,2044,6201 hash=13340829779733713414 PASS
+/tmp/gme/test.vgz 44100 8 32 frames=22528 peak=0.35662 fractional=44909 scope=2740,4054,2044,6201 hash=13340829779733713414 PASS
+/tmp/gme/test.vgz 48000 2 16 frames=24064 peak=0.35433 fractional=47980 scope=2740,4060,2039,6213 hash=12865480081372428300 PASS
+/tmp/gme/test.vgz 48000 2 32 frames=24064 peak=0.35433 fractional=47980 scope=2740,4060,2039,6213 hash=12865480081372428300 PASS
+/tmp/gme/test.vgz 48000 4 16 frames=24064 peak=0.355419 fractional=47970 scope=2740,4060,2039,6213 hash=374158098638469908 PASS
+/tmp/gme/test.vgz 48000 4 32 frames=24064 peak=0.355419 fractional=47970 scope=2740,4060,2039,6213 hash=374158098638469908 PASS
+/tmp/gme/test.vgz 48000 8 16 frames=24064 peak=0.356214 fractional=47959 scope=2740,4060,2039,6213 hash=5960976641001831719 PASS
+/tmp/gme/test.vgz 48000 8 32 frames=24064 peak=0.356214 fractional=47959 scope=2740,4060,2039,6213 hash=5960976641001831719 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 44100 2 16 frames=176640 peak=0.16055 fractional=317048 scope=4170,3142,2168,1440 hash=16895800649780058853 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 44100 2 32 frames=176640 peak=0.16055 fractional=317048 scope=4170,3142,2168,1440 hash=16895800649780058853 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 44100 4 16 frames=176640 peak=0.160995 fractional=317056 scope=4170,3142,2168,1440 hash=13135364576839627129 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 44100 4 32 frames=176640 peak=0.160995 fractional=317056 scope=4170,3142,2168,1440 hash=13135364576839627129 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 44100 8 16 frames=176640 peak=0.161007 fractional=317016 scope=4170,3142,2168,1440 hash=9423822567915818301 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 44100 8 32 frames=176640 peak=0.161007 fractional=317016 scope=4170,3142,2168,1440 hash=9423822567915818301 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 48000 2 16 frames=192000 peak=0.159012 fractional=344572 scope=4172,3242,2173,1441 hash=18178198932905145673 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 48000 2 32 frames=192000 peak=0.159012 fractional=344572 scope=4172,3242,2173,1441 hash=18178198932905145673 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 48000 4 16 frames=192000 peak=0.159093 fractional=344526 scope=4172,3242,2173,1441 hash=6086362975458004481 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 48000 4 32 frames=192000 peak=0.159093 fractional=344526 scope=4172,3242,2173,1441 hash=6086362975458004481 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 48000 8 16 frames=192000 peak=0.159107 fractional=344548 scope=4172,3242,2173,1441 hash=14001906662850617457 PASS
+/mnt/data/Crystal Score - Battlestar Galactica Theme.kss 48000 8 32 frames=192000 peak=0.159107 fractional=344548 scope=4172,3242,2173,1441 hash=14001906662850617457 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 44100 2 16 frames=176640 peak=0.0814324 fractional=204372 scope=2622,2645,2658,0 hash=9648741841181724345 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 44100 2 32 frames=176640 peak=0.0814324 fractional=204372 scope=2622,2645,2658,0 hash=9648741841181724345 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 44100 4 16 frames=176640 peak=0.0804211 fractional=204462 scope=2622,2645,2658,0 hash=3323147233727243169 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 44100 4 32 frames=176640 peak=0.0804211 fractional=204462 scope=2622,2645,2658,0 hash=3323147233727243169 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 44100 8 16 frames=176640 peak=0.0874689 fractional=204432 scope=2622,2645,2658,0 hash=18299257302687892491 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 44100 8 32 frames=176640 peak=0.0874689 fractional=204432 scope=2622,2645,2658,0 hash=18299257302687892491 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 48000 2 16 frames=192000 peak=0.0848513 fractional=221940 scope=2574,2643,2515,0 hash=9807237679525723379 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 48000 2 32 frames=192000 peak=0.0848513 fractional=221940 scope=2574,2643,2515,0 hash=9807237679525723379 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 48000 4 16 frames=192000 peak=0.0872492 fractional=222020 scope=2574,2643,2515,0 hash=12553038649195618417 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 48000 4 32 frames=192000 peak=0.0872492 fractional=222020 scope=2574,2643,2515,0 hash=12553038649195618417 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 48000 8 16 frames=192000 peak=0.0876762 fractional=221980 scope=2574,2643,2515,0 hash=7813212907401765969 PASS
+/mnt/data/Dandan - Xtazy intro part1.kss 48000 8 32 frames=192000 peak=0.0876762 fractional=221980 scope=2574,2643,2515,0 hash=7813212907401765969 PASS

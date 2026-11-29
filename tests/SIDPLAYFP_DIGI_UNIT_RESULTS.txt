@@ -1,0 +1,1 @@
+PASS nibble order, repeat, dual samples, stop, scale/gain, Galway noise, invalid scale, reset/disable

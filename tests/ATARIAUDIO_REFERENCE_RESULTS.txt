@@ -1,0 +1,113 @@
+Intensity 88200 Hz peak=26338 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=356e5d910ef0745
+Intensity 96000 Hz peak=26334 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=ab11311c5cd605ad
+Intensity 176400 Hz peak=27710 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=472ede18867e71ab F reference MATCH
+Intensity 192000 Hz peak=27711 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=fa261c05a65eb255
+Intensity 352800 Hz peak=27712 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=c27d8b06e88dec97
+Intensity 384000 Hz peak=27713 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=a0f57e69edc836d8
+Thunderdome 88200 Hz peak=31666 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=6d491c9875541492
+Thunderdome 96000 Hz peak=31664 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=6748c056d3a74ffe
+Thunderdome 176400 Hz peak=31677 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=51800f2232dab834 F reference MATCH
+Thunderdome 192000 Hz peak=31669 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=5547fc66fb166cba
+Thunderdome 352800 Hz peak=31678 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=f97e02b969cf6f87
+Thunderdome 384000 Hz peak=31678 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=83c72f7dd3a54b65
+Lethal Xcess 88200 Hz peak=4421 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=2ebf5bf37433ec29
+Lethal Xcess 96000 Hz peak=4423 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=aae400e7c69816ee
+Lethal Xcess 176400 Hz peak=4423 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=f35a2da71f94d423
+Lethal Xcess 192000 Hz peak=4423 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=5448fbaeb3d4cd11
+Lethal Xcess 352800 Hz peak=4423 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=40d155e38ada3812
+Lethal Xcess 384000 Hz peak=4423 rails=0 stereo=1 DMA visual frames=0 mono sum error=1 hash=5f778b91c6225604
+Subsong 1
+Lethal Xcess (STe) | Mad Max |  | rate=50 | unpacked=53802 | subsongs=7 | duration=143
+running=1 peak=4423 rails=0 dma nonzero=0
+Subsong 2
+Lethal Xcess (STe) | Mad Max |  | rate=50 | unpacked=53802 | subsongs=7 | duration=143
+running=1 peak=31001 rails=0 dma nonzero=643103
+Subsong 3
+Lethal Xcess (STe) | Mad Max |  | rate=50 | unpacked=53802 | subsongs=7 | duration=143
+running=1 peak=10298 rails=0 dma nonzero=687187
+Subsong 4
+Lethal Xcess (STe) | Mad Max |  | rate=50 | unpacked=53802 | subsongs=7 | duration=143
+running=1 peak=11706 rails=0 dma nonzero=0
+Subsong 5
+Lethal Xcess (STe) | Mad Max |  | rate=50 | unpacked=53802 | subsongs=7 | duration=143
+running=1 peak=15416 rails=0 dma nonzero=518823
+Subsong 6
+Lethal Xcess (STe) | Mad Max |  | rate=50 | unpacked=53802 | subsongs=7 | duration=143
+running=1 peak=15799 rails=0 dma nonzero=449422
+Subsong 7
+Lethal Xcess (STe) | Mad Max |  | rate=50 | unpacked=53802 | subsongs=7 | duration=143
+running=1 peak=19998 rails=0 dma nonzero=682494
+TONE 44100 1000 PASS
+TONE 48000 1000 PASS
+TONE 88200 1000 PASS
+TONE 96000 1000 PASS
+TONE 176400 1000 PASS
+TONE 192000 1000 PASS
+TONE 352800 1000 PASS
+TONE 384000 1000 PASS
+DMA stereo mode 0 PASS
+DMA stereo mode 1 PASS
+DMA stereo mode 2 PASS
+DMA stereo mode 3 PASS
+Intensity_200hz.sndh 44100 2 16 peak=12520 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 44100 2 32 peak=12520 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 44100 4 16 peak=12421 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 44100 4 32 peak=12421 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 44100 8 16 peak=12365 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 44100 8 32 peak=12365 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 48000 2 16 peak=12125 stereo=1 frames=48128 PASS
+Intensity_200hz.sndh 48000 2 32 peak=12125 stereo=1 frames=48128 PASS
+Intensity_200hz.sndh 48000 4 16 peak=12488 stereo=1 frames=48128 PASS
+Intensity_200hz.sndh 48000 4 32 peak=12488 stereo=1 frames=48128 PASS
+Intensity_200hz.sndh 48000 8 16 peak=12472 stereo=1 frames=48128 PASS
+Intensity_200hz.sndh 48000 8 32 peak=12472 stereo=1 frames=48128 PASS
+Thunderdome.sndh 44100 2 16 peak=26085 stereo=1 frames=44544 PASS
+Thunderdome.sndh 44100 2 32 peak=26085 stereo=1 frames=44544 PASS
+Thunderdome.sndh 44100 4 16 peak=26130 stereo=1 frames=44544 PASS
+Thunderdome.sndh 44100 4 32 peak=26130 stereo=1 frames=44544 PASS
+Thunderdome.sndh 44100 8 16 peak=26066 stereo=1 frames=44544 PASS
+Thunderdome.sndh 44100 8 32 peak=26066 stereo=1 frames=44544 PASS
+Thunderdome.sndh 48000 2 16 peak=26105 stereo=1 frames=48128 PASS
+Thunderdome.sndh 48000 2 32 peak=26105 stereo=1 frames=48128 PASS
+Thunderdome.sndh 48000 4 16 peak=26109 stereo=1 frames=48128 PASS
+Thunderdome.sndh 48000 4 32 peak=26109 stereo=1 frames=48128 PASS
+Thunderdome.sndh 48000 8 16 peak=26013 stereo=1 frames=48128 PASS
+Thunderdome.sndh 48000 8 32 peak=26013 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 44100 2 16 peak=2566 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 44100 2 32 peak=2566 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 44100 4 16 peak=2701 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 44100 4 32 peak=2701 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 44100 8 16 peak=2736 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 44100 8 32 peak=2736 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 48000 2 16 peak=2778 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 48000 2 32 peak=2778 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 48000 4 16 peak=2914 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 48000 4 32 peak=2914 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 48000 8 16 peak=2920 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 48000 8 32 peak=2920 stereo=1 frames=48128 PASS
+144 codec/settings combinations; live values, idle and failed endpoint OK; 36 additional SidplayFP chip-count configurations
+7 prescalers: exact deadlines, zero=256 and split clock equivalence PASS
+Free-running counter / IER / IMR PASS
+Reference 88200 Hz: 614 real 68000 IRQ calls PASS
+Reference 96000 Hz: 614 real 68000 IRQ calls PASS
+Reference 176400 Hz: 614 real 68000 IRQ calls PASS
+Reference 192000 Hz: 614 real 68000 IRQ calls PASS
+Reference 352800 Hz: 614 real 68000 IRQ calls PASS
+Reference 384000 Hz: 614 real 68000 IRQ calls PASS
+Experimental 88200 Hz: 614 real 68000 IRQ calls PASS
+Experimental 96000 Hz: 614 real 68000 IRQ calls PASS
+Experimental 176400 Hz: 614 real 68000 IRQ calls PASS
+Experimental 192000 Hz: 614 real 68000 IRQ calls PASS
+Experimental 352800 Hz: 614 real 68000 IRQ calls PASS
+Experimental 384000 Hz: 614 real 68000 IRQ calls PASS
+Microwire shift / busy / 128-cycle completion PASS
+8-byte DMA FIFO / RAM mutation / drain PASS
+MFP pending / mask / priority / software EOI / vector PASS
+Blitter smudge PASS
+68000 timed PSG pulse (22 samples) PASS
+12 STF/PWM filter-response comparisons (legacy and weighted) PASS
+24 YM ABC direction tests PASS
+4 LMC control and tone-response matrices PASS
+24 YM4 stereo/mono and 6 sinus SID rendering tests PASS
+6 SNDH duration/unknown tests PASS
+10000 deterministic malformed-input mutations PASS; accepted=2844, YM renders=962

@@ -1,0 +1,56 @@
+Hippel ST adapter test (12 configurations):
+uadecore: No more songs to play.
+uadecore: No more songs to play.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+44100 x2 16 bit peak=0.340201 rms=0.222496 OK
+44100 x2 32 bit peak=0.340283 rms=0.151528 OK
+44100 x4 16 bit peak=0.339829 rms=0.222498 OK
+44100 x4 32 bit peak=0.339666 rms=0.15153 OK
+44100 x8 16 bit peak=0.339939 rms=0.22246 OK
+44100 x8 32 bit peak=0.339674 rms=0.151475 OK
+48000 x2 16 bit peak=0.339673 rms=0.222473 OK
+48000 x2 32 bit peak=0.339643 rms=0.151347 OK
+48000 x4 16 bit peak=0.34024 rms=0.222492 OK
+48000 x4 32 bit peak=0.339114 rms=0.151375 OK
+48000 x8 16 bit peak=0.34028 rms=0.222492 OK
+48000 x8 32 bit peak=0.339121 rms=0.151374 OK
+
+Existing UADE adapter regression:
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+4mat - Madness.mod 44100 x 2 OK
+4mat - Madness.mod 44100 x 4 OK
+4mat - Madness.mod 44100 x 8 OK
+4mat - Madness.mod 48000 x 2 OK
+4mat - Madness.mod 48000 x 4 OK
+4mat - Madness.mod 48000 x 8 OK
+J.Hippel-Astaroth.FC4 44100 x 2 OK
+J.Hippel-Astaroth.FC4 44100 x 4 OK
+J.Hippel-Astaroth.FC4 44100 x 8 OK
+J.Hippel-Astaroth.FC4 48000 x 2 OK
+J.Hippel-Astaroth.FC4 48000 x 4 OK
+J.Hippel-Astaroth.FC4 48000 x 8 OK
+
+Registry regression:
+333 embedded tags, 4 extracted ZIP candidates

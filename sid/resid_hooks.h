@@ -1,0 +1,24 @@
+#pragma once
+#include <cstdint>
+
+// Optional chip backend for the legacy PSID/DAT CPU and replay scheduler.
+// A null hook leaves Sidplay on its original audio path. Thread-local because
+// only the playback worker may own the legacy (global-state) emulator.
+struct ResidHooks {
+    virtual ~ResidHooks() = default;
+    virtual void configure(unsigned clock, unsigned rate) noexcept = 0;
+    virtual void reset() noexcept = 0;
+    virtual void beginReplay() noexcept = 0;
+    virtual void endReplay() noexcept = 0;
+    virtual void cpuStep(unsigned cycles) noexcept = 0;
+    virtual void write(unsigned reg, unsigned value) noexcept = 0;
+    virtual unsigned read(unsigned reg) noexcept = 0;
+    virtual void* render(void* buffer, unsigned frames) noexcept = 0;
+    virtual bool hasSignal() const noexcept = 0;
+};
+inline thread_local ResidHooks* gResidHooks = nullptr;
+// The original scheduler uses a PCM16 pointer to count frames. Optional
+// normalized float capture is indexed by that same pointer (also on retries).
+struct ResidFloatCapture { int16_t* base=nullptr; float* samples=nullptr; unsigned count=0; };
+inline thread_local ResidFloatCapture gResidFloatCapture;
+

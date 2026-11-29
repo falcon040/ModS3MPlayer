@@ -1,0 +1,2 @@
+3456 DSP and resampler information configurations OK
+192 codec/settings combinations; 36 additional SidplayFP chip-count configurations

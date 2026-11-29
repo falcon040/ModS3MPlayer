@@ -1,0 +1,42 @@
+PASS 4mat - Madness.mod: 1764044 bytes, SHA256 f3243b515ed409ffd72a3b2d0521ebef8acb7784b4b5dc220923aed8b7fb782d
+Rendered 441000 frames
+Audio duration: 10.000 s
+Render time: 0.064 s
+Elapsed time: 0.079 s
+Render speed: 156.774x realtime
+PASS Dr.Awesome - Intromusic3.mod: 1764044 bytes, SHA256 d8eaebf26574bc755ea7ee81bab2abdce27deae57281acf8f815771536b1f093
+Rendered 441000 frames
+Audio duration: 10.000 s
+Render time: 0.077 s
+Elapsed time: 0.087 s
+Render speed: 129.757x realtime
+PASS GLOBULUS.HIP: 1764044 bytes, SHA256 1833a620df949ab7d636374b7177d7781d5ec78e9fe18dcea423210b1e07cbfa
+Rendered 441000 frames
+Audio duration: 10.000 s
+Render time: 0.076 s
+Elapsed time: 0.087 s
+Render speed: 131.712x realtime
+PASS J.Hippel-Astaroth.FC4: 1764044 bytes, SHA256 c04765bf9647ccd6b3955ad6739c20ff475e69d5a60eefe6ad5e40345684910c
+Rendered 441000 frames
+Audio duration: 10.000 s
+Render time: 0.073 s
+Elapsed time: 0.083 s
+Render speed: 136.163x realtime
+PASS auf_wiedersehen_monty.fc3: 1764044 bytes, SHA256 18c69d19c816bdf5a7bf5d3d5970aba4a68b3185a4d9b4cad95291879491e31c
+Rendered 441000 frames
+Audio duration: 10.000 s
+Render time: 0.096 s
+Elapsed time: 0.114 s
+Render speed: 103.662x realtime
+PASS rings_of_medusa.hp: 1764044 bytes, SHA256 388e253ee2126a3b8c8ca4f4b14396dbd81d7f73ecca5c59d9e4a42abc5aa649
+Rendered 441000 frames
+Audio duration: 10.000 s
+Render time: 0.068 s
+Elapsed time: 0.078 s
+Render speed: 146.592x realtime
+PASS Linux Release / MinSizeRel 10-second WAV identical: 4mat - Madness.mod
+PASS Linux Release / MinSizeRel 10-second WAV identical: Dr.Awesome - Intromusic3.mod
+PASS Linux Release / MinSizeRel 10-second WAV identical: GLOBULUS.HIP
+PASS Linux Release / MinSizeRel 10-second WAV identical: J.Hippel-Astaroth.FC4
+PASS Linux Release / MinSizeRel 10-second WAV identical: auf_wiedersehen_monty.fc3
+PASS Linux Release / MinSizeRel 10-second WAV identical: rings_of_medusa.hp

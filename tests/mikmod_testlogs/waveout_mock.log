@@ -1,0 +1,12 @@
+44100 2 16 frames=26624 peak=0.291321 fractional=0 PASS
+44100 2 32 frames=26624 peak=0.291312 fractional=53088 PASS
+44100 4 16 frames=26624 peak=0.291321 fractional=0 PASS
+44100 4 32 frames=26624 peak=0.291317 fractional=53089 PASS
+44100 8 16 frames=26624 peak=0.291321 fractional=0 PASS
+44100 8 32 frames=26624 peak=0.291316 fractional=53065 PASS
+48000 2 16 frames=29184 peak=0.291321 fractional=0 PASS
+48000 2 32 frames=29184 peak=0.291323 fractional=58222 PASS
+48000 4 16 frames=29184 peak=0.291321 fractional=0 PASS
+48000 4 32 frames=29184 peak=0.291329 fractional=58213 PASS
+48000 8 16 frames=29184 peak=0.291321 fractional=0 PASS
+48000 8 32 frames=29184 peak=0.291332 fractional=58189 PASS

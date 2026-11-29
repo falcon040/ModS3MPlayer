@@ -1,0 +1,87 @@
+Native PCM16 baseline:
+Intensity 88200 Hz peak=32767 rails=57 stereo=1
+Intensity 96000 Hz peak=32767 rails=62 stereo=1
+Intensity 176400 Hz peak=32767 rails=114 stereo=1
+Intensity 192000 Hz peak=32767 rails=124 stereo=1
+Intensity 352800 Hz peak=32767 rails=227 stereo=1
+Intensity 384000 Hz peak=32767 rails=249 stereo=1
+Lethal Xcess 88200 Hz peak=5550 rails=0 stereo=1
+Lethal Xcess 96000 Hz peak=5550 rails=0 stereo=1
+Lethal Xcess 176400 Hz peak=5552 rails=0 stereo=1
+Lethal Xcess 192000 Hz peak=5552 rails=0 stereo=1
+Lethal Xcess 352800 Hz peak=5553 rails=0 stereo=1
+Lethal Xcess 384000 Hz peak=5553 rails=0 stereo=1
+Native PCM16 fixed:
+Intensity 88200 Hz peak=27683 rails=0 stereo=1
+Intensity 96000 Hz peak=27686 rails=0 stereo=1
+Intensity 176400 Hz peak=27707 rails=0 stereo=1
+Intensity 192000 Hz peak=27706 rails=0 stereo=1
+Intensity 352800 Hz peak=27709 rails=0 stereo=1
+Intensity 384000 Hz peak=27708 rails=0 stereo=1
+Lethal Xcess 88200 Hz peak=4440 rails=0 stereo=1
+Lethal Xcess 96000 Hz peak=4440 rails=0 stereo=1
+Lethal Xcess 176400 Hz peak=4442 rails=0 stereo=1
+Lethal Xcess 192000 Hz peak=4442 rails=0 stereo=1
+Lethal Xcess 352800 Hz peak=4442 rails=0 stereo=1
+Lethal Xcess 384000 Hz peak=4442 rails=0 stereo=1
+Capture sink and tone/DMA regressions:
+TONE 44100 1000 PASS
+TONE 48000 1000 PASS
+TONE 88200 1000 PASS
+TONE 96000 1000 PASS
+TONE 176400 1000 PASS
+TONE 192000 1000 PASS
+TONE 352800 1000 PASS
+TONE 384000 1000 PASS
+DMA stereo mode 0 PASS
+DMA stereo mode 1 PASS
+DMA stereo mode 2 PASS
+DMA stereo mode 3 PASS
+Intensity_200hz.sndh 44100 2 16 peak=10610 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 44100 2 32 peak=10610 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 44100 4 16 peak=10672 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 44100 4 32 peak=10672 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 44100 8 16 peak=10672 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 44100 8 32 peak=10672 stereo=1 frames=44544 PASS
+Intensity_200hz.sndh 48000 2 16 peak=10604 stereo=1 frames=48128 PASS
+Intensity_200hz.sndh 48000 2 32 peak=10604 stereo=1 frames=48128 PASS
+Intensity_200hz.sndh 48000 4 16 peak=10636 stereo=1 frames=48128 PASS
+Intensity_200hz.sndh 48000 4 32 peak=10636 stereo=1 frames=48128 PASS
+Intensity_200hz.sndh 48000 8 16 peak=10614 stereo=1 frames=48128 PASS
+Intensity_200hz.sndh 48000 8 32 peak=10614 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 44100 2 16 peak=2726 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 44100 2 32 peak=2726 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 44100 4 16 peak=2765 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 44100 4 32 peak=2765 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 44100 8 16 peak=2744 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 44100 8 32 peak=2744 stereo=1 frames=44544 PASS
+Lethal_Xcess_(STe).sndh 48000 2 16 peak=2855 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 48000 2 32 peak=2855 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 48000 4 16 peak=2855 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 48000 4 32 peak=2855 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 48000 8 16 peak=2826 stereo=1 frames=48128 PASS
+Lethal_Xcess_(STe).sndh 48000 8 32 peak=2826 stereo=1 frames=48128 PASS
+ROFM2_1.YM 44100 2 16 peak=6279 stereo=1 frames=44544 PASS
+ROFM2_1.YM 44100 2 32 peak=6279 stereo=1 frames=44544 PASS
+ROFM2_1.YM 44100 4 16 peak=6848 stereo=1 frames=44544 PASS
+ROFM2_1.YM 44100 4 32 peak=6848 stereo=1 frames=44544 PASS
+ROFM2_1.YM 44100 8 16 peak=7125 stereo=1 frames=44544 PASS
+ROFM2_1.YM 44100 8 32 peak=7125 stereo=1 frames=44544 PASS
+ROFM2_1.YM 48000 2 16 peak=6674 stereo=1 frames=48128 PASS
+ROFM2_1.YM 48000 2 32 peak=6674 stereo=1 frames=48128 PASS
+ROFM2_1.YM 48000 4 16 peak=6686 stereo=1 frames=48128 PASS
+ROFM2_1.YM 48000 4 32 peak=6686 stereo=1 frames=48128 PASS
+ROFM2_1.YM 48000 8 16 peak=7005 stereo=1 frames=48128 PASS
+ROFM2_1.YM 48000 8 32 peak=7005 stereo=1 frames=48128 PASS
+Hardware and extended tests:
+Microwire shift / busy / 128-cycle completion PASS
+8-byte DMA FIFO / RAM mutation / drain PASS
+MFP pending / mask / priority / software EOI / vector PASS
+Blitter smudge PASS
+68000 timed PSG pulse (22 samples) PASS
+6 STF/PWM filter-response comparisons PASS
+24 YM ABC direction tests PASS
+4 LMC control and tone-response matrices PASS
+24 YM4 stereo/mono and 6 sinus SID rendering tests PASS
+6 SNDH duration/unknown tests PASS
+10000 deterministic malformed-input mutations PASS; accepted=3697, YM renders=1446

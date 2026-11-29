@@ -1,0 +1,5 @@
+24 YM ABC direction tests PASS
+4 LMC control and tone-response matrices PASS
+24 YM4 stereo/mono and 6 sinus SID rendering tests PASS
+6 SNDH duration/unknown tests PASS
+10000 deterministic malformed-input mutations PASS; accepted=2730, YM renders=2179

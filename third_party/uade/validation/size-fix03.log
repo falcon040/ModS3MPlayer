@@ -1,0 +1,18 @@
+/tmp/uadefix02build/libuadeengine.a 4480290 bytes
+/tmp/uadefix03build/libuadeengine.a 3623292 bytes
+/tmp/uadefix02build/uadeexample 3255128 bytes
+/tmp/uadefix03build/uadeexample 2394464 bytes
+	linux-vdso.so.1 (0x00007ff648a6d000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007ff648449000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ff648359000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007ff64832c000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ff648138000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ff648a6f000)
+	linux-vdso.so.1 (0x00007f0bea0db000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f0be9e4a000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f0be9e1d000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f0be9c29000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f0be9b39000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f0bea0dd000)
+/tmp/uadesmall03/libuadeengine.a 2880442 bytes
+/tmp/uadesmall03/uadeexample 2021440 bytes

@@ -1,0 +1,3 @@
+#include "resource.h"
+
+IDI_PLAYER_ICON ICON "resources\\retro_floppy.ico"

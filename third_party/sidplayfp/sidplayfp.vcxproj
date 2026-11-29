@@ -1,0 +1,277 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build" ToolsVersion="Current">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{D797C3A1-4014-4D53-AB28-CFDC2D164212}</ProjectGuid>
+    <RootNamespace>sidplayfp</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\obj\sidplayfp\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\obj\sidplayfp\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\obj\sidplayfp\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\obj\sidplayfp\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;NOMINMAX;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)src\sidtune;$(ProjectDir)src\builders\residfp-builder;$(ProjectDir)src\builders\residfp-builder\residfp;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 /Zc:__cplusplus %(AdditionalOptions)</AdditionalOptions>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <Optimization>Disabled</Optimization>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\EventScheduler.cpp">
+      <ObjectFileName>$(IntDir)fp_00.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp-builder.cpp">
+      <ObjectFileName>$(IntDir)fp_01.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp-emu.cpp">
+      <ObjectFileName>$(IntDir)fp_02.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\Dac.cpp">
+      <ObjectFileName>$(IntDir)fp_03.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\EnvelopeGenerator.cpp">
+      <ObjectFileName>$(IntDir)fp_04.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\ExternalFilter.cpp">
+      <ObjectFileName>$(IntDir)fp_05.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\Filter.cpp">
+      <ObjectFileName>$(IntDir)fp_06.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\Filter6581.cpp">
+      <ObjectFileName>$(IntDir)fp_07.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\Filter8580.cpp">
+      <ObjectFileName>$(IntDir)fp_08.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\FilterModelConfig.cpp">
+      <ObjectFileName>$(IntDir)fp_09.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\FilterModelConfig6581.cpp">
+      <ObjectFileName>$(IntDir)fp_10.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\FilterModelConfig8580.cpp">
+      <ObjectFileName>$(IntDir)fp_11.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\Integrator6581.cpp">
+      <ObjectFileName>$(IntDir)fp_12.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\Integrator8580.cpp">
+      <ObjectFileName>$(IntDir)fp_13.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\OpAmp.cpp">
+      <ObjectFileName>$(IntDir)fp_14.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\SID.cpp">
+      <ObjectFileName>$(IntDir)fp_15.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\Spline.cpp">
+      <ObjectFileName>$(IntDir)fp_16.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\WaveformCalculator.cpp">
+      <ObjectFileName>$(IntDir)fp_17.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\WaveformGenerator.cpp">
+      <ObjectFileName>$(IntDir)fp_18.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\resample\SincResampler.cpp">
+      <ObjectFileName>$(IntDir)fp_19.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\c64\CIA\SerialPort.cpp">
+      <ObjectFileName>$(IntDir)fp_20.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\c64\CIA\interrupt.cpp">
+      <ObjectFileName>$(IntDir)fp_21.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\c64\CIA\mos652x.cpp">
+      <ObjectFileName>$(IntDir)fp_22.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\c64\CIA\timer.cpp">
+      <ObjectFileName>$(IntDir)fp_23.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\c64\CIA\tod.cpp">
+      <ObjectFileName>$(IntDir)fp_24.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\c64\CPU\mos6510.cpp">
+      <ObjectFileName>$(IntDir)fp_25.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\c64\CPU\mos6510debug.cpp">
+      <ObjectFileName>$(IntDir)fp_26.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\c64\VIC_II\mos656x.cpp">
+      <ObjectFileName>$(IntDir)fp_27.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\c64\c64.cpp">
+      <ObjectFileName>$(IntDir)fp_28.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\c64\mmu.cpp">
+      <ObjectFileName>$(IntDir)fp_29.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\mixer.cpp">
+      <ObjectFileName>$(IntDir)fp_30.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\player.cpp">
+      <ObjectFileName>$(IntDir)fp_31.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\psiddrv.cpp">
+      <ObjectFileName>$(IntDir)fp_32.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\reloc65.cpp">
+      <ObjectFileName>$(IntDir)fp_33.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidemu.cpp">
+      <ObjectFileName>$(IntDir)fp_34.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidplayfp\SidConfig.cpp">
+      <ObjectFileName>$(IntDir)fp_35.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidplayfp\SidInfo.cpp">
+      <ObjectFileName>$(IntDir)fp_36.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidplayfp\SidTune.cpp">
+      <ObjectFileName>$(IntDir)fp_37.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidplayfp\SidTuneInfo.cpp">
+      <ObjectFileName>$(IntDir)fp_38.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidplayfp\sidbuilder.cpp">
+      <ObjectFileName>$(IntDir)fp_39.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidplayfp\sidplayfp.cpp">
+      <ObjectFileName>$(IntDir)fp_40.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidtune\MUS.cpp">
+      <ObjectFileName>$(IntDir)fp_41.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidtune\PSID.cpp">
+      <ObjectFileName>$(IntDir)fp_42.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidtune\SidTuneBase.cpp">
+      <ObjectFileName>$(IntDir)fp_43.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidtune\SidTuneTools.cpp">
+      <ObjectFileName>$(IntDir)fp_44.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidtune\p00.cpp">
+      <ObjectFileName>$(IntDir)fp_45.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\sidtune\prg.cpp">
+      <ObjectFileName>$(IntDir)fp_46.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\simpleMixer.cpp">
+      <ObjectFileName>$(IntDir)fp_47.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\utils\MD5\MD5.cpp">
+      <ObjectFileName>$(IntDir)fp_48.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\utils\md5Factory.cpp">
+      <ObjectFileName>$(IntDir)fp_49.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="src\builders\residfp-builder\residfp\version.cpp"><ObjectFileName>$(IntDir)fp_version.obj</ObjectFileName></ClCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

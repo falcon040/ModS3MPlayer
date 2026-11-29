@@ -1,0 +1,13 @@
+1.sap 88200 song=1 detail=1 isolation and block continuity PASS
+1.sap 96000 song=1 detail=1 isolation and block continuity PASS
+1.sap 176400 song=1 detail=1 isolation and block continuity PASS
+1.sap 192000 song=1 detail=1 isolation and block continuity PASS
+1.sap 352800 song=1 detail=1 isolation and block continuity PASS
+1.sap 384000 song=1 detail=0 isolation and block continuity PASS
+ultrance.tm8 88200 song=1 detail=1 isolation and block continuity PASS
+ultrance.tm8 96000 song=1 detail=1 isolation and block continuity PASS
+ultrance.tm8 176400 song=1 detail=1 isolation and block continuity PASS
+ultrance.tm8 192000 song=1 detail=1 isolation and block continuity PASS
+ultrance.tm8 352800 song=1 detail=0 isolation and block continuity PASS
+ultrance.tm8 384000 song=1 detail=0 isolation and block continuity PASS
+12 native cases PASS

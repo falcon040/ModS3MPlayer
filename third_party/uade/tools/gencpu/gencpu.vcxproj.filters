@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Core"><UniqueIdentifier>{41C61AF4-6089-5050-990F-44D61B525F0B}</UniqueIdentifier></Filter>
+    <Filter Include="Common"><UniqueIdentifier>{0CD62DBD-05C9-5B61-B9B0-B67DD711525D}</UniqueIdentifier></Filter>
+    <Filter Include="Generated"><UniqueIdentifier>{9811F188-094B-5EAB-8892-BF19E7572529}</UniqueIdentifier></Filter>
+    <Filter Include="Engine"><UniqueIdentifier>{D7751820-740C-57DC-96C1-B581A9FC3CF7}</UniqueIdentifier></Filter>
+    <Filter Include="Headers"><UniqueIdentifier>{E8525380-5BA5-5F7F-999C-75BB2AC085CC}</UniqueIdentifier></Filter>
+    <Filter Include="Tools"><UniqueIdentifier>{8ABFCF75-E4E8-5062-AEE0-9D693B7C1BDF}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files"><UniqueIdentifier>{33172A3B-D893-541C-B14F-860A8CFA3EFF}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(UADE_ROOT)uadecore/gencpu.c"><Filter>Tools</Filter></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/missing.c"><Filter>Tools</Filter></ClCompile>
+    <ClCompile Include="$(UADE_ROOT)uadecore/readcpu.c"><Filter>Tools</Filter></ClCompile>
+    <ClCompile Include="$(IntDir)cpudefs.c"><Filter>Generated</Filter></ClCompile>
+  </ItemGroup>
+</Project>

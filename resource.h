@@ -1,0 +1,6 @@
+#ifndef MODS3M_PLAYER_RESOURCE_H
+#define MODS3M_PLAYER_RESOURCE_H
+
+#define IDI_PLAYER_ICON 101
+
+#endif

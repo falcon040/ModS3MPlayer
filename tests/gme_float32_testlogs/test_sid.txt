@@ -1,0 +1,44 @@
+src/sidfp_backend.cpp: In function 'bool PlaySidFpMemory(const std::vector<unsigned char>&, const std::atomic_bool&, WaveOutSink&, std::wstring&, std::atomic<long unsigned int>&, unsigned int)':
+src/sidfp_backend.cpp:105:50: warning: 'bool sidplayfp::isPlaying() const' is deprecated [-Wdeprecated-declarations]
+  105 |         if (produced!=high*2 || !player.isPlaying()) {
+      |                                  ~~~~~~~~~~~~~~~~^~
+In file included from src/sidfp_backend.cpp:4:
+third_party/sidplayfp/src/sidplayfp/sidplayfp.h:183:10: note: declared here
+  183 |     bool isPlaying() const;
+      |          ^~~~~~~~~
+examples/Commando.sid 44100 2 16 frames=90112 peak=0.717107 rms=0.158085 scopeChannels=3 stereoDiff=13745.5 PASS
+examples/Commando.sid 44100 2 32 frames=90112 peak=0.717115 rms=0.158085 scopeChannels=3 stereoDiff=13745.6 PASS
+examples/Commando.sid 44100 4 16 frames=90112 peak=0.698321 rms=0.157942 scopeChannels=3 stereoDiff=13733.1 PASS
+examples/Commando.sid 44100 4 32 frames=90112 peak=0.698405 rms=0.157942 scopeChannels=3 stereoDiff=13733.1 PASS
+examples/Commando.sid 44100 8 16 frames=90112 peak=0.702256 rms=0.157878 scopeChannels=3 stereoDiff=13724.5 PASS
+examples/Commando.sid 44100 8 32 frames=90112 peak=0.702212 rms=0.157878 scopeChannels=3 stereoDiff=13724.5 PASS
+examples/Commando.sid 48000 2 16 frames=96256 peak=0.684076 rms=0.158682 scopeChannels=3 stereoDiff=14759.8 PASS
+examples/Commando.sid 48000 2 32 frames=96256 peak=0.684076 rms=0.158682 scopeChannels=3 stereoDiff=14759.8 PASS
+examples/Commando.sid 48000 4 16 frames=96256 peak=0.709322 rms=0.158676 scopeChannels=3 stereoDiff=14758.6 PASS
+examples/Commando.sid 48000 4 32 frames=96256 peak=0.709274 rms=0.158676 scopeChannels=3 stereoDiff=14758.5 PASS
+examples/Commando.sid 48000 8 16 frames=96256 peak=0.709507 rms=0.158653 scopeChannels=3 stereoDiff=14752.3 PASS
+examples/Commando.sid 48000 8 32 frames=96256 peak=0.709503 rms=0.158653 scopeChannels=3 stereoDiff=14752.3 PASS
+tests/fixtures/sidfp_psid3_dual.sid 44100 2 16 frames=90112 peak=0.172923 rms=0.0628258 scopeChannels=2 stereoDiff=2878.3 PASS
+tests/fixtures/sidfp_psid3_dual.sid 44100 2 32 frames=90112 peak=0.172928 rms=0.062825 scopeChannels=2 stereoDiff=2878.27 PASS
+tests/fixtures/sidfp_psid3_dual.sid 44100 4 16 frames=90112 peak=0.178272 rms=0.0628295 scopeChannels=2 stereoDiff=2878.41 PASS
+tests/fixtures/sidfp_psid3_dual.sid 44100 4 32 frames=90112 peak=0.17828 rms=0.0628303 scopeChannels=2 stereoDiff=2878.44 PASS
+tests/fixtures/sidfp_psid3_dual.sid 44100 8 16 frames=90112 peak=0.172607 rms=0.0628152 scopeChannels=2 stereoDiff=2877.01 PASS
+tests/fixtures/sidfp_psid3_dual.sid 44100 8 32 frames=90112 peak=0.172599 rms=0.0628144 scopeChannels=2 stereoDiff=2876.98 PASS
+tests/fixtures/sidfp_psid3_dual.sid 48000 2 16 frames=96256 peak=0.175579 rms=0.0628368 scopeChannels=2 stereoDiff=3075.44 PASS
+tests/fixtures/sidfp_psid3_dual.sid 48000 2 32 frames=96256 peak=0.175575 rms=0.0628368 scopeChannels=2 stereoDiff=3075.44 PASS
+tests/fixtures/sidfp_psid3_dual.sid 48000 4 16 frames=96256 peak=0.171308 rms=0.0628298 scopeChannels=2 stereoDiff=3074.95 PASS
+tests/fixtures/sidfp_psid3_dual.sid 48000 4 32 frames=96256 peak=0.171297 rms=0.0628298 scopeChannels=2 stereoDiff=3074.95 PASS
+tests/fixtures/sidfp_psid3_dual.sid 48000 8 16 frames=96256 peak=0.178177 rms=0.0628197 scopeChannels=2 stereoDiff=3073.17 PASS
+tests/fixtures/sidfp_psid3_dual.sid 48000 8 32 frames=96256 peak=0.178175 rms=0.0628182 scopeChannels=2 stereoDiff=3073.1 PASS
+tests/fixtures/sidfp_psid4_triple.sid 44100 2 16 frames=90112 peak=0.22897 rms=0.0688931 scopeChannels=2 stereoDiff=2346.97 PASS
+tests/fixtures/sidfp_psid4_triple.sid 44100 2 32 frames=90112 peak=0.228956 rms=0.068893 scopeChannels=2 stereoDiff=2346.99 PASS
+tests/fixtures/sidfp_psid4_triple.sid 44100 4 16 frames=90112 peak=0.231372 rms=0.0688942 scopeChannels=2 stereoDiff=2346.76 PASS
+tests/fixtures/sidfp_psid4_triple.sid 44100 4 32 frames=90112 peak=0.231381 rms=0.0688944 scopeChannels=2 stereoDiff=2346.73 PASS
+tests/fixtures/sidfp_psid4_triple.sid 44100 8 16 frames=90112 peak=0.228413 rms=0.0688829 scopeChannels=2 stereoDiff=2345.4 PASS
+tests/fixtures/sidfp_psid4_triple.sid 44100 8 32 frames=90112 peak=0.228414 rms=0.0688832 scopeChannels=2 stereoDiff=2345.38 PASS
+tests/fixtures/sidfp_psid4_triple.sid 48000 2 16 frames=96256 peak=0.232604 rms=0.0689008 scopeChannels=2 stereoDiff=2507.39 PASS
+tests/fixtures/sidfp_psid4_triple.sid 48000 2 32 frames=96256 peak=0.232584 rms=0.0689007 scopeChannels=2 stereoDiff=2507.39 PASS
+tests/fixtures/sidfp_psid4_triple.sid 48000 4 16 frames=96256 peak=0.226717 rms=0.0688985 scopeChannels=2 stereoDiff=2506.85 PASS
+tests/fixtures/sidfp_psid4_triple.sid 48000 4 32 frames=96256 peak=0.22674 rms=0.0688967 scopeChannels=2 stereoDiff=2506.81 PASS
+tests/fixtures/sidfp_psid4_triple.sid 48000 8 16 frames=96256 peak=0.23793 rms=0.0688865 scopeChannels=2 stereoDiff=2505.43 PASS
+tests/fixtures/sidfp_psid4_triple.sid 48000 8 32 frames=96256 peak=0.23793 rms=0.0688858 scopeChannels=2 stereoDiff=2505.43 PASS

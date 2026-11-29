@@ -1,0 +1,10 @@
+MOD / S3M / SID Player – Visual Studio 2022
+
+1. ZIP komplett in einen eigenen Ordner entpacken.
+2. ModS3MPlayer.sln in Visual Studio 2022 öffnen.
+3. Release | x64 auswählen und Projektmappe erstellen.
+
+Schrift: wieder die bisherigen GDI+-Systemfonts Verdana und Segoe UI Semibold.
+Keine Topaz-Datei, kein Bitmap-Text-Renderer und keine Fonts zum Kopieren.
+Standard-GUI: 70% (560 x 168 Pixel). Doppelklick auf freie Fensterfläche: 100% (800 x 240), 50% (400 x 120), 70%.
+ZIP-Drag-and-drop und RAM-Wiedergabe bleiben enthalten.

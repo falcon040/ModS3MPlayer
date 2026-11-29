@@ -1,0 +1,1 @@
+12 output configurations; float precision, mix/gain, clip, frame cursor and rejected-format recovery OK
