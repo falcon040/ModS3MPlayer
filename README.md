@@ -2,6 +2,27 @@
 
 [![Windows Build](https://github.com/falcon040/ModS3MPlayer/actions/workflows/build.yml/badge.svg)](https://github.com/falcon040/ModS3MPlayer/actions/workflows/build.yml)
 
+
+<!-- DOWNLOAD BUTTONS -->
+
+[![Release](https://img.shields.io/github/v/release/falcon040/ModS3MPlayer)](https://github.com/falcon040/ModS3MPlayer/releases)
+[![Downloads](https://img.shields.io/github/downloads/falcon040/ModS3MPlayer/total)](https://github.com/falcon040/ModS3MPlayer/releases)
+
+[![Download Windows x64](https://img.shields.io/badge/DOWNLOAD-WINDOWS_x64-238636?style=for-the-badge&logo=windows)](https://github.com/falcon040/ModS3MPlayer/releases/download/v1.3.0/ModS3MPlayer-v1.3.0-Windows-x64.zip)
+[![Download Windows x86](https://img.shields.io/badge/DOWNLOAD-WINDOWS_x86-0078D4?style=for-the-badge&logo=windows)](https://github.com/falcon040/ModS3MPlayer/releases/download/v1.3.0/ModS3MPlayer-v1.3.0-Windows-x86.zip)
+
+**Version 1.3.0** | Portable | No installer required
+
+[All releases](https://github.com/falcon040/ModS3MPlayer/releases) |
+[SHA256 checksums](https://github.com/falcon040/ModS3MPlayer/releases/download/v1.3.0/SHA256SUMS.txt)
+
+Microsoft Visual C++ Runtime (if required):
+[x64](https://aka.ms/vc14/vc_redist.x64.exe) |
+[x86](https://aka.ms/vc14/vc_redist.x86.exe)
+
+<!-- END DOWNLOAD BUTTONS -->
+
+
 **Retro music and chiptune player for Windows – Amiga, C64, Atari, MSX and PC trackers. 14 replay engines, Float32 audio, SoXR, advanced DSP and customizable FLAT-Glass GUI.**
 
 Amiga · Commodore 64 · Atari ST/STE · Atari 8-bit · MSX · Consoles · PC trackers
