@@ -2,6 +2,7 @@
 
 [![Windows Build](https://github.com/falcon040/ModS3MPlayer/actions/workflows/build.yml/badge.svg)](https://github.com/falcon040/ModS3MPlayer/actions/workflows/build.yml)
 
+[![License: GPL v2+](https://img.shields.io/badge/License-GPL_v2%2B-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 
 <!-- DOWNLOAD BUTTONS -->
 
