@@ -43,6 +43,17 @@ jobs:
           /p:Platform=${{ matrix.platform }}
           /verbosity:minimal
 
+      - name: Verify executable version
+        shell: pwsh
+        run: |
+          $expected = $env:GITHUB_REF_NAME.Substring(1)
+          $exe = Get-Item -LiteralPath "build/${{ matrix.output }}/Release/ModS3MPlayer.exe"
+          $actual = $exe.VersionInfo.ProductVersion
+          Write-Host "Expected version: $expected; executable version: $actual"
+          if ($actual -ne $expected) {
+            throw "Executable version does not match release tag"
+          }
+
       - name: Upload executable
         uses: actions/upload-artifact@v6
         with:
@@ -174,7 +185,7 @@ jobs:
           - 2x, 4x and 8x oversampling
           - 16-bit PCM and 32-bit Float32 audio output
           - 10-band equalizer, preamp, Crystalizer and BS2B
-          - FFT spectrum analyzer and waveform visualization
+          - FFT spectrum analyzer with 44 color profiles (11 x 4 palette) and waveform visualization
           - Eight GUI themes including Amiga Workbench
           - Portable configuration
           - ZIP and LHA/LZH archive support

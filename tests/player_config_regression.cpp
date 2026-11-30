@@ -19,7 +19,7 @@ int main() {
         c.codec=randInt(0,11);c.manualCodec=randInt(0,1);c.volume=randInt(0,120);
         c.opacity=randInt(10,90);c.waveformHz=randInt(10,30);c.stereoMono=randInt(0,100);
         c.queueBlocks=randInt(4,20);const int scales[]={50,70,100};c.scalePercent=scales[randInt(0,2)];
-        c.spectrum=randInt(0,1);c.spectrumProfile=randInt(0,9);c.repeat=randInt(0,1);c.theme=randInt(1,8);
+        c.spectrum=randInt(0,1);c.spectrumProfile=randInt(0,43);c.repeat=randInt(0,1);c.theme=randInt(1,8);
         c.dsp.equalizer=randInt(0,1);for(auto& b:c.dsp.bands)b=randInt(-12,12);
         c.dsp.preamp=randInt(-24,12);c.dsp.crystal=randInt(0,30);c.dsp.bauer=randInt(0,1);
         c.dsp.feed=randInt(10,150);c.dsp.cutoff=randInt(300,2000);
@@ -43,7 +43,7 @@ int main() {
         {"soxr_phase",{1,100}},{"codec",{-1,12}},{"manual_codec",{-1,2}},
         {"volume_percent",{-1,121}},{"opacity_percent",{9,91}},{"waveform_hz",{9,31}},
         {"stereo_mono_percent",{-1,101}},{"audio_buffer_blocks",{3,21}},
-        {"window_scale_percent",{49,101}},{"spectrum_mode",{-1,2}},{"spectrum_profile",{-1,10}},
+        {"window_scale_percent",{49,101}},{"spectrum_mode",{-1,2}},{"spectrum_profile",{-1,44}},
         {"ui_theme",{0,9}},{"repeat_current",{-1,2}},{"eq_enabled",{-1,2}}, {"preamp_db",{-25,13}},
         {"crystalizer_tenths",{-1,31}},{"bs2b_enabled",{-1,2}},
         {"bs2b_feed_tenths_db",{9,151}},{"bs2b_cutoff_hz",{299,2001}}};
@@ -52,7 +52,8 @@ int main() {
     const char* bands[]={"eq_31_db","eq_63_db","eq_125_db","eq_250_db","eq_500_db","eq_1k_db","eq_2k_db","eq_4k_db","eq_8k_db","eq_16k_db"};
     for(auto key:bands)for(int val:{-13,13})reject(std::string("format_version=1\n")+key+"="+std::to_string(val));
     spectrum_colors::Selection colors;
-    for(size_t i=0;i<10;++i){assert(colors.Begin(true));colors.SetIndex(i);assert(!colors.IsPressed()&&colors.Index()==i);}
-    colors.SetIndex(10);assert(colors.Index()==9);
-    std::cout<<roundTrips<<" complete configuration round trips, "<<invalid<<" rejected malformed/range cases, 10 spectrum restore cases OK\n";
+    for(size_t i=0;i<44;++i){assert(colors.Begin(true,100,100,{36,158,168,210}));colors.SetIndex(i);assert(!colors.IsPressed()&&colors.Index()==i);
+        Config old; assert(Parse("format_version=1\nspectrum_profile="+std::to_string(i),old,error));assert(old.spectrumProfile==static_cast<int>(i));}
+    colors.SetIndex(44);assert(colors.Index()==43);
+    std::cout<<roundTrips<<" complete configuration round trips, "<<invalid<<" rejected malformed/range cases, 44 spectrum restore cases OK\n";
 }

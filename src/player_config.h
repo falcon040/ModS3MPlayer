@@ -3,6 +3,7 @@
 #include "audio_dsp.h"
 #include "tracker_codec.h"
 #include "ui_theme.h"
+#include "spectrum_colors.h"
 #include <charconv>
 #include <string>
 #include <string_view>
@@ -52,7 +53,7 @@ inline bool Valid(const Config& c) {
         !in(c.volume,0,120)||!in(c.opacity,10,90)||!in(c.waveformHz,10,30)||
         !in(c.stereoMono,0,100)||!in(c.queueBlocks,4,20)||
         (c.scalePercent!=50&&c.scalePercent!=70&&c.scalePercent!=100)||
-        !in(c.spectrumProfile,0,9)||!ui_theme::Valid(c.theme)||!in(c.dsp.preamp,-24,12)||
+        !in(c.spectrumProfile,0,static_cast<int>(spectrum_colors::kProfiles.size())-1)||!ui_theme::Valid(c.theme)||!in(c.dsp.preamp,-24,12)||
         !in(c.dsp.crystal,0,audio_dsp::kCrystalizerMax)||!in(c.dsp.feed,10,150)||
         !in(c.dsp.cutoff,300,2000)) return false;
     for(int b:c.dsp.bands) if(!in(b,-12,12)) return false;
@@ -71,7 +72,7 @@ inline std::string Serialize(const Config& c) {
         "# Atari filter: 0=Unfiltered, 1=STF, 2=PWM.\n"
         "# Codec: 0=NSP, 1=OpenMPT, 2=UADE, 3=Native, 4=reSID, 5=FastSID,\n"
         "# 6=SidplayFP, 7=AtariAudio, 8=GME, 9=VGM, 10=ASAP, 11=MikMod.\n"
-        "# Spectrum profile: 0..9. Crystalizer and BS2B feed: tenths.\n"
+        "# Spectrum profile: 0..43. Crystalizer and BS2B feed: tenths.\n"
         "# UI theme: 1=Flat Glas, 2=Arctic Blue, 3=Aqua Mint, 4=Amiga Workbench,\n"
         "# 5=Graphite, 6=Champagne, 7=Emerald Glass, 8=Slate Violet.\n"
         "format_version=1\n";

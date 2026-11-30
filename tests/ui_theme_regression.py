@@ -15,10 +15,11 @@ action=section('    void RunAction(UiAction action) {','        if (dspPopupOpen
 down=section('        case WM_RBUTTONDOWN: {','            if (HitTest(l)==UiAction::Config)')+'break;}\n'
 up=section('        case WM_RBUTTONUP: {','            if(dspGearRightPressed_)')+'break;}\n'
 left=section('            pressed_ = HitTest(l);','            if(dspPopupOpen_&&pressed_==UiAction::None)')
-release=section('            const UiAction released = HitTest(l);','        case WM_CAPTURECHANGED:')
+release=section('            const UiAction released = HitTest(l);','        case WM_CANCELMODE:')
 draw=section('    void DrawThemePopup(Graphics& g) const {','    void DrawOpacityPopup(')
 code=r'''
 #include "ui_theme.h"
+#include "spectrum_colors.h"
 #include <cassert>
 #include <iostream>
 #include <set>
@@ -44,6 +45,7 @@ bool ContainsPoint(RECT r,LPARAM p,REAL scale){int x=int((p&65535)/scale),y=int(
 struct Mock {
  UiLayout layout_{};REAL uiScale_=.7f;HWND window=1,audioInfoPopup_=2,instrumentPopupWindow_=3,playlistPopupWindow_=4;
  bool opacityPopupOpen_=false,configPopupOpen_=false,dspPopupOpen_=false,themePopupOpen_=false,themeRightPressed_=false;
+ spectrum_colors::Selection spectrumColors_;
  int themeIndex_=1,dspPressed_=-1,dspLastSlider_=-1;UiAction hovered_=UiAction::None,pressed_=UiAction::None;
  int texts=0;
  void DrawGuiText(Graphics&,const wchar_t*,Font&,const RectF&,const StringFormat*,SolidBrush&)const{const_cast<Mock*>(this)->texts++;}

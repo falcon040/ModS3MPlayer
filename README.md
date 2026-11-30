@@ -37,13 +37,13 @@ ModS3MPlayer brings 14 replay-engine families together in a lightweight C/C++ ap
 
 Unlike a player with a single fixed decoder, ModS3MPlayer lets you select alternative compatible replay engines and compare their playback behavior and sound without converting the original music file.
 
-> **Project status:** Development snapshot — Amiga Theme Revision, 2026-11-29. The project is being prepared for an open-source release. Public source and binary distribution remain subject to third-party license and resource clearance. See [License and credits](#license-and-credits).
+> **Project status:** Version 1.3.1 — FFT color matrix update. The project is being prepared for an open-source release. Public source and binary distribution remain subject to third-party license and resource clearance. See [License and credits](#license-and-credits).
 
 [Features](#key-features) · [Replay engines](#replay-engines) · [Audio and DSP](#audio-architecture) · [Screenshots](#screenshots) · [Documentation](#documentation) · [Build](#build-from-source)
 
 ## Downloads
 
-Public portable Windows x64 and x86 builds are planned for [GitHub Releases](https://github.com/falcon040/ModS3MPlayer/releases) after the redistribution checks are completed. No released build or version number is claimed here.
+Portable Windows x64 and x86 packages and an example-song archive are listed under [GitHub Releases](https://github.com/falcon040/ModS3MPlayer/releases). Availability depends on release publication and repository access.
 
 ## Key features
 
@@ -52,7 +52,7 @@ Public portable Windows x64 and x86 builds are planned for [GitHub Releases](htt
 - **High-precision audio:** 44.1/48 kHz stereo output, PCM16 or IEEE Float32 via Windows WaveOut.
 - **2×, 4× and 8× oversampling** with Blackman FIR or SoXR 0.1.3; internal render rates up to 384 kHz where supported.
 - **DSP suite:** 10-band equalizer, independent preamp, Crystalizer and Bauer BS2B headphone crossfeed.
-- **Visualization:** up to four waveform groups or a 28-band logarithmic FFT spectrum with ten color profiles.
+- **Visualization:** up to four waveform groups or a 28-band logarithmic FFT spectrum with 44 color profiles in an interactive 11 × 4 palette.
 - **Eight UI themes**, adjustable transparency and 50%, 70% or 100% window scaling.
 - **Portable configuration:** explicitly save and restore audio, DSP and interface preferences beside the executable.
 - **Playback convenience:** drag-and-drop, playlists of up to 5,000 tracks, subsongs and detailed metadata where supported.
@@ -187,7 +187,7 @@ Effects are neutral or disabled by default. The former StereoWidener is no longe
 | `...` — left click | Opacity, waveform speed, audio buffer, stereo/mono and configuration |
 | `...` — right click | Select a UI color theme |
 | Visualization — left click | Toggle waveform and FFT spectrum views |
-| Spectrum — right click | Cycle through ten FFT color profiles |
+| Spectrum — right click | Hold the right mouse button, move to a color in the 11 × 4 palette and release to select; Esc or release outside cancels |
 | Double-click free window area | Cycle the 50%, 70% and 100% interface scales |
 | Playlist counter | Open the playlist window |
 | Close button — right click | Minimize while playback continues |
@@ -202,7 +202,7 @@ Eight available themes: Flat Glas (default), Arctic Blue, Aqua Mint, Amiga Workb
 
 ## Screenshots
 
-Additional views of the actual Windows interface. Images show development snapshots; playback examples are illustrative and no music downloads are provided here.
+Additional views of the actual Windows interface. Images show earlier development snapshots; playback examples are illustrative. Example songs are available separately from GitHub Releases, subject to their own licensing terms.
 
 | Audio settings | Portable configuration |
 | --- | --- |
@@ -229,7 +229,7 @@ The following 32-page technical reference manuals describe replay engines, forma
 | English | [Codec and Format Overview (PDF)](docs/ModS3MPlayer_Reference_EN.pdf) |
 | Deutsch | [Codec- und Formatübersicht (PDF)](docs/ModS3MPlayer_Reference_DE.pdf) |
 
-The PDFs describe the **DSP Suite SoXR Controls Fix** snapshot. The later portable configuration and revised UI themes are documented in the current source tree's [Portable Config update](docs/development/PORTABLE_CONFIG_UPDATE.md) and [Palette revision](docs/development/UI_THEME_PALETTE_REVISION.md). The manuals have not been revised for those subsequent UI changes.
+The PDFs describe the **DSP Suite SoXR Controls Fix** snapshot. The later portable configuration and revised UI themes are documented in the current source tree's [Portable Config update](docs/development/PORTABLE_CONFIG_UPDATE.md) and [Palette revision](docs/development/UI_THEME_PALETTE_REVISION.md). The manuals have not been revised for those subsequent UI changes or the 44-profile FFT palette in version 1.3.1.
 
 Additional development notes in the source tree: [DSP Suite](docs/development/DSP_SUITE_UPDATE.md), [DSP control ranges](docs/development/DSP_CONTROLS_RANGE_UPDATE.md), [Float32 audio](docs/development/AUDIO_FLOAT32_UPDATE.md) and [MikMod integration](docs/development/MIKMOD_INTEGRATION.md). Older StereoWidener notes are historical only.
 

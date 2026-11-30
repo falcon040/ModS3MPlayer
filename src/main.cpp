@@ -3272,6 +3272,44 @@ private:
         }
     }
 
+    // Draw in client pixels inside the existing spectrum rectangle.
+    void DrawSpectrumPalette(Graphics& g) const {
+        if (!spectrumColors_.IsPressed()) return;
+        using namespace spectrum_colors;
+        g.ResetTransform();
+        g.SetCompositingMode(CompositingModeSourceOver);
+        g.SetSmoothingMode(SmoothingModeNone);
+        g.SetPixelOffsetMode(PixelOffsetModeNone);
+        for (int tile = 0; tile < static_cast<int>(kPaletteOrder.size()); ++tile) {
+            const auto bounds = spectrumColors_.Tile(tile);
+            const int x = bounds.left, y = bounds.top;
+            const int width = bounds.right - x, height = bounds.bottom - y;
+            const int i = kPaletteOrder[tile];
+            const auto& profile = kProfiles[static_cast<size_t>(i)];
+            LinearGradientBrush brush(Rect(x, y, width, height),
+                Color(255, profile.low.r, profile.low.g, profile.low.b),
+                Color(255, profile.high.r, profile.high.g, profile.high.b),
+                LinearGradientModeHorizontal);
+            g.FillRectangle(&brush, x, y, width, height);
+            if (i == static_cast<int>(spectrumColors_.Index()) || i == spectrumColors_.Hover()) {
+                Pen dark(Color(255, 20, 24, 30), 1.f);
+                g.DrawRectangle(&dark, x, y, width - 1, height - 1);
+                if (i == spectrumColors_.Hover()) {
+                    Pen light(Color(255, 255, 255, 255), 1.f);
+                    g.DrawRectangle(&light, x + 1, y + 1, width - 3, height - 3);
+                }
+            }
+        }
+    }
+
+    void CancelSpectrumPalette() {
+        if (!spectrumColors_.IsPressed()) return;
+        spectrumColors_.Cancel();
+        pressed_ = UiAction::None;
+        if (GetCapture() == window) ReleaseCapture();
+        Invalidate();
+    }
+
     void DrawThemePopup(Graphics& g) const {
         const RectF panel=AsRectF(layout_.themePopup);
         GraphicsPath pane; AddRoundedRectangle(pane,panel,16);
@@ -3560,8 +3598,9 @@ private:
         g.DrawPath(&innerEdge, &innerPath);
 
         // Both visualization modes occupy exactly the same logical rectangle.
-        if (spectrumMode_) DrawSpectrum(g);
-        else DrawWaveform(g);
+        if (spectrumMode_) {
+            if (!spectrumColors_.IsPressed()) DrawSpectrum(g);
+        } else DrawWaveform(g);
         DrawText(g);
         const RectF track = AsRectF(layout_.progress);
         GraphicsPath backgroundProgress;
@@ -3644,6 +3683,7 @@ private:
                                 RenderDesignCanvas(output);
                             }
                         }
+                        DrawSpectrumPalette(output);
                     }
                     BitBlt(hdc, 0, 0, w, h, mem, 0, 0, SRCCOPY);
                     SelectObject(mem, oldBitmap);
@@ -3729,7 +3769,7 @@ private:
             if (instrumentPopupWindow_) PositionInstrumentPopup();
             if (playlistPopupWindow_) PositionPlaylistPopup();
             break;
-        case WM_SIZE: if(w!=SIZE_MINIMIZED){Layout(kDesignWidth, kDesignHeight); Invalidate();} return 0;
+        case WM_SIZE: CancelSpectrumPalette(); if(w!=SIZE_MINIMIZED){Layout(kDesignWidth, kDesignHeight); Invalidate();} return 0;
         case WM_GETMINMAXINFO: {
             auto* info = reinterpret_cast<MINMAXINFO*>(l);
             info->ptMinTrackSize = POINT{ CurrentWindowWidth(), CurrentWindowHeight() };
@@ -3747,6 +3787,10 @@ private:
             }
             return 0;
         case WM_MOUSEMOVE: {
+            if (spectrumColors_.IsPressed()) {
+                if (spectrumColors_.Move(GET_X_LPARAM(l), GET_Y_LPARAM(l))) Invalidate();
+                return 0;
+            }
             if (dspPressed_>=0&&dspPressed_<14) {SetDspFromMouse(dspPressed_,l);return 0;}
             if (draggingVolume_) {
                 SetVolumeFromMouse(l);
@@ -3775,6 +3819,7 @@ private:
             return 0;
         }
         case WM_ACTIVATEAPP:
+            if (!w) CancelSpectrumPalette();
             if (!w && themePopupOpen_) {themePopupOpen_=false;Invalidate();}
             if (!w) {CloseAudioInfoPopup();if(dspPopupOpen_){dspPopupOpen_=false;dspPressed_=-1;Invalidate();}}
             if (!w && instrumentPopupWindow_) CloseInstrumentPopup();
@@ -3807,11 +3852,11 @@ private:
                 SendMessageW(instrumentPopupWindow_, WM_MOUSEWHEEL, w, l);
             return 0;
         case WM_RBUTTONDBLCLK:
-            // Windows replaces the second button-down with DBLCLK. Count each
-            // completed spectrum click, even when cycling rapidly.
+            // Windows replaces the second button-down with DBLCLK.
             if (HitTest(l)!=UiAction::Open && HitTest(l)!=UiAction::Config && (!spectrumMode_ || HitTest(l)!=UiAction::ToggleVisualization)) break;
             [[fallthrough]];
         case WM_RBUTTONDOWN: {
+            if (spectrumColors_.IsPressed()) return 0;
             if(HitTest(l)==UiAction::Open) {
                 if(!(w&MK_LBUTTON)&&GetCapture()!=window) {themeRightPressed_=true;pressed_=UiAction::Open;SetCapture(window);Invalidate();}
                 return 0;
@@ -3822,13 +3867,21 @@ private:
             }
             if (spectrumMode_ && HitTest(l) == UiAction::ToggleVisualization) {
                 if (!(w & MK_LBUTTON) && pressed_ == UiAction::None &&
-                    GetCapture() != window && spectrumColors_.Begin(true)) {
-                    pressed_ = UiAction::ToggleVisualization;
-                    SetCapture(window);
+                    GetCapture() != window) {
+                    RECT client{};
+                    const RECT& area = layout_.waveform;
+                    if (GetClientRect(window, &client) && spectrumColors_.Begin(true,
+                        GET_X_LPARAM(l), GET_Y_LPARAM(l), spectrum_colors::ClientBounds(
+                            {area.left, area.top, area.right, area.bottom},
+                            RectWidth(client), RectHeight(client), kDesignWidth, kDesignHeight))) {
+                        pressed_ = UiAction::ToggleVisualization;
+                        SetCapture(window);
+                        if (GetCapture() != window) CancelSpectrumPalette();
+                        Invalidate();
+                    }
                 }
                 return 0;
             }
-            if (spectrumColors_.IsPressed()) return 0;
             if (HitTest(l)==UiAction::Close) {
                 closeRightPressed_=true;pressed_=UiAction::Close;SetCapture(window);Invalidate();return 0;
             }
@@ -3865,7 +3918,8 @@ private:
                 if(GetCapture()==window) ReleaseCapture();if(activate)ToggleDspPopup();else Invalidate();return 0;
             }
             if (spectrumColors_.IsPressed()) {
-                spectrumColors_.Release(spectrumMode_ && HitTest(l) == UiAction::ToggleVisualization);
+                if (spectrumMode_) spectrumColors_.Release(GET_X_LPARAM(l), GET_Y_LPARAM(l));
+                else spectrumColors_.Cancel();
                 pressed_ = UiAction::None;
                 if (GetCapture() == window) ReleaseCapture();
                 Invalidate(); // recolor cached levels; do not run an extra FFT
@@ -3915,6 +3969,7 @@ private:
             if (w == HTCAPTION) { CycleUiScale(); return 0; }
             break;
         case WM_LBUTTONDBLCLK:
+            if (spectrumColors_.IsPressed()) return 0;
             if(themePopupOpen_||dspPopupOpen_) return 0;
             // Volume is an interactive surface, never a window-scale shortcut.
             if (HitTest(l) == UiAction::VolumeSlider) {
@@ -4057,7 +4112,11 @@ private:
             if (action != UiAction::None) RunAction(action);
             return 0;
         }
+        case WM_CANCELMODE:
+            CancelSpectrumPalette();
+            break;
         case WM_CAPTURECHANGED:
+            if (spectrumColors_.IsPressed()) Invalidate();
             draggingVolume_ = false;
             draggingOpacity_ = false;
             draggingWaveformRate_ = false;
@@ -4074,6 +4133,10 @@ private:
             pressed_ = UiAction::None;
             return 0;
         case WM_KEYDOWN:
+            if (spectrumColors_.IsPressed()) {
+                if (w == VK_ESCAPE) CancelSpectrumPalette();
+                return 0;
+            }
             if(themePopupOpen_) {
                 if(w==VK_ESCAPE){themePopupOpen_=false;Invalidate();}
                 return 0;
