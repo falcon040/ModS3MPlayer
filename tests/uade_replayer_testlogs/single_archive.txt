@@ -1,0 +1,1 @@
+PASS Archive: 196 files, 187 compressed, 1721657 -> 770523 bytes, 196 compared with source files; CRC, seek, two open handles, invalid and truncated streams

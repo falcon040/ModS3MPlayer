@@ -1,0 +1,76 @@
+Baseline: unveränderter Atari-only-Kern
+blep 44100 Hz SC68v1/v2/gzip: 572181adb54deaf1 SNDH: e4930ea967d2fa61
+blep 48000 Hz SC68v1/v2/gzip: 65f1f32bcd037949 SNDH: 1c46eb876b622f4d
+blep 88200 Hz SC68v1/v2/gzip: 3d350e633c94c2bf SNDH: b1ba65b577ef7687
+blep 96000 Hz SC68v1/v2/gzip: 868e73c68487307f SNDH: 548c9e9b4b9d1e55
+pulse 44100 Hz SC68v1/v2/gzip: 1ed4e1af746c8b9d SNDH: 2f9da6930cfa8f23
+pulse 48000 Hz SC68v1/v2/gzip: 33c0ac9b5ff507e5 SNDH: 6b142d15fcdf64c7
+pulse 88200 Hz SC68v1/v2/gzip: fe8e7ae171701e43 SNDH: 29d6b39c601ba477
+pulse 96000 Hz SC68v1/v2/gzip: 67be51410afd9d25 SNDH: a12676b50716c8e7
+
+Update: Smoke und DMA
+blep 44100 Hz SC68v1/v2/gzip: 572181adb54deaf1 SNDH: e4930ea967d2fa61
+blep 48000 Hz SC68v1/v2/gzip: 65f1f32bcd037949 SNDH: 1c46eb876b622f4d
+blep 88200 Hz SC68v1/v2/gzip: 3d350e633c94c2bf SNDH: b1ba65b577ef7687
+blep 96000 Hz SC68v1/v2/gzip: 868e73c68487307f SNDH: 548c9e9b4b9d1e55
+blep 176400 Hz SC68v1/v2/gzip: 24176a314207601f SNDH: 9f5a228a59c1dbe1
+STE DMA-only 176400 Hz: 70579 frames, nonzero stereo DMA
+STE PSG+DMA 176400 Hz: 70580 frames, nonzero stereo DMA
+blep 192000 Hz SC68v1/v2/gzip: ba9d2fee479268fd SNDH: e16e1660ea513825
+STE DMA-only 192000 Hz: 76820 frames, nonzero stereo DMA
+STE PSG+DMA 192000 Hz: 76821 frames, nonzero stereo DMA
+blep 352800 Hz SC68v1/v2/gzip: 6b6e9cf710127207 SNDH: 3a106dc8e0f69ed9
+STE DMA-only 352800 Hz: 141158 frames, nonzero stereo DMA
+STE PSG+DMA 352800 Hz: 141159 frames, nonzero stereo DMA
+blep 384000 Hz SC68v1/v2/gzip: f0eb15505a91cd87 SNDH: a91d1dc726230e49
+STE DMA-only 384000 Hz: 153641 frames, nonzero stereo DMA
+STE PSG+DMA 384000 Hz: 153642 frames, nonzero stereo DMA
+pulse 44100 Hz SC68v1/v2/gzip: 1ed4e1af746c8b9d SNDH: 2f9da6930cfa8f23
+pulse 48000 Hz SC68v1/v2/gzip: 33c0ac9b5ff507e5 SNDH: 6b142d15fcdf64c7
+pulse 88200 Hz SC68v1/v2/gzip: fe8e7ae171701e43 SNDH: 29d6b39c601ba477
+pulse 96000 Hz SC68v1/v2/gzip: 67be51410afd9d25 SNDH: a12676b50716c8e7
+pulse 176400 Hz SC68v1/v2/gzip: 4e122e285adf65d7 SNDH: 77a623353af20b93
+STE DMA-only 176400 Hz: 70579 frames, nonzero stereo DMA
+STE PSG+DMA 176400 Hz: 70580 frames, nonzero stereo DMA
+pulse 192000 Hz SC68v1/v2/gzip: 41c5b3947c6bebf1 SNDH: 2f705879388817c3
+STE DMA-only 192000 Hz: 76820 frames, nonzero stereo DMA
+STE PSG+DMA 192000 Hz: 76821 frames, nonzero stereo DMA
+pulse 352800 Hz SC68v1/v2/gzip: cd235d535f3fd857 SNDH: 529724bdf1f788f9
+STE DMA-only 352800 Hz: 141158 frames, nonzero stereo DMA
+STE PSG+DMA 352800 Hz: 141159 frames, nonzero stereo DMA
+pulse 384000 Hz SC68v1/v2/gzip: 914a532f8be3392b SNDH: 3a18c75a91ff39cb
+STE DMA-only 384000 Hz: 153641 frames, nonzero stereo DMA
+STE PSG+DMA 384000 Hz: 153642 frames, nonzero stereo DMA
+
+Direkte YM-/DMA-Tests
+YM BLEP/native 125167 Hz: 125202 frames, pitch 1956.06 Hz, partitions identical
+YM PULS/2-poles 125167 Hz: 125202 frames, pitch 1954.95 Hz, partitions identical
+YM PULS/mixed 125167 Hz: 125202 frames, pitch 1954.95 Hz, partitions identical
+YM PULS/1-pole 125167 Hz: 125202 frames, pitch 1954.95 Hz, partitions identical
+YM PULS/boxcar 125167 Hz: 125202 frames, pitch 1954.95 Hz, partitions identical
+YM PULS/none 125167 Hz: 125202 frames, pitch 1954.95 Hz, partitions identical
+YM BLEP/native 176400 Hz: 176449 frames, pitch 1956.08 Hz, partitions identical
+YM PULS/2-poles 176400 Hz: 176449 frames, pitch 1954.96 Hz, partitions identical
+YM PULS/mixed 176400 Hz: 176449 frames, pitch 1954.96 Hz, partitions identical
+YM PULS/1-pole 176400 Hz: 176449 frames, pitch 1954.96 Hz, partitions identical
+YM PULS/boxcar 176400 Hz: 176449 frames, pitch 1954.96 Hz, partitions identical
+YM PULS/none 176400 Hz: 176449 frames, pitch 1954.96 Hz, partitions identical
+YM BLEP/native 192000 Hz: 192053 frames, pitch 1956.08 Hz, partitions identical
+YM PULS/2-poles 192000 Hz: 192053 frames, pitch 1954.97 Hz, partitions identical
+YM PULS/mixed 192000 Hz: 192053 frames, pitch 1954.97 Hz, partitions identical
+YM PULS/1-pole 192000 Hz: 192053 frames, pitch 1954.97 Hz, partitions identical
+YM PULS/boxcar 192000 Hz: 192053 frames, pitch 1954.97 Hz, partitions identical
+YM PULS/none 192000 Hz: 192053 frames, pitch 1954.97 Hz, partitions identical
+YM BLEP/native 352800 Hz: 352897 frames, pitch 1956.08 Hz, partitions identical
+YM PULS/2-poles 352800 Hz: 352897 frames, pitch 1954.96 Hz, partitions identical
+YM PULS/mixed 352800 Hz: 352897 frames, pitch 1954.96 Hz, partitions identical
+YM PULS/1-pole 352800 Hz: 352897 frames, pitch 1954.96 Hz, partitions identical
+YM PULS/boxcar 352800 Hz: 352897 frames, pitch 1954.96 Hz, partitions identical
+YM PULS/none 352800 Hz: 352897 frames, pitch 1954.96 Hz, partitions identical
+YM BLEP/native 384000 Hz: 384105 frames, pitch 1956.08 Hz, partitions identical
+YM PULS/2-poles 384000 Hz: 384105 frames, pitch 1954.97 Hz, partitions identical
+YM PULS/mixed 384000 Hz: 384105 frames, pitch 1954.97 Hz, partitions identical
+YM PULS/1-pole 384000 Hz: 384105 frames, pitch 1954.97 Hz, partitions identical
+YM PULS/boxcar 384000 Hz: 384105 frames, pitch 1954.97 Hz, partitions identical
+YM PULS/none 384000 Hz: 384105 frames, pitch 1954.97 Hz, partitions identical
+DMA: 40 rate/mode combinations, output/discard phase and exact counter progression OK

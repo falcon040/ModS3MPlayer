@@ -29,7 +29,7 @@ inline SidMemoryModeResult FillFirstSidBlockWithCompatibility(
         return std::any_of(pcm, pcm + samples,
                            [](int16_t sample) { return sample != 0; });
     };
-    if (anyAudio(output)) return SidMemoryModeResult::Original;
+    if ((gResidExecutionGuard && gResidExecutionGuard->failed) || anyAudio(output)) return SidMemoryModeResult::Original;
 
     // The original bank-switching environment can execute BASIC-ROM stubs
     // instead of the tune's RAM player (e.g. Wizball). Try the alternate
@@ -38,9 +38,10 @@ inline SidMemoryModeResult FillFirstSidBlockWithCompatibility(
     alternateConfig.memoryMode = MPU_TRANSPARENT_ROM;
     const bool alternateReady = emulator.setConfig(alternateConfig) &&
         sidEmuInitializeSong(emulator, tune, selectedSong);
+    if (gResidExecutionGuard && gResidExecutionGuard->failed) return SidMemoryModeResult::Original;
     if (alternateReady) {
         sidEmuFillBuffer(emulator, tune, output, bytes);
-        if (anyAudio(output)) return SidMemoryModeResult::TransparentRom;
+        if ((gResidExecutionGuard && gResidExecutionGuard->failed) || anyAudio(output)) return SidMemoryModeResult::TransparentRom;
     }
 
     // Both environments begin with silence (or alternative failed): keep

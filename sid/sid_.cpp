@@ -37,7 +37,9 @@ bool sidTune::SID_fileSupport(const void* dataBuffer, udword dataBufLen,
 		return false;
 	}
 
-	const char* pParseBuf = (const char*)sidBuffer;
+	// Own a bounded, NUL-terminated copy; raw callers need no extra byte.
+	const string boundedText(static_cast<const char*>(sidBuffer), sidBufLen);
+	const char* pParseBuf = boundedText.c_str();
 	// First line has to contain the exact identification string.
 	if ( myStrNcaseCmp( pParseBuf, keyword_id ) != 0 )
 	{
@@ -94,7 +96,7 @@ bool sidTune::SID_fileSupport(const void* dataBuffer, udword dataBufLen,
 			else
 			{
 				// Calculate number of chars between current pos and end of buf.
-				restLen = sidBufLen - (udword)(pParseBuf - (char*)sidBuffer);
+				restLen = sidBufLen - (udword)(pParseBuf - boundedText.c_str());
 			}
 			// Create whitespace eating (!) input string stream.
 #ifdef SID_HAVE_SSTREAM
@@ -233,7 +235,7 @@ bool sidTune::SID_fileSupportSave( ofstream& fMyOut )
 	{
 		if (songSpeed[s] == SIDTUNE_SPEED_CIA_1A)
 		{
-			oldStyleSpeed |= (1<<s);
+			oldStyleSpeed |= (udword(1)<<s);
 		}
 	}
 

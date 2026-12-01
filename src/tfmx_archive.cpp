@@ -108,7 +108,7 @@ void addStandalone(std::vector<TfmxTune>& tunes, const std::string& label,
         (data.size() >= 899 && data[0] == 0x26 && data[1] == 0x23))) return;
     // Preserve content-validated native entries; admit additional UADE
     // candidates from the same name table used by ZIP and the file dialog.
-    if (!ProbeAmigaMemory(data,info) && !UadeCanTry(widen(label)) && !YmNameCandidate(widen(label)) && !SndhNameCandidate(widen(label)) && !GmeNameCandidate(widen(label)) && !VgmNameCandidate(widen(label)) &&
+    if (!ProbeAmigaMemory(data,info) && !UadeCanTry(widen(label)) && !YmNameCandidate(widen(label)) && !Sc68NameCandidate(widen(label)) && !GmeNameCandidate(widen(label)) && !VgmNameCandidate(widen(label)) &&
         CodecExtension(widen(label)) != L".dat") return;
     TfmxTune tune;
     tune.name = widen(label);

@@ -1,0 +1,10 @@
+32 model/clock/rate combinations; pitch, stereo, reset, deterministic synthesis, 960000 randomized sample steps passed
+84 native stereo/capture/PlaySID digi cases passed
+Commando.sid PASS
+Lightforce.sid PASS
+Wizball.sid PASS
+lastnin4.dat PASS
+delta.dat PASS
+3_Ankare.sid PASS
+x-out.dat PASS
+59 Frodo real adapter cases: Float32, stereo, scopes, cancellation, format loader

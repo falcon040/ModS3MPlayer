@@ -6,7 +6,7 @@ struct AudioSettings {
     unsigned sampleRate = 44100;
     unsigned oversampling = 4;
     unsigned outputBits = 16;
-    // Override only for a decoder with a capped mixer clock (UADE).
+    // Override only for a decoder with a capped mixer clock, if needed.
     // 0 means derive quality directly from the selected oversampling.
     unsigned firQualityFactor = 0;
     // AtariAudio YM analog output only: 0=unfiltered, 1=STF, 2=PWM.

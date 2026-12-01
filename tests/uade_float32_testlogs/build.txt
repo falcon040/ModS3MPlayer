@@ -1,0 +1,3 @@
+[  2%] Building C object CMakeFiles/uadeengine.dir/generated/cpuemu.c.o
+[  5%] Linking CXX static library libuadeengine.a
+[100%] Built target uadeengine

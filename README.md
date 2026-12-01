@@ -25,7 +25,7 @@ Microsoft Visual C++ Runtime (if required):
 <!-- END DOWNLOAD BUTTONS -->
 
 
-**Retro music and chiptune player for Windows – Amiga, C64, Atari, MSX and PC trackers. 14 replay engines, Float32 audio, SoXR, advanced DSP and customizable FLAT-Glass GUI.**
+**Retro music and chiptune player for Windows – Amiga, C64, Atari, MSX and PC trackers. 16 replay engines, Float32 audio, SoXR, advanced DSP and customizable FLAT-Glass GUI.**
 
 Amiga · Commodore 64 · Atari ST/STE · Atari 8-bit · MSX · Consoles · PC trackers
 
@@ -33,22 +33,23 @@ Amiga · Commodore 64 · Atari ST/STE · Atari 8-bit · MSX · Consoles · PC tr
 
 ![ModS3MPlayer playing Amiga SoundMon music with its spectrum analyzer](docs/screenshots/player.png)
 
-ModS3MPlayer brings 14 replay-engine families together in a lightweight C/C++ application. It combines the character of classic computer music with a shared Float32 audio pipeline, selectable Blackman FIR or SoXR resampling, optional DSP effects and a customizable FLAT-Glass interface.
+ModS3MPlayer brings 16 replay-engine families together in a lightweight C/C++ application. It combines the character of classic computer music with a shared Float32 audio pipeline, selectable Blackman FIR or SoXR resampling, optional DSP effects and a customizable FLAT-Glass interface.
 
 Unlike a player with a single fixed decoder, ModS3MPlayer lets you select alternative compatible replay engines and compare their playback behavior and sound without converting the original music file.
 
-> **Project status:** Version 1.3.1 — FFT color matrix update. The project is being prepared for an open-source release. Public source and binary distribution remain subject to third-party license and resource clearance. See [License and credits](#license-and-credits).
+> **Project status:** Version 1.4.0 — release candidate prepared from the final UADE replayer integration. Native Windows release builds, runtime checks and third-party redistribution clearance are required before publication. See [release checklist](docs/releases/RELEASE_CHECKLIST.md) and [License and credits](#license-and-credits).
 
 [Features](#key-features) · [Replay engines](#replay-engines) · [Audio and DSP](#audio-architecture) · [Screenshots](#screenshots) · [Documentation](#documentation) · [Build](#build-from-source)
 
 ## Downloads
 
-Portable Windows x64 and x86 packages and an example-song archive are listed under [GitHub Releases](https://github.com/falcon040/ModS3MPlayer/releases). Availability depends on release publication and repository access.
+Portable Windows x64 and x86 packages and, when cleared for redistribution, an example-song archive are listed under [GitHub Releases](https://github.com/falcon040/ModS3MPlayer/releases). Availability depends on release publication and repository access.
 
 ## Key features
 
-- **14 integrated replay-engine families**, including eight native Float32 decoder paths.
+- **16 integrated replay-engine families**, including eleven native Float32 decoder paths.
 - **Selectable replay engines** for compatible tracker modules, C64 SID tunes and other shared formats.
+- **Automatic codec fallback:** on decoder failure, try each remaining compatible engine once before advancing; manual preferences remain unchanged. Shared audio output errors stop playback instead.
 - **High-precision audio:** 44.1/48 kHz stereo output, PCM16 or IEEE Float32 via Windows WaveOut.
 - **2×, 4× and 8× oversampling** with Blackman FIR or SoXR 0.1.3; internal render rates up to 384 kHz where supported.
 - **DSP suite:** 10-band equalizer, independent preamp, Crystalizer and Bauer BS2B headphone crossfeed.
@@ -69,9 +70,9 @@ For compatible MOD files, the player can offer NSP MOD, OpenMPT, UADE and MikMod
 
 ### Commodore 64 SID music
 
-![Four SID replay engines: SidplayFP, Sidplay, reSID and FastSID](docs/screenshots/sid-codec-selection.png)
+![Earlier four-SID-engine screenshot: SidplayFP, Sidplay, reSID and FastSID](docs/screenshots/sid-codec-selection.png)
 
-Four SID replay engines provide different emulation approaches: classic Sidplay, cycle-based reSID, lightweight FastSID and SidplayFP with advanced C64 emulation. Modern RSID and multi-SID files require SidplayFP; not all engines support every SID variant.
+Five SID replay engines provide different emulation approaches: classic Sidplay, cycle-based reSID, lightweight FastSID, Frodo 4.5 (sample-based with measured Float64 filters), and SidplayFP with advanced C64 emulation. Modern RSID and multi-SID files require SidplayFP; not all engines support every SID variant. Frodo is available for classic PSID v1/v2 and compatible DAT/SID pairs; it reuses the legacy 6510 scheduler. Its stereo mapping places voices 1/3 left and voice 2 right, preserving the original mono path in the stereo mean. See [Frodo integration](docs/development/FRODO_SID_INTEGRATION.md).
 
 ## Replay engines
 
@@ -79,11 +80,12 @@ Four SID replay engines provide different emulation approaches: classic Sidplay,
 | --- | --- | --- |
 | NSP MOD | MOD, S3M | Float32 |
 | OpenMPT 0.8.10 | MOD, S3M, XM, IT, STM, MTM, 669 and additional tracker formats | Float32 |
-| UADE 2.13 | Historical Amiga replayers, UAE 68000 and Paula | PCM16 |
+| UADE 2.13 / 3.05 replayers | Historical Amiga replayers, UAE 68000 and Paula | Float32 |
 | Intern / FC intern | Future Composer, Hippel, TFMX, MCMD, Dynamic Synthesizer | PCM16 |
 | Sidplay | Classic PSID and DAT/SID pairs | PCM16 |
 | reSID 1.0-pre2 | Cycle-based SID chip emulation | Float32 |
 | FastSID | Lightweight VICE SID core | PCM16 |
+| Frodo 4.5 | Classic PSID / DAT; PAL/NTSC, measured filters, stereo | Float32 |
 | SidplayFP 2.16.1 | PSID, RSID, reSIDfp, up to three SID chips | Float32 |
 | StSound | YM2–6, YMT1/2, MIX1 | PCM16 |
 | AtariAudio 1.31 | SNDH/SND, Atari ST/STE, YM | Float32 |
@@ -91,6 +93,7 @@ Four SID replay engines provide different emulation approaches: classic Sidplay,
 | VGM (libvgm) | VGM, VGZ, GYM, S98, DRO | Float32 |
 | ASAP 8.0.1 | SAP and native Atari 8-bit / POKEY tracker formats | Float32 |
 | MikMod 3.3.16 | PC tracker modules, UMX, UNI, APUN | Float32 |
+| SC68 3.0.0a (Atari only) | SC68 v1/v2, SNDH/SND, compatible ICE and gzip files; YM2149 and STE DMA | Float32 |
 
 ### Supported music families
 
@@ -99,14 +102,14 @@ Four SID replay engines provide different emulation approaches: classic Sidplay,
 | Amiga | MOD, MED, OKT, Future Composer, Hippel, TFMX, SoundMon, AHX/THX, SIDMon and more |
 | PC trackers | S3M, XM, IT, STM, MTM, 669, AMF, ASY, DSM, FAR, GDM, IMF, STX, ULT, UMX, UNI, APUN |
 | Commodore 64 | PSID, RSID, classic DAT/SID pairs |
-| Atari ST/STE | SNDH, SND, YM, YMT, MIX1 |
+| Atari ST/STE | SC68, SC68.GZ, SNDH, SND, YM, YMT, MIX1 |
 | Atari 8-bit | SAP and native tracker formats |
 | MSX and other computers | KSS, AY and supported GME formats |
 | Consoles and sound logs | NSF, NSFE, SPC, GBS, HES, GYM, VGM, VGZ, S98, DRO |
 
-UADE recognizes **154 replayer names and 333 distinct filename identifiers** in the documented development snapshot. These identifiers are not 333 independently verified music formats. MikMod includes 20 active loaders; UNI/APUN are exclusive to MikMod in this build. Compatibility depends on the file variant and content detection.
+UADE recognizes **175 replayer names and 375 distinct filename identifiers** in version 1.4.0. These identifiers are not 375 independently verified music formats. MikMod includes 20 active loaders; UNI/APUN are exclusive to MikMod in this build. Compatibility depends on the file variant and content detection.
 
-For the complete format matrix, default engine priorities and alternative engines, see the [technical reference manuals](#documentation).
+For the complete format matrix see the [technical reference manuals](#documentation). SC68 is the default for Atari SC68 containers; AtariAudio retains priority for compatible native SNDH/SND files, with SC68 as an alternative. Pure Amiga SC68 containers are not supported; mixed containers expose only Atari tracks.
 
 ## Audio architecture
 
@@ -143,7 +146,7 @@ Replay engine (native Float32 or PCM16)
                   +--> FFT spectrum (final output samples)
 ```
 
-The eight native Float32 paths avoid an intermediate PCM16 conversion before shared processing. The six remaining engines deliver PCM16, which is normalized to Float32 before resampling. Float32 samples do not imply 32 bits of linear integer precision or equivalent hardware resolution.
+The eleven native Float32 paths avoid an intermediate PCM16 conversion before shared processing. The five remaining engines deliver PCM16, which is normalized to Float32 before resampling. Float32 samples do not imply 32 bits of linear integer precision or equivalent hardware resolution.
 
 ### Resampling and oversampling
 
@@ -152,11 +155,11 @@ The eight native Float32 paths avoid an intermediate PCM16 conversion before sha
 | 2× Standard | 81 | 88.2 kHz | 96 kHz |
 | 4× High | 321 | 176.4 kHz | 192 kHz |
 | 8× Ultra | 1281 | 352.8 kHz | 384 kHz |
-| UADE Ultra | 641 | 176.4 kHz | 192 kHz |
 
 - **Blackman FIR:** linear-phase downsampling, Float32 samples and Float64 coefficients/accumulation.
 - **SoXR 0.1.3:** alternative Float32-input/output resampler using the Float64 CR64 core; selectable 20/24/28/32-bit design precision and linear, intermediate or minimum phase.
-- UADE uses effective 4× rendering in its 8× setting with either resampler. The extended 641-tap filter applies to Blackman only.
+- SC68 supports all three oversampling settings up to 384 kHz, with BLEP as the default synthesis engine. The player enables synthetic ABC stereo (A left, B center, C right), keeping the original mono mix and native STE DMA stereo. PULS remains internal and retains mono PSG; Paula emulation is excluded.
+- UADE 2.13 renders natively in Float32 at all three oversampling settings, including 352.8/384 kHz at 8×. Four Paula scope lanes remain display-only PCM16. The 3.05 replayer library is active on our unchanged 2.13 core. The updated Hippel ST is the sole active ST replayer; all 167 old player resources are preserved in `third_party/uade/Backup/` and are not embedded. See [UADE Float32 / 8× update](docs/development/UADE_FLOAT32_8X_UPDATE.md).
 - SoXR design precision is a filter design parameter, not the effective resolution of the audio output. Its buffering adds latency; changing resampler, quality or phase restarts the track.
 
 Default audio settings: **44.1 kHz / PCM16 / 4× High / Blackman**.
@@ -202,7 +205,7 @@ Eight available themes: Flat Glas (default), Arctic Blue, Aqua Mint, Amiga Workb
 
 ## Screenshots
 
-Additional views of the actual Windows interface. Images show earlier development snapshots; playback examples are illustrative. Example songs are available separately from GitHub Releases, subject to their own licensing terms.
+Additional views of the actual Windows interface. Images show earlier development snapshots; playback examples are illustrative. Example songs may be provided separately from GitHub Releases only after their redistribution rights are confirmed.
 
 | Audio settings | Portable configuration |
 | --- | --- |
@@ -222,14 +225,14 @@ Additional views of the actual Windows interface. Images show earlier developmen
 
 ## Documentation
 
-The following 32-page technical reference manuals describe replay engines, format detection, compatibility, the Float32 audio path, visualization, regression results, Blackman/SoXR and the DSP suite:
+The following 35-page technical reference manuals describe replay engines, format detection, compatibility, the Float32 audio path, visualization, regression results, Blackman/SoXR and the DSP suite:
 
 | Language | PDF |
 | --- | --- |
 | English | [Codec and Format Overview (PDF)](docs/ModS3MPlayer_Reference_EN.pdf) |
 | Deutsch | [Codec- und Formatübersicht (PDF)](docs/ModS3MPlayer_Reference_DE.pdf) |
 
-The PDFs describe the **DSP Suite SoXR Controls Fix** snapshot. The later portable configuration and revised UI themes are documented in the current source tree's [Portable Config update](docs/development/PORTABLE_CONFIG_UPDATE.md) and [Palette revision](docs/development/UI_THEME_PALETTE_REVISION.md). The manuals have not been revised for those subsequent UI changes or the 44-profile FFT palette in version 1.3.1.
+The manuals cover version 1.4.0, including SC68, Frodo, the UADE 3.05 replayer library on our enhanced 2.13 core, native Float32 / full 8× UADE rendering, automatic codec fallback and 44 FFT colors. See [v1.4.0 release notes](docs/releases/v1.4.0.md) and [changelog](CHANGELOG.md). Historical test reports are retained as such.
 
 Additional development notes in the source tree: [DSP Suite](docs/development/DSP_SUITE_UPDATE.md), [DSP control ranges](docs/development/DSP_CONTROLS_RANGE_UPDATE.md), [Float32 audio](docs/development/AUDIO_FLOAT32_UPDATE.md) and [MikMod integration](docs/development/MIKMOD_INTEGRATION.md). Older StereoWidener notes are historical only.
 
@@ -286,11 +289,11 @@ Once the project is publicly released, reproducible reports and contributions ar
 
 ## License and credits
 
-The original ModS3MPlayer project code is licensed under the **GNU General Public License, version 2 or later (GPL-2.0-or-later)**.
+The original ModS3MPlayer project code is identified as licensed under the **GNU General Public License, version 2 or later (GPL-2.0-or-later)**.
 
 You are free to use, study, modify and redistribute this code in accordance with the terms of the GNU General Public License.
 
-ModS3MPlayer incorporates several third-party replay engines, emulation cores and audio processing libraries. These components retain their respective original licenses, copyright notices and attribution requirements. Distribution of the combined application is subject to all applicable third-party license terms.
+ModS3MPlayer incorporates several third-party replay engines, emulation cores and audio processing libraries. These components retain their respective original licenses, copyright notices and attribution requirements. The existing [license review draft](docs/license-review-draft.md) still requires confirmation by the relevant rights holders. Distribution of the combined application is subject to all applicable third-party license terms. SC68 introduces GPL-3.0-or-later requirements; any distribution of the combined work must meet compatible terms, and the embedded replayer resource rights still need individual clearance.
 
 The software is provided without warranty, including any implied warranty of merchantability or fitness for a particular purpose.
 
@@ -305,6 +308,7 @@ Special thanks to the original authors and contributors of:
 - Sidplay
 - reSID
 - FastSID / VICE
+- Frodo 4.5 SID (Christian Bauer, GPL-2.0-or-later; see third_party/frodo/COPYING)
 - libsidplayfp / reSIDfp
 - StSound
 - AtariAudio / Musashi
@@ -313,6 +317,7 @@ Special thanks to the original authors and contributors of:
 - ASAP
 - libmikmod
 - SoXR
+- SC68 (Atari-only derivative; GPL-3.0-or-later; see [COPYING](third_party/sc68/COPYING))
 - Audacious Equalizer and Crystalizer
 - Bauer Stereophonic-to-Binaural (BS2B)
 
@@ -327,4 +332,4 @@ https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
 ---
 
-**Deutsch:** ModS3MPlayer ist ein kompakter nativer Windows-Player für Tracker-Musik, Chiptunes und klassische Computer-Musikformate. Er integriert 14 Replay-Engine-Familien, acht native Float32-Decoder, Blackman/SoXR-Resampling, eine DSP-Suite und acht GUI-Farbprofile. Die vollständige [deutsche technische Dokumentation](docs/ModS3MPlayer_Reference_DE.pdf) beschreibt Formate, Audiotechnik und bekannte Einschränkungen. Die öffentliche Freigabe von Quellcode und EXE steht noch unter dem Vorbehalt der Fremdlizenzprüfung.
+**Deutsch:** ModS3MPlayer ist ein kompakter nativer Windows-Player für Tracker-Musik, Chiptunes und klassische Computer-Musikformate. Er integriert 16 Replay-Engine-Familien, elf native Float32-Decoder, Blackman/SoXR-Resampling, eine DSP-Suite und acht GUI-Farbprofile. Die vollständige [deutsche technische Dokumentation](docs/ModS3MPlayer_Reference_DE.pdf) beschreibt Formate, Audiotechnik und bekannte Einschränkungen. Version 1.4.0 ist als Release-Kandidat vorbereitet; die öffentliche Freigabe von Quellcode und EXE steht noch unter dem Vorbehalt der Fremdlizenzprüfung.

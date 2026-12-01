@@ -24,13 +24,6 @@ constexpr std::size_t kMaxModuleBytes = 64u * 1024u * 1024u;
 constexpr unsigned kFramesPerChunk = 2048; // one WaveOutSink packet (2048 frames)
 constexpr uint64_t kEstimatedDurationSeconds = 4u * 60u;
 
-// UADE supports at most 192 kHz. Do not alter the global user setting.
-AudioSettings UADEMixerSettings(AudioSettings requested) noexcept {
-    requested.firQualityFactor = requested.FirQuality();
-    requested.oversampling = std::min(requested.oversampling, 4u);
-    return requested;
-}
-
 std::wstring WidenError(const char* raw) {
     if (!raw || !*raw) return L"UADE: unbekannter Decoderfehler";
     const int n = MultiByteToWideChar(CP_UTF8, 0, raw, -1, nullptr, 0);
@@ -183,6 +176,7 @@ UadeTrackMetadata DescribeModule(const UADE_Info& raw, const uint8_t* bytes, siz
     out.channels=ModuleChannels(out,bytes,size);
     out.minSubsong=raw.min_subsong; out.maxSubsong=raw.max_subsong; out.currentSubsong=raw.current_subsong;
     out.extra=ModuleExtras(out,bytes,size);
+    if (raw.hippel_st_replayer) out.extra.push_back(L"Hippel ST: Updated (3.05)");
     return out;
 }
 bool Run(UADE_Engine* decoder, AudioSettings settings, unsigned subSong, double durationSeconds,
@@ -233,7 +227,7 @@ bool Run(UADE_Engine* decoder, AudioSettings settings, unsigned subSong, double 
     ConfigurableDownsampler fir(settings);
     const unsigned factor = settings.oversampling;
     const unsigned highFrames = kFramesPerChunk * factor;
-    std::vector<int16_t> highStereo(highFrames * 2);
+    std::vector<float> highStereo(highFrames * 2);
     std::vector<int16_t> highScope(highFrames * 4);
     unsigned scopePhase = 0;
     std::array<int32_t, 4> scopeSums{};
@@ -241,7 +235,7 @@ bool Run(UADE_Engine* decoder, AudioSettings settings, unsigned subSong, double 
     std::array<int16_t, kFramesPerChunk * 4> scope{};
     for (;;) {
         if (cancel.load(std::memory_order_relaxed)) return false;
-        const int count = UADE_RenderWithScopes(decoder, highStereo.data(), highScope.data(), highFrames);
+        const int count = UADE_RenderFloatWithScopes(decoder, highStereo.data(), highScope.data(), highFrames);
         if (count < 0) {
             error = WidenError(UADE_GetLastError(decoder));
             return false;
@@ -354,30 +348,30 @@ Engine LoadModule(const uint8_t* bytes, size_t size, const std::wstring& filenam
         std::vector<uint8_t> repaired(bytes, bytes + size);
         repaired.resize(size + 2, 0);
         return LoadNamed(repaired.data(), repaired.size(),
-                         tag == L"hst" ? original : BasenameUtf8(aliasPath), rate, error);
+                         tag == L"hst" ? original : BasenameUtf8(aliasPath), rate, error, nullptr, 0);
     }
-    if (aliasPath.empty()) return LoadNamed(bytes, size, original, rate, error);
+    if (aliasPath.empty()) return LoadNamed(bytes, size, original, rate, error, nullptr, 0);
     const auto alias = BasenameUtf8(aliasPath);
     // HPC is an unregistered spelling of Hippel-COSO. SOC/SOG are registered
     // and can be legitimate Amiga files; preserve the original replayer if it works.
     if (tag == L"hpc") {
-        auto engine = LoadNamed(bytes, size, alias, rate, error);
+        auto engine = LoadNamed(bytes, size, alias, rate, error, nullptr, 0);
         if (engine || cancel.load()) return engine;
         error.clear();
-        return LoadNamed(bytes, size, original, rate, error);
+        return LoadNamed(bytes, size, original, rate, error, nullptr, 0);
     }
-    auto engine = LoadNamed(bytes, size, original, rate, error);
+    auto engine = LoadNamed(bytes, size, original, rate, error, nullptr, 0);
     if (engine && HasEarlyAudio(engine.get(), rate, cancel)) {
         engine.reset();
         if (cancel.load()) return engine;
         error.clear();
-        engine = LoadNamed(bytes, size, original, rate, error);
+        engine = LoadNamed(bytes, size, original, rate, error, nullptr, 0);
         if (engine) return engine;
     }
     engine.reset();
     if (cancel.load()) return engine;
     error.clear();
-    return LoadNamed(bytes, size, alias, rate, error);
+    return LoadNamed(bytes, size, alias, rate, error, nullptr, 0);
 }
 
 // The ZIP importer stores TFMX MDAT/SMPL pairs in the native TFMXPAK format.
@@ -416,7 +410,7 @@ bool PlayMemory(const std::vector<uint8_t>& bytes, const std::wstring& filename,
     const double duration = ProbeDuration(bytes, filename, subSong, cancel, diskPath);
     if (cancel.load()) return false;
     // True emulator oversampling, not upsampling of already rendered PCM.
-    const auto settings = UADEMixerSettings(audio.Settings());
+    const auto settings = audio.Settings();
     Engine engine(nullptr, &UADE_Destroy);
     size_t start = 0, music = 0, samples = 0;
     const bool packed = SplitTfmxPak(bytes, start, music, samples);
@@ -482,7 +476,7 @@ bool PlayUADETfmx(const std::wstring& path, unsigned subSong,
         duration = ProbeAmigaDurationMs(packed, subSong ? subSong - 1 : 0, cancel) / 1000.0;
     } catch (...) { /* duration is optional */ }
     if (cancel.load()) return false;
-    const auto settings = UADEMixerSettings(audio.Settings());
+    const auto settings = audio.Settings();
     const std::string name = "mdat." + BasenameUtf8(tune.name);
     auto engine = LoadNamed(tune.mdat.data(), tune.mdat.size(), name, settings.MixerRate(), error,
                             tune.smpl.data(), tune.smpl.size());

@@ -9,10 +9,12 @@
 #include <wchar.h>
 #define BLOCK_FRAMES ((UADE_MAX_MESSAGE_SIZE-8)/4)
 #define MAX_MODULE (64u*1024u*1024u)
+float ue_float_audio_block[UADE_SCOPE_MAX_FRAMES * 2];
 int16_t ue_voice_scope_block[UADE_SCOPE_MAX_FRAMES * 4];
 struct UADE_Engine {
  int16_t scopes[UADE_SCOPE_MAX_FRAMES * 4];
  struct uade_state s; uint32_t rate; int loaded,ended,failed,worker;
+ float float_block[BLOCK_FRAMES*2];
  int16_t block[BLOCK_FRAMES*2]; size_t pos,avail; uint64_t total;
  char path[PATH_MAX],player[PATH_MAX],error[256]; UADE_Info info;
 };
@@ -50,6 +52,7 @@ static int fetch(UADE_Engine *e){union {uint64_t align;uint8_t bytes[UADE_MAX_ME
  if(init_failed){e->ended=1;return err(e,UADE_ERROR_INVALID_DATA,"Hippel ST player initialization failed");}
  if(bad){e->ended=1;return err(e,UADE_ERROR_INVALID_DATA,"Amiga player rejected or failed to replay module");}
  memcpy(e->scopes, ue_voice_scope_block, sizeof e->scopes);
+ memcpy(e->float_block, ue_float_audio_block, sizeof e->float_block);
  e->avail=BLOCK_FRAMES;if(ending){if(tail<0||tail>req||(tail%4))goto failure;e->avail=(size_t)tail/4;e->ended=1;}
  uade_effect_run(&e->s.effects,e->block,(int)e->avail);e->total+=e->avail;
  if(e->s.config.use_timeouts && e->s.config.subsong_timeout>0 && e->total>=(uint64_t)e->rate*e->s.config.subsong_timeout)e->ended=1;
@@ -66,6 +69,7 @@ static int start_song(UADE_Engine *e,int subsong){int rc;char *module=e->path;
  if(!uade_alloc_song(&e->s,e->path))return err(e,UADE_ERROR_MEMORY,"Song allocation failed");
  uade_set_ep_attributes(&e->s);e->s.config.frequency=e->rate;uade_set_effects(&e->s);uade_effect_reset_internals();
  memset(&e->info,0,sizeof e->info);e->info.min_subsong=e->info.max_subsong=e->info.current_subsong=-1;strlcpy(e->info.player,e->s.ep->playername,sizeof e->info.player);
+ if(!strcmp(e->s.ep->playername,"Jochen_Hippel_ST")) e->info.hippel_st_replayer=2;
  rc=uade_song_initialization("/uade/score",e->player,module,&e->s);
  if(rc){uade_unalloc_song(&e->s);if(rc==UADECORE_CANT_PLAY)return err(e,UADE_ERROR_FORMAT,"Core could not load player/module");fatal_session(e);return err(e,UADE_ERROR_EMULATOR,"Core initialization failed");}
  e->loaded=1;e->ended=0;e->pos=e->avail=0;e->total=0;
@@ -73,7 +77,7 @@ static int start_song(UADE_Engine *e,int subsong){int rc;char *module=e->path;
  rc=fetch(e);if(rc<0)return rc;return UADE_OK;
 }
 static int init_cb(void *p){UADE_Engine *e=p;uade_spawn(&e->s,"embedded","/uade/uaerc");return 0;}
-UADE_Engine *UADE_Create(uint32_t rate){UADE_Engine *e;if(rate<8000||rate>192000||!ue_claim())return NULL;e=calloc(1,sizeof *e);if(!e){ue_release();return NULL;}e->rate=rate;if(ue_start_worker()||ue_front_run(init_cb,e)){ue_close_worker();free(e);ue_release();return NULL;}e->worker=1;return e;}
+UADE_Engine *UADE_Create(uint32_t rate){UADE_Engine *e;if(rate<8000||rate>384000||!ue_claim())return NULL;e=calloc(1,sizeof *e);if(!e){ue_release();return NULL;}e->rate=rate;if(ue_start_worker()||ue_front_run(init_cb,e)){ue_close_worker();free(e);ue_release();return NULL;}e->worker=1;return e;}
 /* The immutable player map is freed at destruction; all fields are owned by eagleplayer.c. */
 static void free_store(struct eagleplayerstore *p){size_t i,j;if(!p)return;for(i=0;i<p->nplayers;i++){struct eagleplayer *ep=&p->players[i];struct uade_attribute *a=ep->attributelist;while(a){struct uade_attribute *next=a->next;free(a->s);free(a);a=next;}for(j=0;j<ep->nextensions;j++)free(ep->extensions[j]);free(ep->extensions);free(ep->playername);}free(p->map);free(p->players);free(p);}
 void UADE_Destroy(UADE_Engine *e){if(!e)return;ue_close_worker();if(!ue_poisoned())ue_clear_files();uade_unalloc_song(&e->s);free_config(&e->s.config);free_store(e->s.playerstore);free(e);ue_release();}
@@ -93,13 +97,23 @@ int UADE_LoadFile(UADE_Engine *e,const wchar_t *filename){unsigned char *data=NU
  {size_t n=wcstombs(name,base,sizeof name);if(n==(size_t)-1||n>=sizeof name)return err(e,UADE_ERROR_INVALID_DATA,"Invalid filename");name[n]=0;}
 #endif
  if(ue_read_disk(filename,&data,&size))return err(e,UADE_ERROR_INVALID_DATA,"Cannot read module file");rc=UADE_LoadMemory(e,data,size,name);free(data);return rc;}
-struct render_args{UADE_Engine *e;int16_t *pcm;uint32_t frames;int16_t *scopes;};
-static int render_cb(void *p){struct render_args *a=p;UADE_Engine *e=a->e;uint32_t done=0;if(!e->loaded)return err(e,UADE_ERROR,"No module loaded");while(done<a->frames){size_t n;if(e->pos==e->avail){int r=fetch(e);if(r<0)return r;if(!r)break;}n=e->avail-e->pos;if(n>a->frames-done)n=a->frames-done;memcpy(a->pcm+2*done,e->block+2*e->pos,n*4);
+struct render_args{UADE_Engine *e;int16_t *pcm;uint32_t frames;int16_t *scopes;float *native;};
+static int render_cb(void *p){struct render_args *a=p;UADE_Engine *e=a->e;uint32_t done=0;if(!e->loaded)return err(e,UADE_ERROR,"No module loaded");while(done<a->frames){size_t n;if(e->pos==e->avail){int r=fetch(e);if(r<0)return r;if(!r)break;}n=e->avail-e->pos;if(n>a->frames-done)n=a->frames-done;if(a->pcm)memcpy(a->pcm+2*done,e->block+2*e->pos,n*2*sizeof *a->pcm);
+ if(a->native)memcpy(a->native+2*done,e->float_block+2*e->pos,n*2*sizeof *a->native);
  if(a->scopes)memcpy(a->scopes+4*done,e->scopes+4*e->pos,n*8);
  done+=(uint32_t)n;e->pos+=n;}return (int)done;}
-int UADE_Render(UADE_Engine *e,int16_t *pcm,uint32_t frames){struct render_args a={e,pcm,frames};if(!e||!pcm||!frames||frames>1048576)return UADE_ERROR_INVALID_DATA;return guarded(e,render_cb,&a);}
+int UADE_Render(UADE_Engine *e,int16_t *pcm,uint32_t frames){struct render_args a={e,pcm,frames,NULL,NULL};if(!e||!pcm||!frames||frames>1048576)return UADE_ERROR_INVALID_DATA;return guarded(e,render_cb,&a);}
 int UADE_RenderWithScopes(UADE_Engine *e, int16_t *pcm, int16_t *scopes, uint32_t frames)
-{struct render_args a={e,pcm,frames,scopes};
+{struct render_args a={e,pcm,frames,scopes,NULL};
+ if(!e||!pcm||!scopes||!frames||frames>1048576)return UADE_ERROR_INVALID_DATA;
+ return guarded(e,render_cb,&a);}
+
+int UADE_RenderFloat(UADE_Engine *e,float *pcm,uint32_t frames)
+{struct render_args a={e,NULL,frames,NULL,pcm};
+ if(!e||!pcm||!frames||frames>1048576)return UADE_ERROR_INVALID_DATA;
+ return guarded(e,render_cb,&a);}
+int UADE_RenderFloatWithScopes(UADE_Engine *e,float *pcm,int16_t *scopes,uint32_t frames)
+{struct render_args a={e,NULL,frames,scopes,pcm};
  if(!e||!pcm||!scopes||!frames||frames>1048576)return UADE_ERROR_INVALID_DATA;
  return guarded(e,render_cb,&a);}
 

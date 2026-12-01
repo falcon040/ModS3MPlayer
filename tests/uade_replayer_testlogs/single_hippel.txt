@@ -1,0 +1,14 @@
+1,updated,1,3840000,0.45227,0.13463,1001,5e954b6c8574d22,0,2048
+uadecore: No more input. Exiting succesfully.
+2,updated,2,3840000,0.409424,0.202225,1011,b741fd533eb47e3d,0,2048
+uadecore: No more input. Exiting succesfully.
+3,updated,3,3840000,0.599853,0.234207,1011,9474bc4fcb580726,0,2048
+uadecore: No more input. Exiting succesfully.
+4,updated,4,999453,0.152344,0.00295353,1011,2a4a7b11f2d1eb0f,0,0
+uadecore: No more input. Exiting succesfully.
+5,updated,5,999453,0.152344,0.00295353,1011,2a4a7b11f2d1eb0f,0,0
+uadecore: No more input. Exiting succesfully.
+6,updated,6,999453,0.152344,0.00295353,1011,2a4a7b11f2d1eb0f,0,0
+uadecore: No more input. Exiting succesfully.
+7,updated,7,999453,0.152344,0.00295353,1011,2a4a7b11f2d1eb0f,0,0
+uadecore: No more input. Exiting succesfully.

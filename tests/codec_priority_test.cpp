@@ -89,6 +89,6 @@ int main() {
     assert(ResolveSidCodec(TrackerCodec::SidplayFP,false,true,true)==TrackerCodec::Native);
     unsigned classic=0, legacy=0;
     for(unsigned i=0;i<6;++i){classic+=SidCodecAvailable(GearCodecSlot(i,true),true,true);legacy+=SidCodecAvailable(GearCodecSlot(i,true),true,false);}
-    assert(classic==4 && legacy==3);
+    assert(classic==5 && legacy==4);
     return 0;
 }

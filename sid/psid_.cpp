@@ -40,7 +40,7 @@ bool sidTune::PSID_fileSupport(const void* buffer, udword bufLen)
 	info.formatString = 0;
 
 	// Require a first minimum size.
-	if (bufLen < 6)
+	if (!buffer || bufLen < 6)
 	{
 		return false;
 	}
@@ -48,13 +48,14 @@ bool sidTune::PSID_fileSupport(const void* buffer, udword bufLen)
 	// Require a valid ID and version number.
 	const psidHeader* pHeader = (const psidHeader*)buffer;
 	if ( (readBEdword((const ubyte*)pHeader->id) != 0x50534944)  // "PSID" ?
-		|| (readBEword(pHeader->version) >= 3) )
+		|| (readBEword(pHeader->version) < 1) || (readBEword(pHeader->version) >= 3) )
 	{
 		return false;
 	}
 	// Due to security concerns, input must be at least as long as version 1
 	// plus C64 load address data. That is the area which will be accessed.
-	if ( bufLen < (sizeof(psidHeader)+2) )
+	const unsigned headerSize=readBEword(pHeader->version)==1 ? 0x76u : 0x7cu;
+	if (bufLen < headerSize)
 	{
 		info.formatString = text_psidTruncated;
 		return false;
@@ -62,6 +63,7 @@ bool sidTune::PSID_fileSupport(const void* buffer, udword bufLen)
 
 	fileOffset = readBEword(pHeader->data);
 	info.loadAddr = readBEword(pHeader->load);
+	if (fileOffset < headerSize || fileOffset >= bufLen || (info.loadAddr == 0 && bufLen-fileOffset < 3)) return false;
 	info.initAddr = readBEword(pHeader->init);
 	info.playAddr = readBEword(pHeader->play);
 	info.songs = readBEword(pHeader->songs);
@@ -147,7 +149,7 @@ bool sidTune::PSID_fileSupportSave(ofstream& fMyOut, const ubyte* dataBuffer)
 	{
 		if (songSpeed[s] == SIDTUNE_SPEED_CIA_1A)
 		{
-			speed |= (1<<s);
+			speed |= (udword(1)<<s);
 		}
 	}
 	writeBEdword(myHeader.speed,speed);

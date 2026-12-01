@@ -9,13 +9,14 @@ class WaveOutSink;
 // SID clock selection. Auto uses the file metadata; unknown clock defaults to
 // PAL in the legacy emulator. A manual selection overrides the clock.
 enum class SidClockMode { Auto = 0, PAL = 1, NTSC = 2 };
-enum class SidBackend { Sidplay, ReSID, FastSID };
+enum class SidBackend { Sidplay, ReSID, FastSID, Frodo };
 
 // Validated subtune range from the SAME loader used by PlaySid (includes
 // PSID-v1/v2 and legacy .dat + .sid/.inf pairs). Numbers are 1-based.
 struct SidSubsongInfo {
     uint16_t count = 0;
     uint16_t startSong = 0;
+    unsigned frodoModel = 0; // effective MOS model (6581/8580), 0 if not loaded
 };
 bool ReadSidSubsongInfo(const std::wstring& path, SidSubsongInfo& out);
 

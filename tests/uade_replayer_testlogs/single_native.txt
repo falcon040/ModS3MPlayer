@@ -1,0 +1,12 @@
+uadecore: No more songs to play.
+uadecore: No more songs to play.
+uadecore: No more songs to play.
+uadecore: No more songs to play.
+uadecore: No more songs to play.
+uadecore: No more songs to play.
+88200 Hz | fractional=141385 | stereo=77455 | peak=0.492187 | max PCM difference=1.4043 LSB | scopes=0101 PASS
+96000 Hz | fractional=153945 | stereo=84304 | peak=0.492187 | max PCM difference=1.37695 LSB | scopes=0101 PASS
+176400 Hz | fractional=282551 | stereo=154910 | peak=0.492187 | max PCM difference=1.21143 LSB | scopes=0101 PASS
+192000 Hz | fractional=307576 | stereo=168609 | peak=0.492187 | max PCM difference=1.1969 LSB | scopes=0101 PASS
+352800 Hz | fractional=569737 | stereo=309820 | peak=0.492187 | max PCM difference=1.10742 LSB | scopes=0101 PASS
+384000 Hz | fractional=621209 | stereo=337219 | peak=0.492187 | max PCM difference=1.09851 LSB | scopes=0101 PASS

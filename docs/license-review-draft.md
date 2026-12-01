@@ -14,6 +14,8 @@ The complete GPL version 2 text is reproduced below. Adoption of this proposed g
 
 ## 2. Third-party components
 
+> **1.4.0 addendum:** The historical inventory below is not current in every row. SC68 (Atari-only; `third_party/sc68/COPYING`, GPL-3.0-or-later and individual notices), SoXR (`third_party/libsoxr/LICENCE`, `COPYING.LGPL`), and the adapted Audacious DSP / BS2B notices (`third_party/audacious_dsp/*_LICENSE.txt`) must be reviewed as well. StereoWidener is no longer active. UADE now uses the 3.05 replayer resources and retains the old binaries in `third_party/uade/Backup/`; both resource collections require review. The optional example archive is `release-assets/ModS3MPlayer-Example-Songs.zip`. See [release checklist](releases/RELEASE_CHECKLIST.md). No rights clearance is asserted by this addendum.
+
 This preliminary inventory is based on the `StereoWidener_Compact_Audio_Info` source archive (2026-11-28). The individual source headers, copyright notices and original licenses are authoritative. This table is not an exhaustive per-file license audit.
 
 | Component | Notices in the development archive / preliminary status |
@@ -25,6 +27,7 @@ This preliminary inventory is based on the `StereoWidener_Compact_Audio_Info` so
 | Legacy Sidplay | [`sid/COPYING.GPL-2.0`](sid/COPYING.GPL-2.0) and source notices. |
 | reSID | [`third_party/resid/COPYING`](third_party/resid/COPYING) (GPLv3 text); some source headers, e.g. `sid.h`, specify GPLv2 or later. Determine applicable versions from all individual files. |
 | FastSID / VICE | [`third_party/fastsid/COPYING`](third_party/fastsid/COPYING) and source notices (GPL). |
+| Frodo 4.5 SID | `third_party/frodo/COPYING`, original Christian Bauer source notices (GPL-2.0-or-later); adapted synchronous core and losslessly encoded waveform tables. |
 | libsidplayfp / reSIDfp | [`third_party/sidplayfp/COPYING`](third_party/sidplayfp/COPYING) and nested reSIDfp COPYING, individual GPL notices; verify driver data and corresponding source. |
 | StSound | [`third_party/stsound/COPYING`](third_party/stsound/COPYING) and GPLv2-or-later source notices. |
 | AtariAudio / Musashi | [`third_party/atariaudio/LICENSE`](third_party/atariaudio/LICENSE) (MIT), Musashi notices in `src/external/Musashi/readme.txt` and source headers. |

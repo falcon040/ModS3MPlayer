@@ -1849,7 +1849,8 @@ static constexpr unsigned char residCpuCycles[256] = {
 };
 
 bool interpreter(uword p, ubyte ramrom, ubyte a, ubyte x, ubyte y)
-{  
+{
+    if (SidExecutionStopped()) return false;
 	if (memoryMode == MPU_PLAYSID_ENVIRONMENT)
 	{
 		AC = a;
@@ -1873,11 +1874,20 @@ bool interpreter(uword p, ubyte ramrom, ubyte a, ubyte x, ubyte y)
 	sidKeysOff[4] = (sidKeysOff[4+7] = (sidKeysOff[4+14] = false));
 	sidKeysOn[4] = (sidKeysOn[4+7] = (sidKeysOn[4+14] = false));
 	
+    unsigned guardedInstructions=0;
 	do
 	{ 
+        if (SidExecutionStopped()) return false;
+        if (gResidExecutionGuard && ++guardedInstructions > 2000000u) {
+            gResidExecutionGuard->failed=true;
+            return false;
+        }
 		const ubyte opcode = *(pPC++);
         if (gResidHooks) gResidHooks->cpuStep(residCpuCycles[opcode]);
+        if (SidExecutionStopped()) return false;
         (*instrList[opcode])();
+        // Check even after the last instruction of the routine.
+        if (SidExecutionStopped()) return false;
 	}
 	while (stackIsOkay&&(pPC<pPCend));
 	

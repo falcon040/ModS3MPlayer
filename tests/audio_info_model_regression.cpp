@@ -35,21 +35,21 @@ int main() {
     }
     assert(BuildLabel(__DATE__, __TIME__).size() == 17);
     unsigned count = 0;
-    for (const std::wstring codec : {L"NSP MOD", L"OpenMPT", L"UADE", L"FC intern", L"TFMX intern", L"Sidplay", L"reSID", L"FastSID", L"StSound", L"SidplayFP", L"AtariAudio ST/STE", L"AtariAudio YM", L"Game Music Emu", L"VGM", L"ASAP", L"MikMod"})
+    for (const std::wstring codec : {L"NSP MOD", L"OpenMPT", L"UADE", L"FC intern", L"TFMX intern", L"Sidplay", L"reSID", L"FastSID", L"StSound", L"SidplayFP", L"AtariAudio ST/STE", L"AtariAudio YM", L"Game Music Emu", L"VGM", L"ASAP", L"MikMod", L"SC68", L"Frodo"})
         for (unsigned rate : {44100u,48000u}) for (unsigned bits : {16u,32u}) for (unsigned os : {2u,4u,8u}) {
             AudioSettings cfg{rate,os,bits};
             auto v = Build(cfg,codec,true,L"Playback",50,100,12,2,6,2048);
             CheckLayout(v);
             assert(v.title == L"Audio Engine Infos");
-            const unsigned factor = codec == L"UADE" ? std::min(os,4u) : os;
+            const unsigned factor = os;
             AudioSettings effective{rate,factor,bits,os};
             ConfigurableDownsampler actual(effective);
             assert(RowValue(v.left,L"Render rate") == Number(rate*factor)+L" Hz");
             assert(RowValue(v.left,L"Quality / Taps") == std::wstring(os==2?L"Standard":os==4?L"High":L"Ultra")+L" / "+std::to_wstring(actual.Taps()));
-            assert(RowValue(v.left,L"Rendering / Conv.") == (codec==L"NSP MOD"||codec==L"OpenMPT"||codec==L"reSID"||codec==L"SidplayFP"||codec==L"VGM"||codec==L"ASAP"||codec==L"MikMod"||codec.rfind(L"AtariAudio",0)==0?L"Float32":L"PCM16 \u2192 Float32"));
+            assert(RowValue(v.left,L"Rendering / Conv.") == (codec==L"UADE"||codec==L"NSP MOD"||codec==L"OpenMPT"||codec==L"reSID"||codec==L"SidplayFP"||codec==L"VGM"||codec==L"ASAP"||codec==L"MikMod"||codec==L"SC68"||codec==L"Frodo"||codec.rfind(L"AtariAudio",0)==0?L"Float32":L"PCM16 \u2192 Float32"));
             if(codec==L"ASAP"||codec==L"MikMod") assert(RowValue(v.right,L"Waveform")==L"PCM16 / voice groups");
             if(codec==L"MikMod") assert(RowValue(v.left,L"HQ mixer rate")==Number(rate*os*4)+L" Hz");
-            assert(RowValue(v.left,L"Oversampling") == (codec==L"UADE"&&os==8?L"4x (8x selected)":std::to_wstring(os)+L"x"));
+            assert(RowValue(v.left,L"Oversampling") == std::to_wstring(os)+L"x");
             assert(RowValue(v.left,L"Block size") == (bits==16?L"8.192 Bytes max.":L"16.384 Bytes max."));
             assert(v.output.find(bits==16?L"PCM16":L"DIRECT") != std::wstring::npos);
             assert(v.detail.find(bits==16?L"16 Bit PCM":L"32 Bit Float") != std::wstring::npos);
@@ -71,6 +71,20 @@ int main() {
         assert(RowValue(v.left,L"SID stereo")== (chips==1?L"V1+3 L / V2 R":L"Native multi-SID"));
         assert(RowValue(v.right,L"Waveform")== (chips==1?L"PCM16 / 3 DAC voices":L"PCM16 stereo mix"));
     }
+    unsigned frodoCases=0;
+    for (unsigned model : {0u,6581u,8580u}) for(unsigned rate:{44100u,48000u})
+        for(unsigned bits:{16u,32u}) for(unsigned os:{2u,4u,8u}) for(unsigned rs:{0u,1u}) {
+            AudioSettings cfg{rate,os,bits}; cfg.resampler=rs;
+            auto v=Build(cfg,L"Frodo",true,L"Playback",50,100,12,2,6,2048,0,{},model);
+            CheckLayout(v);
+            assert(RowValue(v.left,L"SID chip")== (model==8580?L"MOS 8580":model==6581?L"MOS 6581":L"--"));
+            assert(RowValue(v.left,L"SID filter / stereo")==L"Float64 / V1+3 L, V2 R");
+            for(const auto& row:v.left) assert(row.value.find(L"YM2149")==std::wstring::npos);
+            auto sc=Build(cfg,L"SC68",true,L"Playback",50,100,12,2,6,2048,0,{},model);
+            assert(RowValue(sc.left,L"Chip / DMA")==L"YM2149 BLEP / STE DMA");
+            ++frodoCases;
+        }
+    std::cout<<frodoCases<<" Frodo chip display configurations OK\n";
     auto idle=Build({},L"",true,L"No track",50,100,12,2,6,2048);
     assert(RowValue(idle.left,L"Rendering / Conv.")==L"No decoder");
     assert(RowValue(idle.left,L"Render rate")==L"--");

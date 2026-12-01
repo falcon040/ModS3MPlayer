@@ -3,6 +3,7 @@
 //
 
 #include "samples.h"
+#include <limits>
 
 extern ubyte* c64mem1;
 extern ubyte* c64mem2;
@@ -131,10 +132,12 @@ inline void channelTryInit(sampleChannel& ch, const uword regBase)
 	ch.RepAddr = readLEword(c64mem2+regBase+0x7e);
 	ch.SampleOrder = c64mem2[regBase+0x7d];
 	uword tempPeriod = readLEword(c64mem2+regBase+0x5d);
-	if ( (ch.Scale=c64mem2[regBase+0x5f]) != 0 )
-	{
-		tempPeriod >>= ch.Scale;
-	}
+    // Scale is an untrusted register. Out-of-range shifts yield silence.
+    ch.Scale = c64mem2[regBase+0x5f];
+    if (ch.Scale >= std::numeric_limits<uword>::digits)
+        tempPeriod = 0;
+    else
+        tempPeriod = static_cast<uword>(static_cast<unsigned>(tempPeriod) >> ch.Scale);
 	if ( tempPeriod == 0 )
 	{
 		ch.Period = 0;
@@ -377,7 +380,7 @@ sbyte sampleEmuTwo()
   
 inline void GetNextFour()
 {
-	uword tempMul = (uword)(c64mem1[ch4.Address+(uword)ch4.Counter])
+	uword tempMul = (uword)(c64mem1[uword(ch4.Address+(uword)ch4.Counter)])
 		* ch4.LoopWait + ch4.NullWait;
 	ch4.Counter--;
 #if defined(DIRECT_FIXPOINT)

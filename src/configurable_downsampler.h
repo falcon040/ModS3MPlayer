@@ -10,7 +10,7 @@
 
 // Streaming Blackman-windowed FIR lowpass and integer-factor decimator.
 // Normalized float input/output, double-precision coefficients and sums.
-// Quality follows the requested oversampling, even if UADE caps its clock.
+// Quality follows the requested oversampling.
 class ConfigurableDownsampler final {
 public:
     explicit ConfigurableDownsampler(AudioSettings config = {}, bool /*preserveStereoMid*/ = false)

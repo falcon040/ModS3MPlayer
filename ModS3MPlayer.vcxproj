@@ -511,12 +511,6 @@
     <ClInclude Include="src\tracker_codec.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="examples\test.mod" />
-    <None Include="examples\demo.s3m" />
-    <None Include="examples\Commando.sid" />
-    <None Include="examples\Lightforce.sid" />
-  </ItemGroup>
-  <ItemGroup>
     <ResourceCompile Include="player_resources.rc" />
     <ClInclude Include="resource.h" />
     <None Include="resources\retro_floppy.ico" />
@@ -531,6 +525,13 @@
       <AdditionalIncludeDirectories>$(ProjectDir)third_party\sidplayfp\src;$(ProjectDir)third_party\sidplayfp\src\builders\residfp-builder;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ClInclude Include="src\sidfp_backend.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\frodo_backend.cpp"/>
+    <ClCompile Include="third_party\frodo\frodo_sid.cpp"/>
+    <ClInclude Include="src\frodo_backend.h"/>
+    <ClInclude Include="third_party\frodo\frodo_sid.h"/>
+    <ClInclude Include="third_party\frodo\wave_tables.h"/>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />
@@ -634,6 +635,343 @@
     <ClInclude Include="third_party\stsound\digidrum.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\sc68_codec.cpp" />
+    <ClCompile Include="third_party\sc68\libsc68\src\api68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_src_api68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\src\conf68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_src_conf68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\src\libsc68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_src_libsc68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\src\mixer68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_src_mixer68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\emu68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_emu68_emu68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\error68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_emu68_error68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\getea68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_emu68_getea68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\inst68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_emu68_inst68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\ioplug68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_emu68_ioplug68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\mem68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_emu68_mem68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\lines68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_emu68_lines68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\io68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_io68_io68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\mfp_io.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_io68_mfp_io.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\mfpemul.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_io68_mfpemul.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\mw_io.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_io68_mw_io.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\mwemul.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_io68_mwemul.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\shifter_io.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_io68_shifter_io.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\ym_envel.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_io68_ym_envel.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\ym_blep.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_io68_ym_blep.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\ym_io.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_io68_ym_io.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\ym_puls.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_io68_ym_puls.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\ymemul.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_io68_ymemul.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\dial68\dial68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_libsc68_dial68_dial68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\endian68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_endian68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\error68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_error68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\file68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_file68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\gzip68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_gzip68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\ice68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_ice68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\init68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_init68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\msg68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_msg68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\option68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_option68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\registry68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_registry68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\replay68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_replay68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\rsc68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_rsc68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\string68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_string68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\timedb68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_timedb68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\uri68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_uri68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_vfs68.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_ao.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_vfs68_ao.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_curl.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_vfs68_curl.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_fd.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_vfs68_fd.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_file.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_vfs68_file.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_mem.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_vfs68_mem.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_null.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_vfs68_null.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_z.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_file68_src_vfs68_z.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\unice68\unice68_unpack.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_unice68_unice68_unpack.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\unice68\unice68_version.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_unice68_unice68_version.obj</ObjectFileName>
+    </ClCompile>
+    <ClCompile Include="third_party\sc68\sc68-libc\basename.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <PreprocessorDefinitions>HAVE_CONFIG_H;MODS3M_SC68_EMBEDDED;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party\sc68;$(ProjectDir)third_party\sc68\libsc68;$(ProjectDir)third_party\sc68\file68;$(ProjectDir)third_party\sc68\libsc68\emu68;$(ProjectDir)third_party\sc68\libsc68\sc68;$(ProjectDir)third_party\sc68\file68\sc68;$(ProjectDir)third_party\sc68\unice68;$(ProjectDir)third_party\sc68\sc68-libc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileName>$(IntDir)sc68_sc68-libc_basename.obj</ObjectFileName>
+    </ClCompile>
     <ClCompile Include="src\atari_codec.cpp"> <PreprocessorDefinitions>ATARIAUDIO_ENABLE_YM=1;%(PreprocessorDefinitions)</PreprocessorDefinitions> <ObjectFileName>$(IntDir)atari_atari_codec.obj</ObjectFileName></ClCompile>
     <ClCompile Include="third_party\atariaudio\src\ym2149c.cpp"> <PreprocessorDefinitions>ATARIAUDIO_ENABLE_YM=1;%(PreprocessorDefinitions)</PreprocessorDefinitions> <ObjectFileName>$(IntDir)atari_ym2149c.obj</ObjectFileName></ClCompile>
     <ClCompile Include="third_party\atariaudio\src\YmRenderer.cpp"> <PreprocessorDefinitions>ATARIAUDIO_ENABLE_YM=1;%(PreprocessorDefinitions)</PreprocessorDefinitions> <ObjectFileName>$(IntDir)atari_YmRenderer.obj</ObjectFileName></ClCompile>
@@ -647,6 +985,7 @@
     <ClCompile Include="third_party\atariaudio\src\external\Musashi\m68kops.cpp"> <PreprocessorDefinitions>ATARIAUDIO_ENABLE_YM=1;%(PreprocessorDefinitions)</PreprocessorDefinitions> <ObjectFileName>$(IntDir)atari_m68kops.obj</ObjectFileName></ClCompile>
     <ClCompile Include="third_party\atariaudio\src\external\Musashi\m68k.cpp"> <PreprocessorDefinitions>ATARIAUDIO_ENABLE_YM=1;%(PreprocessorDefinitions)</PreprocessorDefinitions> <ObjectFileName>$(IntDir)atari_m68k.obj</ObjectFileName></ClCompile>
     <ClCompile Include="third_party\atariaudio\src\external\Musashi\m68kcpu.cpp"> <PreprocessorDefinitions>ATARIAUDIO_ENABLE_YM=1;%(PreprocessorDefinitions)</PreprocessorDefinitions> <ObjectFileName>$(IntDir)atari_m68kcpu.obj</ObjectFileName></ClCompile>
+    <ClInclude Include="src\sc68_codec.h" />
     <ClInclude Include="src\atari_codec.h" />
   </ItemGroup>
   <ItemGroup>

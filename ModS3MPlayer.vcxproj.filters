@@ -1,6 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
   <ItemGroup>
+    <Filter Include="SC68"><UniqueIdentifier>{e471ff66-4645-4192-a208-b74a75058c68}</UniqueIdentifier></Filter>
     <Filter Include="Player-Code">
       <UniqueIdentifier>{DD653DBF-119B-405F-9B1B-C1AC1708CD8C}</UniqueIdentifier>
     </Filter>
@@ -508,20 +509,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="examples\test.mod">
-      <Filter>Beispiele</Filter>
-    </None>
-    <None Include="examples\demo.s3m">
-      <Filter>Beispiele</Filter>
-    </None>
-    <None Include="examples\Commando.sid">
-      <Filter>Beispiele</Filter>
-    </None>
-    <None Include="examples\Lightforce.sid">
-      <Filter>Beispiele</Filter>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <ResourceCompile Include="player_resources.rc">
       <Filter>Ressourcen</Filter>
     </ResourceCompile>
@@ -671,6 +658,55 @@
     <ClInclude Include="src\sidfp_backend.h"><Filter>Header</Filter></ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\sc68_codec.cpp"><Filter>Player-Code</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\src\api68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\src\conf68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\src\libsc68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\src\mixer68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\emu68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\error68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\getea68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\inst68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\ioplug68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\mem68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\emu68\lines68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\io68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\mfp_io.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\mfpemul.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\mw_io.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\mwemul.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\shifter_io.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\ym_envel.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\ym_blep.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\ym_io.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\ym_puls.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\io68\ymemul.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\libsc68\dial68\dial68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\endian68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\error68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\file68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\gzip68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\ice68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\init68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\msg68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\option68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\registry68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\replay68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\rsc68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\string68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\timedb68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\uri68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_ao.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_curl.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_fd.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_file.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_mem.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_null.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\file68\src\vfs68_z.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\unice68\unice68_unpack.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\unice68\unice68_version.c"><Filter>SC68</Filter></ClCompile>
+    <ClCompile Include="third_party\sc68\sc68-libc\basename.c"><Filter>SC68</Filter></ClCompile>
     <ClCompile Include="src\atari_codec.cpp"> <Filter>Player-Code</Filter></ClCompile>
     <ClCompile Include="third_party\atariaudio\src\ym2149c.cpp"> <Filter>Player-Code</Filter></ClCompile>
     <ClCompile Include="third_party\atariaudio\src\YmRenderer.cpp"> <Filter>Player-Code</Filter></ClCompile>
@@ -684,6 +720,7 @@
     <ClCompile Include="third_party\atariaudio\src\external\Musashi\m68kops.cpp"> <Filter>Player-Code</Filter></ClCompile>
     <ClCompile Include="third_party\atariaudio\src\external\Musashi\m68k.cpp"> <Filter>Player-Code</Filter></ClCompile>
     <ClCompile Include="third_party\atariaudio\src\external\Musashi\m68kcpu.cpp"> <Filter>Player-Code</Filter></ClCompile>
+    <ClInclude Include="src\sc68_codec.h" />
     <ClInclude Include="src\atari_codec.h" />
   </ItemGroup>
   <ItemGroup>
@@ -1085,5 +1122,15 @@
     <ClInclude Include="third_party\libvgm\emu\cores\ymfm\ymfm.h"><Filter>Header</Filter></ClInclude>
     <ClInclude Include="third_party\libvgm\emu\cores\ymfm\ymfm_opz.h"><Filter>Header</Filter></ClInclude>
     <ClInclude Include="third_party\libvgm\emu\cores\ymfm\ymfm_fm.ipp"><Filter>Header</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\frodo_backend.cpp"><Filter>Frodo SID</Filter></ClCompile>
+    <ClCompile Include="third_party\frodo\frodo_sid.cpp"><Filter>Frodo SID</Filter></ClCompile>
+    <ClInclude Include="src\frodo_backend.h"><Filter>Frodo SID</Filter></ClInclude>
+    <ClInclude Include="third_party\frodo\frodo_sid.h"><Filter>Frodo SID</Filter></ClInclude>
+    <ClInclude Include="third_party\frodo\wave_tables.h"><Filter>Frodo SID</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Frodo SID"><UniqueIdentifier>{B49CF6BC-6849-4DC4-AF6B-5D807C63E775}</UniqueIdentifier></Filter>
   </ItemGroup>
 </Project>

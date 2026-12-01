@@ -1,0 +1,26 @@
+uadecore: No more songs to play.
+uadecore: No more songs to play.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+44100 x2 16 bit peak=0.339197 rms=0.180503 OK
+44100 x2 32 bit peak=0.340236 rms=0.220343 OK
+44100 x4 16 bit peak=0.338679 rms=0.180504 OK
+44100 x4 32 bit peak=0.339687 rms=0.220345 OK
+44100 x8 16 bit peak=0.339221 rms=0.180475 OK
+44100 x8 32 bit peak=0.340338 rms=0.220321 OK
+48000 x2 16 bit peak=0.338661 rms=0.180508 OK
+48000 x2 32 bit peak=0.339676 rms=0.220265 OK
+48000 x4 16 bit peak=0.338213 rms=0.18051 OK
+48000 x4 32 bit peak=0.339153 rms=0.220267 OK
+48000 x8 16 bit peak=0.33862 rms=0.180483 OK
+48000 x8 32 bit peak=0.339844 rms=0.220251 OK

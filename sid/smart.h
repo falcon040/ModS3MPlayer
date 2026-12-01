@@ -15,7 +15,7 @@ class smartPtrBase
     smartPtrBase(T* buffer, ulint bufferLen, bool bufOwner = false) : dummy(0)
     {
         doFree = bufOwner;
-        if ( bufferLen >= 1 )
+        if ( buffer && bufferLen >= 1 )
         {
             pBufCurrent = ( bufBegin = buffer );
             bufEnd = bufBegin + bufferLen;
@@ -36,11 +36,7 @@ class smartPtrBase
     {
         if ( doFree && (bufBegin != 0) )
         {
-#if defined(_MSC_VER)
-            delete[] (void*)bufBegin;
-#else
             delete[] bufBegin;
-#endif
         }
     }
     
@@ -48,11 +44,11 @@ class smartPtrBase
     
     virtual T* tellBegin()  { return bufBegin; }
     virtual ulint tellLength()  { return bufLen; }
-    virtual ulint tellPos()  { return (ulint)(pBufCurrent-bufBegin); }
+    virtual ulint tellPos()  { return bufBegin ? (ulint)(pBufCurrent-bufBegin) : 0; }
 
     virtual bool checkIndex(ulint index)
     {
-        return ((pBufCurrent+index)<bufEnd);
+        return pBufCurrent && index < (ulint)(bufEnd-pBufCurrent);
     }
     
     virtual bool reset()
@@ -70,7 +66,7 @@ class smartPtrBase
 
     virtual bool good()
     {
-        return (pBufCurrent<bufEnd);
+        return pBufCurrent && pBufCurrent<bufEnd;
     }
     
     virtual bool fail()  
@@ -104,7 +100,7 @@ class smartPtrBase
     
     virtual void operator --()
     {
-        if ( !fail() )
+        if ( pBufCurrent && pBufCurrent>bufBegin )
         {
             pBufCurrent--;
         }
@@ -116,7 +112,7 @@ class smartPtrBase
     
     virtual void operator --(int)
     {
-        if ( !fail() )
+        if ( pBufCurrent && pBufCurrent>bufBegin )
         {
             pBufCurrent--;
         }
@@ -128,7 +124,7 @@ class smartPtrBase
     
     virtual void operator +=(ulint offset)
     {
-        if (checkIndex(offset))
+        if (pBufCurrent && offset <= (ulint)(bufEnd-pBufCurrent))
         {
             pBufCurrent += offset;
         }
@@ -140,7 +136,7 @@ class smartPtrBase
     
     virtual void operator -=(ulint offset)
     {
-        if ((pBufCurrent-offset) >= bufBegin)
+        if (pBufCurrent && offset <= (ulint)(pBufCurrent-bufBegin))
         {
             pBufCurrent -= offset;
         }
@@ -209,7 +205,7 @@ class smartPtr : public smartPtrBase<T>
 
     void setBuffer(T* buffer, ulint bufferLen)
     {
-        if ( bufferLen >= 1 )
+        if ( buffer && bufferLen >= 1 )
         {
             this->pBufCurrent = ( this->bufBegin = buffer );
             this->bufEnd = this->bufBegin + bufferLen;

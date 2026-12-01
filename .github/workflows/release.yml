@@ -9,7 +9,26 @@ permissions:
   contents: read
 
 jobs:
+  preflight:
+    name: Release approval and metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require redistribution clearance
+        env:
+          APPROVED: ${{ vars.RELEASE_REDISTRIBUTION_APPROVED }}
+        run: |
+          if [[ "$APPROVED" != "true" ]]; then
+            echo "Release blocked: review docs/releases/RELEASE_CHECKLIST.md and confirm redistribution clearance."
+            exit 1
+          fi
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify release metadata
+        run: python3 scripts/verify-release.py "$GITHUB_REF_NAME"
+
   build:
+    needs: preflight
     name: Release Build ${{ matrix.platform }}
     runs-on: windows-2022
 
@@ -84,6 +103,8 @@ jobs:
 
       - name: Create portable packages
         shell: bash
+        env:
+          EXAMPLES_APPROVED: ${{ vars.RELEASE_EXAMPLE_SONGS_APPROVED }}
         run: |
           set -euo pipefail
 
@@ -133,7 +154,7 @@ jobs:
 
             while IFS= read -r -d '' FILE; do
               case "${FILE##*/}" in
-                LICENSE*|COPYING*|COPYRIGHT*|NOTICE*|AUTHORS*|THIRD_PARTY_NOTICES*)
+                LICENSE*|LICENCE*|*_LICENSE*|COPYING*|COPYRIGHT*|NOTICE*|AUTHORS*|THIRD_PARTY_NOTICES*)
                   mkdir -p "$STAGE/legal/$(dirname "$FILE")"
                   cp -- "$FILE" "$STAGE/legal/$FILE"
                   ;;
@@ -158,8 +179,10 @@ jobs:
             sha256sum ModS3MPlayer-Windows-*.zip > SHA256SUMS-latest.txt
           )
 
-          # Include example music archive
-          cp release-assets/ModS3MPlayer-Example-Songs.zip dist/
+          # Music has its own redistribution rights; include only after separate clearance.
+          if [[ "$EXAMPLES_APPROVED" == "true" ]]; then
+            cp release-assets/ModS3MPlayer-Example-Songs.zip dist/
+          fi
 
           cp docs/ModS3MPlayer_Reference_EN.pdf dist/
           cp docs/ModS3MPlayer_Reference_DE.pdf dist/
@@ -169,51 +192,10 @@ jobs:
             sha256sum *.zip *.pdf > SHA256SUMS.txt
           )
 
-      - name: Create release notes
+      - name: Prepare version-specific release notes
         shell: bash
         run: |
-          cat > release-notes.md <<'NOTES'
-          ## ModS3MPlayer
-
-          Retro music and chiptune player for Windows.
-
-          ### Features
-
-          - 14 integrated replay-engine families
-          - Eight native Float32 decoder paths
-          - Blackman FIR and SoXR resampling
-          - 2x, 4x and 8x oversampling
-          - 16-bit PCM and 32-bit Float32 audio output
-          - 10-band equalizer, preamp, Crystalizer and BS2B
-          - FFT spectrum analyzer with 44 color profiles (11 x 4 palette) and waveform visualization
-          - Eight GUI themes including Amiga Workbench
-          - Portable configuration
-          - ZIP and LHA/LZH archive support
-
-          ### Installation
-
-          Download the appropriate Windows ZIP archive,
-          extract it and start ModS3MPlayer.exe.
-
-          If Microsoft Visual C++ runtime DLLs are missing,
-          install the official redistributable:
-
-          - [Windows x64](https://aka.ms/vc14/vc_redist.x64.exe)
-          - [Windows x86](https://aka.ms/vc14/vc_redist.x86.exe)
-
-          ### Documentation
-
-          English and German technical reference manuals
-          are included as separate PDF downloads.
-
-          SHA256 checksums are provided for verification.
-
-          ### Release status
-
-          Runtime testing and third-party
-          redistribution requirements must be reviewed
-          before public publication.
-          NOTES
+          cp "docs/releases/$GITHUB_REF_NAME.md" release-notes.md
 
       - name: Create GitHub Release
         env:

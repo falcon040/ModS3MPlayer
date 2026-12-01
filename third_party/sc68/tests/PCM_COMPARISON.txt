@@ -1,0 +1,19 @@
+Baseline and Atari-only Release PCM checksums (synthetic test):
+blep 44100 Hz SC68v1/v2/gzip: 572181adb54deaf1 SNDH: e4930ea967d2fa61
+blep 48000 Hz SC68v1/v2/gzip: 65f1f32bcd037949 SNDH: 1c46eb876b622f4d
+blep 88200 Hz SC68v1/v2/gzip: 3d350e633c94c2bf SNDH: b1ba65b577ef7687
+blep 96000 Hz SC68v1/v2/gzip: 868e73c68487307f SNDH: 548c9e9b4b9d1e55
+pulse 44100 Hz SC68v1/v2/gzip: 1ed4e1af746c8b9d SNDH: 2f9da6930cfa8f23
+pulse 48000 Hz SC68v1/v2/gzip: 33c0ac9b5ff507e5 SNDH: 6b142d15fcdf64c7
+pulse 88200 Hz SC68v1/v2/gzip: fe8e7ae171701e43 SNDH: 29d6b39c601ba477
+pulse 96000 Hz SC68v1/v2/gzip: 67be51410afd9d25 SNDH: a12676b50716c8e7
+
+Atari-only:
+blep 44100 Hz SC68v1/v2/gzip: 572181adb54deaf1 SNDH: e4930ea967d2fa61
+blep 48000 Hz SC68v1/v2/gzip: 65f1f32bcd037949 SNDH: 1c46eb876b622f4d
+blep 88200 Hz SC68v1/v2/gzip: 3d350e633c94c2bf SNDH: b1ba65b577ef7687
+blep 96000 Hz SC68v1/v2/gzip: 868e73c68487307f SNDH: 548c9e9b4b9d1e55
+pulse 44100 Hz SC68v1/v2/gzip: 1ed4e1af746c8b9d SNDH: 2f9da6930cfa8f23
+pulse 48000 Hz SC68v1/v2/gzip: 33c0ac9b5ff507e5 SNDH: 6b142d15fcdf64c7
+pulse 88200 Hz SC68v1/v2/gzip: fe8e7ae171701e43 SNDH: 29d6b39c601ba477
+pulse 96000 Hz SC68v1/v2/gzip: 67be51410afd9d25 SNDH: a12676b50716c8e7

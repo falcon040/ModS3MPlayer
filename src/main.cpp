@@ -55,6 +55,7 @@ namespace Gdiplus {
 #include "audio_info_model.h"
 #include "ym_codec.h"
 #include "atari_codec.h"
+#include "sc68_codec.h"
 #include "gme_codec.h"
 #include "vgm_codec.h"
 #include "asap_codec.h"
@@ -198,7 +199,7 @@ std::wstring MemoryTitle(const std::wstring& name, const std::vector<uint8_t>& b
 
 enum class PlaybackState { Idle, Playing, Paused, Stopping };
 enum class UiAction { None, Open, Config, Config44100, Config48000, Config16Bit, Config32Bit,
-    Config2x, Config4x, Config8x, ConfigNsp, ConfigOpenMPT, ConfigUADE, ConfigNative, ConfigReSID, ConfigFastSID, ConfigSidplayFP, ConfigAtariAudio, ConfigGme, ConfigVgm, ConfigAsap, ConfigMikMod, OpacitySlider, WaveformRateSlider,
+    Config2x, Config4x, Config8x, ConfigNsp, ConfigOpenMPT, ConfigUADE, ConfigNative, ConfigReSID, ConfigFastSID, ConfigSidplayFP, ConfigAtariAudio, ConfigGme, ConfigVgm, ConfigAsap, ConfigMikMod, ConfigSc68, ConfigFrodo, OpacitySlider, WaveformRateSlider,
     StereoMonoSlider, SoftwareQueueSlider, VolumeSlider, Close, Previous, PlayStop, Next,
     Loop, Subsong, Pause, Instruments, Playlist, ToggleVisualization, ReadConfig, WriteConfig, Theme1, Theme2, Theme3, Theme4, Theme5, Theme6, Theme7, Theme8 };
 
@@ -691,6 +692,8 @@ private:
     HWND audioInfoPopup_ = nullptr;
     audio_info::View audioInfoView_;
     unsigned audioInfoSidChips_ = 0;
+    unsigned audioInfoFrodoModel_ = 0; // snapshot of the active worker
+    unsigned selectedFrodoModel_ = 0; // same legacy loader as playback
     std::wstring audioInfoDecoder_; // UI-thread snapshot of the running worker
     bool subsongRightPressed_ = false; // track right-click separately from left-click
     bool pendingStart_ = false;
@@ -700,10 +703,13 @@ private:
     bool currentGmeFile_=false, currentVgmFile_=false; GmeTrackInfo gmeInfo_, vgmInfo_;
     bool currentAsapFile_=false; AsapTrackInfo asapInfo_;
     bool currentMikModFile_=false; MikModTrackInfo mikmodInfo_;
+    bool currentArchivedMod_=false; // virtual LHA member, not a TFMX sample pair
     bool currentOpenMPTExtra_=false; OpenMPTExtraInfo openmptExtraInfo_;
     std::shared_ptr<const std::vector<uint8_t>> mikmodArchiveMemory_;
     bool currentSndhFile_ = false, currentAtariCompatible_ = false;
     AtariTrackInfo atariInfo_;
+    bool currentSc68_=false;
+    Sc68TrackInfo sc68Info_;
     YmTrackInfo ymInfo_;
     std::shared_ptr<const std::vector<uint8_t>> ymArchiveMemory_;
     bool currentAmigaFile_ = false; // cached once per selected track, not per UI frame
@@ -721,6 +727,8 @@ private:
     AudioSettings selectedAudio_{};
     TrackerCodec trackerCodec_ = TrackerCodec::Nsp;
     bool manualCodecSelected_ = false; // retained until another manual selection
+    CodecAttempts codecAttempts_;
+    std::optional<TrackerCodec> fallbackCodec_; // current title only, never saved
     bool audioConfigPending_ = false;
     bool resumeAfterConfig_ = false;
     bool pauseAfterConfig_ = false;
@@ -805,6 +813,7 @@ private:
         if (currentVgmFile_) return currentGmeFile_ ? TrackFormatFamily::VgmShared : TrackFormatFamily::Vgm;
         if (currentGmeFile_) return TrackFormatFamily::Gme;
         if (currentSndhFile_) return TrackFormatFamily::Sndh;
+        if (currentSc68_) return TrackFormatFamily::Sc68;
         if (currentYmFile_) return TrackFormatFamily::Ym;
         // Synthetic TFMX/LHA paths are not automatically native-compatible.
         if (!SelectedMemory() && TfmxIsTrack(SelectedPath()))
@@ -818,7 +827,9 @@ private:
     }
     bool CanUseCodec(TrackerCodec codec) const {
         if (!HasTrack()) return false;
+        if (currentArchivedMod_ && (codec==TrackerCodec::Nsp || codec==TrackerCodec::OpenMPT)) return true;
         if (codec==TrackerCodec::AtariAudio) return currentAtariCompatible_;
+        if (codec==TrackerCodec::Sc68) return currentSc68_;
         if (codec==TrackerCodec::MikMod) return currentMikModFile_;
         if (codec==TrackerCodec::OpenMPT && currentOpenMPTExtra_) return true;
         if (IsSidTrack()) return SidCodecAvailable(codec, currentSidLegacy_, sidFpInfo_.Playable());
@@ -826,6 +837,7 @@ private:
     }
     TrackerCodec ActiveCodec() const {
         if (!HasTrack()) return trackerCodec_;
+        if (fallbackCodec_) return *fallbackCodec_;
         if (IsSidTrack()) return ResolveSidCodec(trackerCodec_, manualCodecSelected_, currentSidLegacy_, sidFpInfo_.Playable());
         if (manualCodecSelected_ && CanUseCodec(trackerCodec_)) return trackerCodec_;
         // Preserve existing default (MikMod for its formats, UADE for MED/OKT).
@@ -837,6 +849,7 @@ private:
     }
     // Reuse an incompatible MOD slot for FP. Draw and hit-test use the same mapping.
     TrackerCodec ConfigCodecAt(size_t slot) const {
+        if(currentSc68_){if(slot==0&&!currentAtariCompatible_)return TrackerCodec::Sc68;if(slot==3&&currentAtariCompatible_)return TrackerCodec::Sc68;}
         if(currentMikModFile_ && slot==4)return TrackerCodec::MikMod;
         if(currentAsapFile_){if(slot==0)return TrackerCodec::Asap;if(slot==3)return TrackerCodec::Gme;}
         if(currentVgmFile_){if(slot==0)return TrackerCodec::Vgm;if(slot==3)return TrackerCodec::Gme;}
@@ -850,14 +863,14 @@ private:
         // Only display the numbered control when there is actually another
         // subsong to select. This applies equally to SID/DAT and Amiga tunes.
         // HitTest() and both mouse-button handlers use this same condition.
-        return (IsSidTrack() || IsTfmxTrack() || IsFcTrack() || currentSndhFile_ || currentGmeFile_ || currentVgmFile_ || currentAsapFile_) &&
+        return (IsSidTrack() || IsTfmxTrack() || IsFcTrack() || currentSndhFile_ || currentSc68_ || currentGmeFile_ || currentVgmFile_ || currentAsapFile_) &&
                sidSubsongCount_ > 1 &&
                (state_ == PlaybackState::Playing || state_ == PlaybackState::Paused);
     }
 
     bool HasInstrumentMetadata() const {
         if (!HasTrack()) return false;
-        if (currentOpenMPTExtra_ || currentMikModFile_ || currentAsapFile_ || currentVgmFile_ || currentGmeFile_ || currentYmFile_ || currentSndhFile_ || ActiveCodec() == TrackerCodec::Uade) return true;
+        if (currentOpenMPTExtra_ || currentMikModFile_ || currentAsapFile_ || currentVgmFile_ || currentGmeFile_ || currentYmFile_ || currentSndhFile_ || currentSc68_ || ActiveCodec() == TrackerCodec::Uade) return true;
         if (currentDatUade_) return false;
         if (IsTfmxTrack() || IsFcTrack()) return true;
         const std::wstring ext = fs::path(SelectedPath()).extension().wstring();
@@ -877,6 +890,8 @@ private:
         if (codec == TrackerCodec::Asap) return L"ASAP";
         if (codec == TrackerCodec::Vgm) return L"VGM";
         if (codec == TrackerCodec::Gme) return L"Game Music Emu";
+        if (codec == TrackerCodec::Sc68) return L"SC68";
+        if (codec == TrackerCodec::Frodo) return L"Frodo";
         if (codec == TrackerCodec::AtariAudio) return currentSndhFile_?L"AtariAudio ST/STE":L"AtariAudio YM";
         if (currentYmFile_) return L"StSound";
         if (codec == TrackerCodec::Uade) return L"UADE";
@@ -898,7 +913,7 @@ private:
         return audio_info::Build(audio_.Settings(), live ? audioInfoDecoder_ : SelectedAudioDecoder(),
             open, state, stereoMonoPercent_, volumePercent_, audio_.SoftwareQueueBlocks(),
             WaveOutSink::kStartQueueBlocks, WaveOutSink::kBufferCount, WaveOutSink::kFramesPerBlock, live ? audioInfoSidChips_ : sidFpInfo_.chips,
-            dspSettings_);
+            dspSettings_, live ? audioInfoFrodoModel_ : selectedFrodoModel_);
     }
 
     void CloseAudioInfoPopup() {
@@ -1559,6 +1574,9 @@ private:
         } else if (currentGmeFile_) {
             instrumentNames_=gmeInfo_.metadata;
             instrumentNames_.push_back(L"Subsong: "+std::to_wstring(sidSubsong_));
+        } else if (ActiveCodec()==TrackerCodec::Sc68) {
+            instrumentNames_=sc68Info_.Metadata();
+            instrumentNames_.push_back(L"Subsong: "+std::to_wstring(sidSubsong_));
         } else if (ActiveCodec()==TrackerCodec::AtariAudio) {
             instrumentNames_=atariInfo_.Metadata();
         } else if (currentYmFile_) {
@@ -1600,9 +1618,9 @@ private:
             instrumentNames_ = ReadSidMetadataLines(SelectedPath());
         else
             instrumentNames_ = ReadInstrumentNames(SelectedPath());
-        if (uade || currentYmFile_ || currentSndhFile_ || currentGmeFile_ || currentVgmFile_ || currentAsapFile_) {
+        if (uade || currentYmFile_ || currentSndhFile_ || currentSc68_ || currentGmeFile_ || currentVgmFile_ || currentAsapFile_) {
             auto lines=uade ? UadeInfoLines() : std::move(instrumentNames_);
-            if (currentYmFile_ || currentSndhFile_) instrumentNames_.clear();
+            if (currentYmFile_ || currentSndhFile_ || currentSc68_) instrumentNames_.clear();
             // UADE names/credits can be longer than the original popup cap.
             // Wrap only the new metadata; keep other decoder layouts intact.
             std::vector<std::wstring> wrapped;
@@ -1769,6 +1787,8 @@ private:
         // Keep the explicit codec preference across song changes. ActiveCodec()
         // uses the automatic priority for incompatible tracks without discarding
         // the preference, so it applies again to the next compatible track.
+        fallbackCodec_.reset();
+        codecAttempts_.Reset();
         CloseInstrumentPopup();
         ResetUadeMetadata();
         sidSubsong_ = 0;
@@ -1777,13 +1797,15 @@ private:
         currentTfmxNative_ = false;
         currentDatUade_ = false;
         currentSidLegacy_ = false;
+        selectedFrodoModel_ = 0;
         sidFpInfo_ = {};
         currentYmFile_ = false;
         currentSndhFile_=currentAtariCompatible_=false; atariInfo_={};
+        currentSc68_=false;sc68Info_={};
         currentGmeFile_=false;currentVgmFile_=false;currentAsapFile_=false;gmeInfo_={};vgmInfo_={};asapInfo_={};
         ymInfo_ = {};
         ymArchiveMemory_.reset();
-        currentMikModFile_=false;mikmodInfo_={};mikmodArchiveMemory_.reset();
+        currentMikModFile_=false;currentArchivedMod_=false;mikmodInfo_={};mikmodArchiveMemory_.reset();
         currentOpenMPTExtra_=false;openmptExtraInfo_={};
         if (HasTrack()) {
             std::wstring archive; size_t archiveIndex=0;
@@ -1795,7 +1817,8 @@ private:
                     if(ListTfmxTunes(archive,tunes,error,true)&&archiveIndex<tunes.size()&&tunes[archiveIndex].smpl.empty()){
                         currentMikModFile_=MikModNameCandidate(name)&&ReadMikModInfoMemory(tunes[archiveIndex].mdat,name,mikmodInfo_);
                         currentOpenMPTExtra_=OpenMPTExtraNameCandidate(name)&&ReadOpenMPTExtraInfoMemory(tunes[archiveIndex].mdat,openmptExtraInfo_);
-                        if(currentMikModFile_||currentOpenMPTExtra_)mikmodArchiveMemory_=std::make_shared<const std::vector<uint8_t>>(std::move(tunes[archiveIndex].mdat));
+                        currentArchivedMod_=CodecExtension(name)==L".mod";
+                        if(currentMikModFile_||currentOpenMPTExtra_||currentArchivedMod_)mikmodArchiveMemory_=std::make_shared<const std::vector<uint8_t>>(std::move(tunes[archiveIndex].mdat));
                     }
                 } else {
                     currentMikModFile_=MikModNameCandidate(name)&&(SelectedMemory()?ReadMikModInfoMemory(*SelectedMemory(),name,mikmodInfo_):ReadMikModInfo(SelectedPath(),mikmodInfo_));
@@ -1831,20 +1854,26 @@ private:
                     totalFrames_.store(0,std::memory_order_release);EnsurePlaylistSelectionVisible();Invalidate();return;
                 }
             }
-            if (SndhNameCandidate(name)) {
+            if (Sc68NameCandidate(name)) {
+                // Content validation is independent for both Atari engines.
+                // Preserve the established AtariAudio priority for native SNDH.
                 if (archived) {
-                    std::vector<TfmxTune> tunes; std::wstring error;
-                    if (ListTfmxTunes(archive,tunes,error,true) && archiveIndex<tunes.size() && tunes[archiveIndex].smpl.empty() && ReadAtariInfoMemory(tunes[archiveIndex].mdat,false,atariInfo_)) {
-                        ymArchiveMemory_=std::make_shared<const std::vector<uint8_t>>(std::move(tunes[archiveIndex].mdat)); currentSndhFile_=true;
+                    std::vector<TfmxTune> tunes;std::wstring error;
+                    if(ListTfmxTunes(archive,tunes,error,true)&&archiveIndex<tunes.size()&&tunes[archiveIndex].smpl.empty()){
+                        const auto& data=tunes[archiveIndex].mdat;
+                        currentAtariCompatible_=SndhNameCandidate(name)&&ReadAtariInfoMemory(data,false,atariInfo_);
+                        currentSc68_=ReadSc68InfoMemory(data,sc68Info_);
+                        if(currentAtariCompatible_||currentSc68_)ymArchiveMemory_=std::make_shared<const std::vector<uint8_t>>(std::move(tunes[archiveIndex].mdat));
                     }
-                } else currentSndhFile_=SelectedMemory()?ReadAtariInfoMemory(*SelectedMemory(),false,atariInfo_):ReadAtariInfo(SelectedPath(),false,atariInfo_);
-                if(currentSndhFile_) {
-                    currentAtariCompatible_=true; sidSubsong_=atariInfo_.defaultSong; sidSubsongCount_=atariInfo_.songs;
-                    moduleTitle_=atariInfo_.title.empty()?fs::path(name).stem().wstring():atariInfo_.title;
-                    const auto mem=ymArchiveMemory_?ymArchiveMemory_:SelectedMemory();
-                    const auto size=mem?std::to_wstring((mem->size()+1023ULL)/1024ULL)+L" KB":trackdisplay::SizeInKB(fs::path(SelectedPath()));
-                    trackDetails_=(size.empty()?L"":L"·"+size)+std::wstring(L"·YM2149 + DMA·SNDH");
-                    totalFrames_.store(0,std::memory_order_release); EnsurePlaylistSelectionVisible(); Invalidate(); return;
+                } else {
+                    const auto mem=SelectedMemory();
+                    currentAtariCompatible_=SndhNameCandidate(name)&&(mem?ReadAtariInfoMemory(*mem,false,atariInfo_):ReadAtariInfo(SelectedPath(),false,atariInfo_));
+                    currentSc68_=mem?ReadSc68InfoMemory(*mem,sc68Info_):ReadSc68Info(SelectedPath(),sc68Info_);
+                }
+                currentSndhFile_=currentAtariCompatible_;
+                if(currentSc68_||currentSndhFile_) {
+                    RefreshCodecMetadata(ActiveCodec(),false);
+                    totalFrames_.store(0,std::memory_order_release);EnsurePlaylistSelectionVisible();Invalidate();return;
                 }
             }
             if (YmNameCandidate(name)) {
@@ -1917,6 +1946,7 @@ private:
             const bool loaded = SelectedMemory()
                 ? ReadSidSubsongInfoMemory(*SelectedMemory(), info, SelectedCompanion().get())
                 : ReadSidSubsongInfo(SelectedPath(), info);
+            selectedFrodoModel_ = loaded ? info.frodoModel : 0;
             currentSidLegacy_ = loaded && (!sidFpInfo_ || (!sidFpInfo_.rsid && sidFpInfo_.version <= 2 && sidFpInfo_.chips == 1));
             if (sidFpInfo_) {
                 sidSubsong_ = static_cast<uint16_t>(sidFpInfo_.startSong);
@@ -2129,9 +2159,11 @@ private:
         LoadInputSongs(selected, state_ != PlaybackState::Idle);
     }
 
-    void Start() {
+    void Start(bool retryCodec = false) {
         if (state_ != PlaybackState::Idle || !HasTrack()) return;
         if (worker_.joinable()) worker_.join();
+        if (!retryCodec) codecAttempts_.Reset();
+        codecAttempts_.Mark(ActiveCodec());
         stopRequested_.store(false);
         audio_.PrepareForPlayback();
         spectrumLevels_.fill(0.0f); // never show the previous track's spectrum
@@ -2144,14 +2176,15 @@ private:
         const std::wstring file = SelectedPath();
         const uint16_t subSong = sidSubsong_;
         const bool isAmiga = currentAmigaFile_;
-        const auto inMemory = (ActiveCodec()==TrackerCodec::MikMod || ActiveCodec()==TrackerCodec::OpenMPT) && mikmodArchiveMemory_ ? mikmodArchiveMemory_ : ymArchiveMemory_ ? ymArchiveMemory_ : SelectedMemory();
+        const TrackerCodec codec = ActiveCodec();
+        const auto inMemory = (codec==TrackerCodec::MikMod || codec==TrackerCodec::OpenMPT || codec==TrackerCodec::Nsp) && mikmodArchiveMemory_ ? mikmodArchiveMemory_ : ymArchiveMemory_ ? ymArchiveMemory_ : SelectedMemory();
         const bool isYm = currentYmFile_;
         const bool needsBasicRom = IsSidTrack() && sidFpInfo_.requiresBasicRom;
         const auto sidCompanion = SelectedCompanion();
         const auto asapSamples=tracks_[index_].asapSamples;
-        const TrackerCodec codec = ActiveCodec();
         audioInfoDecoder_ = SelectedAudioDecoder();
         audioInfoSidChips_ = sidFpInfo_.chips;
+        audioInfoFrodoModel_ = selectedFrodoModel_;
         ResetUadeMetadata();
         if (codec == TrackerCodec::Uade) uadeSlot_=std::make_shared<UadeMetadataSlot>();
         const auto uadeSlot=uadeSlot_;
@@ -2162,7 +2195,7 @@ private:
             // WaveOutSink's pump still has the higher scheduling priority.
             SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
             // Recover from decoder/file exceptions as well as ordinary return
-            // errors. PlaybackFinished retries in the current navigation direction.
+            // errors. PlaybackFinished tries the remaining compatible codecs first.
             try {
                 const std::wstring ext = fs::path(file).extension().wstring();
                 const UadeMetadataCallback metadata = [uadeSlot,target](const UadeTrackMetadata& info) {
@@ -2176,6 +2209,8 @@ private:
                 if (needsBasicRom) {
                     workerError_ = L"RSID BASIC benötigt C64 BASIC-/KERNAL-ROMs; diese sind nicht integriert.";
                     workerSucceeded_ = false;
+                } else if (codec == TrackerCodec::Nsp) {
+                    workerSucceeded_=inMemory?PlayModuleMemory(*inMemory,stopRequested_,audio_,workerError_,totalFrames_):PlayModule(file,stopRequested_,audio_,workerError_,totalFrames_);
                 } else if (codec == TrackerCodec::OpenMPT) {
                     workerSucceeded_=inMemory?PlayOpenMPTMemory(*inMemory,stopRequested_,audio_,workerError_,totalFrames_):PlayOpenMPT(file,stopRequested_,audio_,workerError_,totalFrames_);
                 } else if (codec == TrackerCodec::MikMod) {
@@ -2186,6 +2221,8 @@ private:
                     workerSucceeded_=inMemory?PlayVgmMemory(*inMemory,TfmxIsTrack(file)?TfmxTitle(file):file,stopRequested_,audio_,workerError_,totalFrames_):PlayVgm(file,stopRequested_,audio_,workerError_,totalFrames_);
                 } else if (codec == TrackerCodec::Gme) {
                     workerSucceeded_=inMemory?PlayGmeMemory(*inMemory,TfmxIsTrack(file)?TfmxTitle(file):file,subSong,stopRequested_,audio_,workerError_,totalFrames_):PlayGme(file,subSong,stopRequested_,audio_,workerError_,totalFrames_);
+                } else if (codec == TrackerCodec::Sc68) {
+                    workerSucceeded_=inMemory?PlaySc68Memory(*inMemory,subSong,stopRequested_,audio_,workerError_,totalFrames_):PlaySc68(file,subSong,stopRequested_,audio_,workerError_,totalFrames_);
                 } else if (codec == TrackerCodec::AtariAudio) {
                     workerSucceeded_=inMemory?PlayAtariMemory(*inMemory,isYm,subSong,stopRequested_,audio_,workerError_,totalFrames_):PlayAtari(file,isYm,subSong,stopRequested_,audio_,workerError_,totalFrames_);
                 } else if (isYm) {
@@ -2211,7 +2248,7 @@ private:
                            _wcsicmp(ext.c_str(), L".dat") == 0)
                             ? PlaySidMemory(*inMemory, stopRequested_, audio_, workerError_,
                                             totalFrames_, SidClockMode::Auto, subSong,
-                                            sidCompanion.get(), codec == TrackerCodec::FastSID ? SidBackend::FastSID : codec == TrackerCodec::ReSID ? SidBackend::ReSID : SidBackend::Sidplay)
+                                            sidCompanion.get(), codec == TrackerCodec::Frodo ? SidBackend::Frodo : codec == TrackerCodec::FastSID ? SidBackend::FastSID : codec == TrackerCodec::ReSID ? SidBackend::ReSID : SidBackend::Sidplay)
                             : ((_wcsicmp(ext.c_str(), L".xm") == 0) || ExtraTrackerName(file) ||
                               (codec == TrackerCodec::OpenMPT &&
                                (_wcsicmp(ext.c_str(), L".mod") == 0 ||
@@ -2229,7 +2266,7 @@ private:
                     : (_wcsicmp(ext.c_str(), L".sid") == 0 ||
                        _wcsicmp(ext.c_str(), L".dat") == 0)
                         ? PlaySid(file, stopRequested_, audio_, workerError_, totalFrames_,
-                                  SidClockMode::Auto, subSong, codec == TrackerCodec::FastSID ? SidBackend::FastSID : codec == TrackerCodec::ReSID ? SidBackend::ReSID : SidBackend::Sidplay)
+                                  SidClockMode::Auto, subSong, codec == TrackerCodec::Frodo ? SidBackend::Frodo : codec == TrackerCodec::FastSID ? SidBackend::FastSID : codec == TrackerCodec::ReSID ? SidBackend::ReSID : SidBackend::Sidplay)
                         : ((_wcsicmp(ext.c_str(), L".xm") == 0) || ExtraTrackerName(file) ||
                           (codec == TrackerCodec::OpenMPT &&
                            (_wcsicmp(ext.c_str(), L".mod") == 0 ||
@@ -2302,6 +2339,39 @@ private:
                 pauseAfterCodecSwitch_ = false;
             }
             return;
+        }
+        // A decoder can return success after producing no music frames at all.
+        // Do not confuse real silent samples (or volume 0) with no output.
+        if (!stopped && workerSucceeded_ && !audio_.HasMusicFrames()) workerSucceeded_ = false;
+        // Only a real failure of the current worker can trigger a fallback.
+        // User stop/switch/configuration requests above take precedence.
+        if (!stopped && !workerSucceeded_) {
+            const auto audioError = audio_.LastError();
+            const bool rePause = state_ == PlaybackState::Paused;
+            audio_.Stop(); // discard failed decoder's unsubmitted PCM
+            // A shared endpoint/resampler error is not a music format error.
+            // Do not burn through the playlist or change output settings.
+            if (!audioError.empty()) {
+                playlistNavigation_.Reset();
+                state_ = PlaybackState::Idle;
+                totalFrames_.store(0, std::memory_order_release);
+                SetStatus(audioError);
+                MessageBoxW(window, audioError.c_str(), L"Audioausgabe", MB_OK | MB_ICONWARNING);
+                return;
+            }
+            if (const auto next = codecAttempts_.Next([this](TrackerCodec c) { return CanUseCodec(c); })) {
+                fallbackCodec_ = *next;
+                RefreshCodecMetadata(*next, true);
+                state_ = PlaybackState::Idle;
+                Start(true); // same title/subsong, retain the attempted set
+                if (rePause) { audio_.SetPaused(true); state_ = PlaybackState::Paused; }
+                return;
+            }
+            // All eligible codecs exhausted. A later explicit Play starts
+            // with the original preference, not the final failed alternative.
+            const auto previous = ActiveCodec();
+            fallbackCodec_.reset();
+            if (previous != ActiveCodec()) RefreshCodecMetadata(ActiveCodec(), true);
         }
         // A failed manual Previous candidate must not bounce forward onto
         // the song we just left. Keep scanning backwards, bounded to one
@@ -2483,6 +2553,8 @@ private:
                         const auto codec = ConfigCodecAt(i - 7);
                         if (!CanUseCodec(codec)) return UiAction::None;
                         if (codec == TrackerCodec::SidplayFP) return UiAction::ConfigSidplayFP;
+                        if (codec == TrackerCodec::Sc68) return UiAction::ConfigSc68;
+                        if (codec == TrackerCodec::Frodo) return UiAction::ConfigFrodo;
                         if (codec == TrackerCodec::AtariAudio) return UiAction::ConfigAtariAudio;
                         if (codec == TrackerCodec::Gme) return UiAction::ConfigGme;
                         if (codec == TrackerCodec::Vgm) return UiAction::ConfigVgm;
@@ -2734,26 +2806,47 @@ private:
         Invalidate();
     }
 
-    bool SetCodecPreference(TrackerCodec preference, bool manual, bool restart) {
-        const auto previous = ActiveCodec();
-        trackerCodec_ = preference;
-        manualCodecSelected_ = manual;
-        const auto requested = ActiveCodec();
-        const bool actuallyChanges = HasTrack() && previous != requested;
-        if (actuallyChanges) {
-            playlistNavigation_.Reset();
-            CloseInstrumentPopup(); ResetUadeMetadata();
-        }
-        if(currentOpenMPTExtra_ && actuallyChanges && (requested==TrackerCodec::OpenMPT || requested==TrackerCodec::MikMod))
+    void RefreshCodecMetadata(TrackerCodec requested, bool preserveSubsong) {
+        CloseInstrumentPopup(); ResetUadeMetadata();
+        if(currentOpenMPTExtra_ && (requested==TrackerCodec::OpenMPT || requested==TrackerCodec::MikMod))
             ShowSharedTrackerMetadata(requested,TfmxIsTrack(SelectedPath())?TfmxTitle(SelectedPath()):SelectedPath());
-        if((currentVgmFile_||currentAsapFile_) && actuallyChanges){
+        if(currentSc68_||currentSndhFile_){
+            const bool sc=requested==TrackerCodec::Sc68;
+            const auto& title=sc?sc68Info_.title:atariInfo_.title;
+            const auto name=TfmxIsTrack(SelectedPath())?TfmxTitle(SelectedPath()):SelectedPath();
+            moduleTitle_=title.empty()?fs::path(name).stem().wstring():title;
+            const auto mem=ymArchiveMemory_?ymArchiveMemory_:SelectedMemory();
+            const auto size=mem?std::to_wstring((mem->size()+1023ULL)/1024ULL)+L" KB":trackdisplay::SizeInKB(fs::path(SelectedPath()));
+            trackDetails_=(size.empty()?L"":L"·"+size)+L"·YM2149 + DMA·"+(sc?sc68Info_.format:atariInfo_.format);
+            sidSubsongCount_=static_cast<uint16_t>(sc?sc68Info_.songs:atariInfo_.songs);
+            if(!preserveSubsong||!sidSubsong_||sidSubsong_>sidSubsongCount_)
+                sidSubsong_=static_cast<uint16_t>(sc?sc68Info_.defaultSong:atariInfo_.defaultSong);
+        }
+        if(currentVgmFile_||currentAsapFile_){
             const auto& info=requested==TrackerCodec::Asap?static_cast<const GmeTrackInfo&>(asapInfo_):requested==TrackerCodec::Vgm?vgmInfo_:gmeInfo_;
             const auto name=TfmxIsTrack(SelectedPath())?TfmxTitle(SelectedPath()):SelectedPath();
             moduleTitle_=info.title.empty()?fs::path(name).stem().wstring():info.title;
             const auto mem=ymArchiveMemory_?ymArchiveMemory_:SelectedMemory();
             const auto size=mem?std::to_wstring((mem->size()+1023ULL)/1024ULL)+L" KB":trackdisplay::SizeInKB(fs::path(SelectedPath()));
             trackDetails_=(size.empty()?L"":L"·"+size)+L"·"+std::to_wstring(info.voices)+L" Voices·"+info.format;
-            sidSubsong_=requested==TrackerCodec::Asap?asapInfo_.defaultSong:1;sidSubsongCount_=static_cast<uint16_t>(info.songs);
+            sidSubsongCount_=static_cast<uint16_t>(info.songs);
+            if (!preserveSubsong || !sidSubsong_ || sidSubsong_>sidSubsongCount_)
+                sidSubsong_=requested==TrackerCodec::Asap?asapInfo_.defaultSong:1;
+        }
+    }
+
+    bool SetCodecPreference(TrackerCodec preference, bool manual, bool restart, bool explicitSelection = false) {
+        const auto previous = ActiveCodec();
+        if (explicitSelection || trackerCodec_ != preference || manualCodecSelected_ != manual) {
+            fallbackCodec_.reset();
+        }
+        trackerCodec_ = preference;
+        manualCodecSelected_ = manual;
+        const auto requested = ActiveCodec();
+        const bool actuallyChanges = HasTrack() && previous != requested;
+        if (actuallyChanges) {
+            playlistNavigation_.Reset();
+            RefreshCodecMetadata(requested, false);
         }
         if (restart && actuallyChanges && state_ != PlaybackState::Idle) {
             pauseAfterCodecSwitch_ = (state_ == PlaybackState::Paused);
@@ -2768,7 +2861,7 @@ private:
     void SetTrackerCodec(TrackerCodec requested) {
         // Only compatible codecs can be selected by the gear menu.
         if (!CanUseCodec(requested)) return;
-        SetCodecPreference(requested, true, true);
+        SetCodecPreference(requested, true, true, true);
     }
 
     static fs::path ConfigPath() {
@@ -2889,6 +2982,8 @@ private:
         case UiAction::ConfigReSID: SetTrackerCodec(TrackerCodec::ReSID); break;
         case UiAction::ConfigFastSID: SetTrackerCodec(TrackerCodec::FastSID); break;
         case UiAction::ConfigSidplayFP: SetTrackerCodec(TrackerCodec::SidplayFP); break;
+        case UiAction::ConfigSc68: SetTrackerCodec(TrackerCodec::Sc68); break;
+        case UiAction::ConfigFrodo: SetTrackerCodec(TrackerCodec::Frodo); break;
         case UiAction::ConfigAtariAudio: SetTrackerCodec(TrackerCodec::AtariAudio); break;
         case UiAction::ConfigGme: SetTrackerCodec(TrackerCodec::Gme); break;
         case UiAction::ConfigVgm: SetTrackerCodec(TrackerCodec::Vgm); break;
@@ -2930,6 +3025,7 @@ private:
         if (!frames && currentAsapFile_ && ActiveCodec()==TrackerCodec::Asap && sidSubsong_ && sidSubsong_<=asapInfo_.lengths.size()) return asapInfo_.lengths[sidSubsong_-1]/1000.0;
         if (!frames && currentVgmFile_ && ActiveCodec()==TrackerCodec::Vgm && !vgmInfo_.lengths.empty()) return vgmInfo_.lengths[0]/1000.0;
         if (!frames && currentGmeFile_ && sidSubsong_ && sidSubsong_<=gmeInfo_.lengths.size()) return gmeInfo_.lengths[sidSubsong_-1]/1000.0;
+        if (!frames && currentSc68_ && ActiveCodec()==TrackerCodec::Sc68) return sc68Info_.Duration(sidSubsong_);
         if (!frames && currentSndhFile_) { const double d=atariInfo_.Duration(sidSubsong_); return d; }
         if (!frames && currentYmFile_)
             return ymInfo_.DurationSeconds();
@@ -2945,7 +3041,7 @@ private:
         // UADE's initial duration is an estimate. The progress fill is capped
         // separately, but the elapsed clock must continue for longer songs.
         if ((ActiveCodec() == TrackerCodec::MikMod || (duration > 0.0 && ActiveCodec() == TrackerCodec::Uade)) || (currentSndhFile_ && atariInfo_.Duration(sidSubsong_)<=0) ||
-            (ActiveCodec()==TrackerCodec::Asap && duration<=0))
+            ((ActiveCodec()==TrackerCodec::Asap || ActiveCodec()==TrackerCodec::Sc68) && duration<=0))
             return std::max(0.0, played);
         return std::clamp(played, 0.0, std::max(duration, 0.0));
     }
@@ -3492,18 +3588,18 @@ private:
             CodecExtension(SelectedPath()) == L".fc13" ||
             CodecExtension(SelectedPath()) == L".fc14");
         const wchar_t* captions[] = { L"44,1 kHz", L"48 kHz", L"16 Bit", L"32 Bit", L"2x", L"4x", L"8x",
-            currentAsapFile_ ? L"ASAP" : currentVgmFile_ ? L"VGM" : currentGmeFile_ ? L"GME" : (currentYmFile_ || currentSndhFile_) ? L"AtariAudio" : IsSidTrack() ? L"SidplayFP" : L"NSP MOD", L"OpenMPT", L"UADE", (currentAsapFile_ || currentVgmFile_) ? L"GME" : currentYmFile_ ? L"StSound" : IsSidTrack() ? L"Sidplay" : fcTrack ? L"FC intern" : L"Intern", currentMikModFile_ ? L"MikMod" : L"reSID", L"FastSID" };
+            currentAsapFile_ ? L"ASAP" : currentVgmFile_ ? L"VGM" : currentGmeFile_ ? L"GME" : currentSc68_ && !currentAtariCompatible_ ? L"SC68" : (currentYmFile_ || currentSndhFile_) ? L"AtariAudio" : IsSidTrack() ? L"SidplayFP" : L"NSP MOD", IsSidTrack() ? L"Frodo" : L"OpenMPT", L"UADE", (currentAsapFile_ || currentVgmFile_) ? L"GME" : currentSc68_ && currentAtariCompatible_ ? L"SC68" : currentYmFile_ ? L"StSound" : IsSidTrack() ? L"Sidplay" : fcTrack ? L"FC intern" : L"Intern", currentMikModFile_ ? L"MikMod" : L"reSID", L"FastSID" };
         const TrackerCodec active = ActiveCodec();
         const bool selected[] = { selectedAudio_.sampleRate == 44100,
             selectedAudio_.sampleRate == 48000, selectedAudio_.outputBits == 16,
             selectedAudio_.outputBits == 32, selectedAudio_.oversampling == 2,
             selectedAudio_.oversampling == 4, selectedAudio_.oversampling == 8,
             HasTrack() && active == ConfigCodecAt(0),
-            HasTrack() && active == TrackerCodec::OpenMPT,
-            HasTrack() && active == TrackerCodec::Uade,
+            HasTrack() && active == ConfigCodecAt(1),
+            HasTrack() && active == ConfigCodecAt(2),
             HasTrack() && active == ConfigCodecAt(3),
             HasTrack() && active == ConfigCodecAt(4),
-            HasTrack() && active == TrackerCodec::FastSID };
+            HasTrack() && active == ConfigCodecAt(5) };
         for (size_t i = 0; i < layout_.configChoices.size(); ++i) {
             const RectF cell = AsRectF(layout_.configChoices[i]);
             const bool enabled = i < 7 || CanUseCodec(ConfigCodecAt(i - 7));

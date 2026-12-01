@@ -1,0 +1,20 @@
+astaroth4.hpc classic=0 UADE: Hippel-COSO format=UADE: unbekannter Decoderfehler HST=0 subs=1..1 current=1 frames=7680000 peak=0.85553 rms=0.218432 scopes=1111 hash=51f05c0362ce1384 nonfinite=0 last=2048 UADE: unbekannter Decoderfehler
+uadecore: No more input. Exiting succesfully.
+astaroth4.hpc classic=1 UADE: Hippel-COSO format=UADE: unbekannter Decoderfehler HST=0 subs=1..1 current=1 frames=7680000 peak=0.85553 rms=0.218432 scopes=1111 hash=51f05c0362ce1384 nonfinite=0 last=2048 UADE: unbekannter Decoderfehler
+uadecore: No more input. Exiting succesfully.
+uadecore: No more songs to play.
+astaroth4.hst classic=0 LOAD ERROR UADE: Amiga player rejected or failed to replay module
+uadecore: No more songs to play.
+astaroth4.hst classic=1 LOAD ERROR UADE: Amiga player rejected or failed to replay module
+uadecore: No more input. Exiting succesfully.
+astaroth4.soc classic=0 UADE: Jochen Hippel COSO format=UADE: unbekannter Decoderfehler HST=0 subs=1..1 current=1 frames=7680000 peak=0.85553 rms=0.218409 scopes=1111 hash=9283b37956bbe6b4 nonfinite=0 last=2048 UADE: unbekannter Decoderfehler
+uadecore: No more input. Exiting succesfully.
+uadecore: No more input. Exiting succesfully.
+astaroth4.soc classic=1 UADE: Jochen Hippel COSO format=UADE: unbekannter Decoderfehler HST=0 subs=1..1 current=1 frames=7680000 peak=0.85553 rms=0.218409 scopes=1111 hash=9283b37956bbe6b4 nonfinite=0 last=2048 UADE: unbekannter Decoderfehler
+uadecore: No more input. Exiting succesfully.
+uadecore: No more songs to play.
+uadecore: No more songs to play.
+astaroth4.sog classic=0 LOAD ERROR UADE: Amiga player rejected or failed to replay module
+uadecore: No more songs to play.
+uadecore: No more songs to play.
+astaroth4.sog classic=1 LOAD ERROR UADE: Amiga player rejected or failed to replay module

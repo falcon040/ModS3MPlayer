@@ -49,7 +49,7 @@ template<class C, class F> void Visit(C& c, F&& f) {
 inline bool Valid(const Config& c) {
     const auto in=[](int v,int a,int b){return v>=a&&v<=b;};
     if (!c.audio.Valid() || c.audio.firQualityFactor != 0 ||
-        !in(c.codec,0,static_cast<int>(TrackerCodec::MikMod)) ||
+        !in(c.codec,0,static_cast<int>(TrackerCodec::Frodo)) ||
         !in(c.volume,0,120)||!in(c.opacity,10,90)||!in(c.waveformHz,10,30)||
         !in(c.stereoMono,0,100)||!in(c.queueBlocks,4,20)||
         (c.scalePercent!=50&&c.scalePercent!=70&&c.scalePercent!=100)||
@@ -71,7 +71,7 @@ inline std::string Serialize(const Config& c) {
         "# SoXR phase: 50=Linear, 25=Intermediate, 0=Minimum.\n"
         "# Atari filter: 0=Unfiltered, 1=STF, 2=PWM.\n"
         "# Codec: 0=NSP, 1=OpenMPT, 2=UADE, 3=Native, 4=reSID, 5=FastSID,\n"
-        "# 6=SidplayFP, 7=AtariAudio, 8=GME, 9=VGM, 10=ASAP, 11=MikMod.\n"
+        "# 6=SidplayFP, 7=AtariAudio, 8=GME, 9=VGM, 10=ASAP, 11=MikMod, 12=SC68, 13=Frodo.\n"
         "# Spectrum profile: 0..43. Crystalizer and BS2B feed: tenths.\n"
         "# UI theme: 1=Flat Glas, 2=Arctic Blue, 3=Aqua Mint, 4=Amiga Workbench,\n"
         "# 5=Graphite, 6=Champagne, 7=Emerald Glass, 8=Slate Violet.\n"
@@ -110,6 +110,8 @@ inline bool Parse(std::string_view text, Config& output, std::string& error) {
         int n=0;const auto r=std::from_chars(val.data(),val.data()+val.size(),n);
         if(r.ec!=std::errc{}||r.ptr!=val.data()+val.size()) return fail("Expected integer value.");
         if(key=="format_version") {if(n!=1)return fail("Unsupported format version.");version=true;continue;}
+        // Accept obsolete settings in old portable configurations, without restoring Classic.
+        if(key=="uade_hippel_st_classic") {if(n!=0&&n!=1)return fail("Invalid value.");continue;}
         bool found=false, valid=true;
         Visit(next,[&](const char* name,auto& field){
             if(key!=name)return;

@@ -67,13 +67,13 @@ int main(){
         for(unsigned os:{2u,4u,8u}){
             assert(sink.Reconfigure({rate,os,bits},error));assert(opened.size()==opens);
             assert(sink.Settings().FirTaps()==(os==2?81u:os==4?321u:1281u));
-            sink.PrepareForPlayback();sink.SetStereoMonoPercent(50);sink.SetVolumePercent(120);
+            sink.PrepareForPlayback();assert(!sink.HasMusicFrames());sink.SetStereoMonoPercent(50);sink.SetVolumePercent(120);
             // L/R and gain are processed before the one and only quantizer.
             std::array<float,4096> pcm{};
             for(unsigned i=0;i<2048;++i){pcm[2*i]=0.25f+1.0f/1048576;pcm[2*i+1]=-0.125f;}
             for(unsigned i=0;i<3;++i)assert(sink.WriteFloat(pcm.data(),2048));
             // Partial packet also uses frame counts, not 16-bit byte counts.
-            assert(sink.WriteFloat(pcm.data(),17));assert(sink.Drain());
+            assert(sink.WriteFloat(pcm.data(),17));assert(sink.Drain());assert(sink.HasMusicFrames());
             assert(std::abs(sink.PlaybackSeconds()-double(3*2048+17)/rate)<1e-9);
         }
         sink.PrepareForPlayback();sink.SetStereoMonoPercent(0);sink.SetVolumePercent(100);
@@ -91,6 +91,10 @@ int main(){
         // Explicit reopen after shutdown (Reconfigure clears the shutdown state).
         assert(sink.Reconfigure({rate,4,bits},error));
     }
+    // Empty successful drain is not music; even a single silent frame is.
+    sink.PrepareForPlayback();assert(sink.Drain()&&!sink.HasMusicFrames());
+    sink.PrepareForPlayback();float silence[2]{};assert(sink.WriteFloat(silence,1));
+    assert(sink.Drain()&&sink.HasMusicFrames());sink.Stop();
     // Filter-only change must be visible to the decoder without reopening WaveOut.
     {auto cfg=sink.Settings();auto opens=opened.size();cfg.atariAnalogFilter=1;
      assert(sink.Reconfigure(cfg,error));assert(sink.Settings().atariAnalogFilter==1&&opened.size()==opens);

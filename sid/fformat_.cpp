@@ -28,12 +28,12 @@ int myStrNcaseCmp(const char* s1, const char* s2)
     char* tmp2bak = tmp2;
     while ( *tmp1!=0 )
     {
-        *tmp1 = toupper(*tmp1);
+        *tmp1 = toupper(static_cast<unsigned char>(*tmp1));
         ++tmp1;
     }
     while ( *tmp2!=0 )
     {
-        *tmp2 = toupper(*tmp2);
+        *tmp2 = toupper(static_cast<unsigned char>(*tmp2));
         ++tmp2;
     }
     tmp1 = tmp1bak;
@@ -62,12 +62,12 @@ int myStrCaseCmp(const char* s1, const char* s2)
     char* tmp2bak = tmp2;
     while ( *tmp1!=0 )
     {
-        *tmp1 = toupper(*tmp1);
+        *tmp1 = toupper(static_cast<unsigned char>(*tmp1));
         ++tmp1;
     }
     while ( *tmp2!=0 )
     {
-        *tmp2 = toupper(*tmp2);
+        *tmp2 = toupper(static_cast<unsigned char>(*tmp2));
         ++tmp2;
     }
     tmp1 = tmp1bak;
@@ -256,20 +256,17 @@ void skipToEqu( istrstream& parseStream )
 #endif
 {
 	char c;
-	do
-	{
-		parseStream >> c;
-	}
-	while ( c != '=' );
+	while (parseStream >> c) { if (c == '=') break; }
 }
 
 void copyStringValueToEOL(const char* pSourceStr, char* pDestStr, int DestMaxLen )
 {
 	// Start at first character behind '='.
-	while ( *pSourceStr != '=' )
+	while (*pSourceStr && *pSourceStr != '=' && *pSourceStr != '\n' && *pSourceStr != '\r')
 	{
 		pSourceStr++;
 	}
+	if (*pSourceStr != '=') { *pDestStr=0; return; }
 	pSourceStr++;  // Skip '='.
 	while (( DestMaxLen > 0 ) && ( *pSourceStr != 0 )
 		   && ( *pSourceStr != '\n' ) && ( *pSourceStr != '\r' ))

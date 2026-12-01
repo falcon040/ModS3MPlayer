@@ -423,6 +423,11 @@ bool WaveOutSink::IsOpen() const {
     return output_ != nullptr && !deviceFailed_;
 }
 
+bool WaveOutSink::HasMusicFrames() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return writtenFrames_ != 0;
+}
+
 std::wstring WaveOutSink::LastError() const {
     std::lock_guard<std::mutex> lock(mutex_);
     return lastError_;

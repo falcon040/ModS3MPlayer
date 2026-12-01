@@ -5,6 +5,7 @@
 #include "player.h"
 #include "myendian.h"
 #include "6510_.h"
+#include "resid_hooks.h"
 
 extern ubyte playRamRom;  // MPU bank-switch setting for player call
 
@@ -77,7 +78,7 @@ bool sidEmuInitializeSong(emuEngine & thisEmuEngine,
 					replayPC = readLEword(c64mem1+0xfffe);  // NMI
 				}
 			}
-			interpreter(replayPC,playRamRom,0,0,0);
+			if (!interpreter(replayPC,playRamRom,0,0,0) || SidExecutionStopped()) return false;
 			loops--;
 		};
 		thisEmuEngine.amplifyThreeVoiceTunes(!useDigis);
@@ -92,7 +93,7 @@ bool sidEmuInitializeSongOld(emuEngine & thisEmuEngine,
 							 sidTune & thisTune,
 							 uword songNumber)
 {
-	if (!thisEmuEngine.isReady || !thisTune.status )
+	if (SidExecutionStopped() || !thisEmuEngine.isReady || !thisTune.status )
 	{
 		return false;
 	}
@@ -201,7 +202,8 @@ bool sidEmuInitializeSongOld(emuEngine & thisEmuEngine,
 		
 		// In PlaySID-mode the interpreter will ignore some of the parameters.
 		//bool retcode =
-		interpreter(thisTune.info.initAddr,c64memRamRom(thisTune.info.initAddr),reg,reg,reg);
+		if (!interpreter(thisTune.info.initAddr,c64memRamRom(thisTune.info.initAddr),reg,reg,reg) ||
+            SidExecutionStopped()) return false;
 		playRamRom = c64memRamRom(thisTune.info.playAddr);
 		
 		// This code is only used to be able to print out the initial IRQ address.

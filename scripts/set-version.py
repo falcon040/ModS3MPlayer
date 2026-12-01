@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 if len(sys.argv) != 2:
-    sys.exit("Usage: set-version.py 1.3.0")
+    sys.exit("Usage: set-version.py 1.4.0")
 
 version = sys.argv[1]
 

@@ -903,6 +903,7 @@ void sidEmuFillBuffer( emuEngine& thisEmu,
 					   void* buffer, udword bufferLen )
 {
     // Each retry of the first block must overwrite its earlier silent scope.
+    if (SidExecutionStopped()) return;
     SidScopeRestartPass();
 	// Ensure a sane status of the whole emulator.
 	if ( thisEmu.isReady && thisTune.getStatus() )
@@ -942,10 +943,12 @@ void sidEmuFillBuffer( emuEngine& thisEmu,
 		
 		while ( bufferLen > 0 )
 		{
+            if (SidExecutionStopped()) return;
 			if ( toFill > bufferLen )
 			{
 				buffer = gResidHooks ? gResidHooks->render(buffer, bufferLen)
                                      : (*sidEmuFillFunc)(buffer, bufferLen);
+                if (SidExecutionStopped()) return;
 				toFill -= bufferLen;
 				bufferLen = 0;
 			}
@@ -953,10 +956,12 @@ void sidEmuFillBuffer( emuEngine& thisEmu,
 			{
 				buffer = gResidHooks ? gResidHooks->render(buffer, toFill)
                                      : (*sidEmuFillFunc)(buffer, toFill);
+                if (SidExecutionStopped()) return;
 				bufferLen -= toFill;
 				toFill = 0;   
 			}
 			
+            if (SidExecutionStopped()) return;
 			if ( toFill == 0 )
 			{
 				optr3readWave = optr3.output;
@@ -978,8 +983,10 @@ void sidEmuFillBuffer( emuEngine& thisEmu,
 				}
 				//bool retcode = 
 				if (gResidHooks) gResidHooks->beginReplay();
-                interpreter(replayPC, playRamRom, 0, 0, 0);
-                if (gResidHooks) gResidHooks->endReplay();
+                const bool replayOK = interpreter(replayPC, playRamRom, 0, 0, 0);
+                if (gResidHooks) gResidHooks->endReplay(); // pair even on failure
+                if (!replayOK && gResidExecutionGuard) gResidExecutionGuard->failed = true;
+                if (!replayOK || SidExecutionStopped()) return;
 				
 				if (thisTune.getSongSpeed() == SIDTUNE_SPEED_CIA_1A)
 				{
@@ -1034,7 +1041,9 @@ void sidEmuFillBuffer( emuEngine& thisEmu,
 
                 // PlaySID extension registers describe software samples, not
                 // physical SID registers. Both chip backends share this decoder.
+                if (SidExecutionStopped()) return;
                 sampleEmuCheckForInit();
+                if (SidExecutionStopped()) return;
 				
 #if defined(DIRECT_FIXPOINT)
 				VALUESadd.w[HI] = 0;

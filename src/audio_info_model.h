@@ -60,16 +60,12 @@ inline std::wstring Fixed(double n, int digits) {
 }
 inline View Build(AudioSettings cfg, const std::wstring& decoder, bool open,
                   const std::wstring& state, unsigned stereo, unsigned volume,
-                  unsigned fifo, unsigned prebuffer, unsigned buffers, unsigned frames, unsigned sidChips=0, audio_dsp::Settings dsp={}) {
+                  unsigned fifo, unsigned prebuffer, unsigned buffers, unsigned frames, unsigned sidChips=0, audio_dsp::Settings dsp={}, unsigned frodoModel=0) {
     View v;
     v.title = L"Audio Engine Infos";
     v.status = decoder.empty() ? state : decoder + L" | " + state;
-    const bool floatSource = decoder == L"NSP MOD" || decoder == L"OpenMPT" || decoder==L"reSID" || decoder==L"SidplayFP" || (decoder==L"VGM"||decoder==L"ASAP"||decoder==L"MikMod") || decoder.rfind(L"AtariAudio",0)==0;
+    const bool floatSource = decoder == L"UADE" || decoder == L"NSP MOD" || decoder == L"OpenMPT" || decoder==L"reSID" || decoder==L"SidplayFP" || (decoder==L"VGM"||decoder==L"ASAP"||decoder==L"MikMod"||decoder==L"SC68"||decoder==L"Frodo") || decoder.rfind(L"AtariAudio",0)==0;
     AudioSettings render = cfg;
-    if (decoder == L"UADE") {
-        render.firQualityFactor = cfg.FirQuality();
-        render.oversampling = std::min(cfg.oversampling, 4u);
-    }
     const auto quality = render.FirQuality() == 8 ? L"Ultra" : render.FirQuality() == 4 ? L"High" : L"Standard";
     const auto rate = Number(cfg.sampleRate) + L" Hz";
     std::wstring os = std::to_wstring(render.oversampling) + L"x";
@@ -94,6 +90,11 @@ inline View Build(AudioSettings cfg, const std::wstring& decoder, bool open,
         v.left[8]={L"Ratio / Buffering",decoder.empty()?L"--":std::to_wstring(render.oversampling)+L":1 / streaming + flush"};
     }
     if (decoder==L"MikMod") v.left.insert(v.left.begin()+4, Row{L"HQ mixer rate",Number(render.MixerRate()*4)+L" Hz"});
+    if (decoder==L"SC68") v.left.insert(v.left.begin()+4, Row{L"Chip / DMA",L"YM2149 BLEP / STE DMA"});
+    if (decoder==L"Frodo") {
+        v.left.insert(v.left.begin()+4, Row{L"SID chip", frodoModel==8580 ? L"MOS 8580" : frodoModel==6581 ? L"MOS 6581" : L"--"});
+        v.left.insert(v.left.begin()+5, Row{L"SID filter / stereo", L"Float64 / V1+3 L, V2 R"});
+    }
     if (decoder.rfind(L"AtariAudio",0)==0) {
         v.left.insert(v.left.begin()+4, decoder==L"AtariAudio ST/STE" ? Row{L"Chip / DMA",L"YM ABC / 8-byte FIFO / LMC"} : Row{L"Decoder mix",L"ABC / tracker stereo; MIX1 mono"});
         v.left.insert(v.left.begin()+5, {L"YM analog filter", cfg.atariAnalogFilter==1?L"STF":cfg.atariAnalogFilter==2?L"PWM":L"Unfiltered"});
@@ -115,7 +116,7 @@ inline View Build(AudioSettings cfg, const std::wstring& decoder, bool open,
     v.right = {{L"PROCESSING | " + rate, L""},
                {L"FIFO / Mix / Gain / Clip", L"Float32"},
                {L"Stereo / Volume", std::to_wstring(stereo) + L" / " + std::to_wstring(volume) + L" %"},
-               {L"Clip / Dither", L"On / Off"}, {L"Waveform", decoder==L"SidplayFP" ? (sidChips==1?L"PCM16 / 3 DAC voices":sidChips>1?L"PCM16 stereo mix":L"--") : (decoder==L"Game Music Emu"||(decoder==L"VGM"||decoder==L"ASAP"||decoder==L"MikMod"))?L"PCM16 / voice groups":L"PCM16 (separate)"}};
+               {L"Clip / Dither", L"On / Off"}, {L"Waveform", decoder==L"SidplayFP" ? (sidChips==1?L"PCM16 / 3 DAC voices":sidChips>1?L"PCM16 stereo mix":L"--") : (decoder==L"Game Music Emu"||(decoder==L"VGM"||decoder==L"ASAP"||decoder==L"MikMod"||decoder==L"SC68"))?L"PCM16 / voice groups":L"PCM16 (separate)"}};
     // Configured settings, not a claim about already submitted device blocks.
     dsp.Validate();
     bool eqActive=dsp.equalizer&&std::any_of(dsp.bands.begin(),dsp.bands.end(),[](int b){return b!=0;});

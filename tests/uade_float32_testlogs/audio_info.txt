@@ -1,0 +1,3 @@
+72 Frodo chip display configurations OK
+4608 DSP and resampler information configurations OK
+216 codec/settings combinations; 36 additional SidplayFP chip-count configurations

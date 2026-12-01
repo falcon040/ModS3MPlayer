@@ -1,0 +1,3 @@
+375 embedded tags, 2 extracted ZIP candidates
+stored.mod
+folder/fixed.s3m

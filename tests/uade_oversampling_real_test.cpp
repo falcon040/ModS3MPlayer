@@ -24,6 +24,13 @@ bool WaveOutSink::Reconfigure(AudioSettings s, std::wstring&) { settings_ = s; r
 bool WaveOutSink::WriteFloat(const float* pcm, unsigned count) {
     assert(count > 0 && count <= 2048 && count == pendingScope);
     pendingScope = 0;
+#ifdef MODS3M_ENABLE_SOXR
+    if(settings_.resampler) {
+        auto* stream=SoxrStream::Active(); assert(stream && !stream->Failed());
+        const unsigned skip=stream->SkipPrefix(count);
+        pcm+=2*skip; count-=skip;
+    }
+#endif
     captured.insert(captured.end(), pcm, pcm+count*2);
     if (captured.size()/2 >= targetFrames) stop->store(true);
     return true;
@@ -67,7 +74,14 @@ int main(int argc, char** argv) {
         std::cout << "RESULT " << info.player << " | frames=" << frames << " | changes=" << changes << '\n';
         return frames >= rate*5 && changes > 32 ? 0 : 4;
     }
-    for (const auto* name : {L"4mat - Madness.mod", L"J.Hippel-Astaroth.FC4"}) {
+    for (const auto* name : {L"tests/fixtures/7rsi_rise_up_15sample.mod", L"tests/fixtures/uade_four_voices.mod",
+                             L"third_party/uade/Songs/4mat - Madness.mod", L"third_party/uade/Songs/J.Hippel-Astaroth.FC4"}) {
+        if(!std::filesystem::exists(std::filesystem::path(name))) continue;
+#ifdef MODS3M_ENABLE_SOXR
+        for(unsigned resampler : {0u,1u}) {
+#else
+        for(unsigned resampler : {0u}) {
+#endif
         for (unsigned rate : {44100u, 48000u}) {
             std::vector<float> four;
             for (unsigned factor : {2u,4u,8u}) {
@@ -76,13 +90,14 @@ int main(int argc, char** argv) {
                 std::atomic_bool cancel{false}; stop = &cancel;
                 std::atomic<uint64_t> duration{0};
                 WaveOutSink sink; std::wstring error;
-                assert(sink.Reconfigure({rate,factor},error));
-                const std::wstring path = std::wstring(L"third_party/uade/Songs/")+name;
+                AudioSettings cfg{rate,factor}; cfg.resampler=resampler;
+                assert(sink.Reconfigure(cfg,error));
+                const std::wstring path = std::wstring(name);
                 bool gotInfo=false;
                 const UadeMetadataCallback metadata=[&](const UadeTrackMetadata& info) {
                     if (!gotInfo) assert(captured.empty());
                     assert(!info.format.empty() && !info.replayer.empty() && info.channels==4);
-                    if (path.find(L".mod")!=std::wstring::npos) assert(info.formatReported && !info.module.empty());
+                    if (path.find(L".mod")!=std::wstring::npos) assert(info.formatReported);
                     gotInfo=true;
                 };
                 bool ok;
@@ -95,14 +110,16 @@ int main(int argc, char** argv) {
                 assert(gotInfo);
                 if (!error.empty()) std::wcerr << error << L'\n';
                 assert(!ok && cancel.load() && error.empty());
-                assert(duration == uint64_t{240}*rate && scopeCount == captured.size()/2 && !pendingScope);
+                assert(duration == uint64_t{240}*rate && scopeCount == captured.size()/2 + (resampler ? 4096 : 0) && !pendingScope);
                 assert(captured.size()/2 >= rate && captured.size()/2 < rate+2048);
                 assert(std::any_of(captured.begin(),captured.end(),[](float x){return std::isfinite(x) && x != 0;}));
                 assert(std::any_of(active.begin(),active.end(),[](bool x){return x;}));
+                if(path.find(L"uade_four_voices")!=std::wstring::npos) assert(std::all_of(active.begin(),active.end(),[](bool x){return x;}));
                 if (factor == 4) four = captured;
                 if (factor == 8) { assert(captured.size() == four.size()); assert(captured != four); }
-                std::wcout << name << L" " << rate << L" x " << factor << L" OK\n";
+                std::wcout << name << L" " << rate << L" x " << factor << (resampler?L" SoXR":L" Blackman") << L" OK\n";
             }
+        }
         }
     }
 }

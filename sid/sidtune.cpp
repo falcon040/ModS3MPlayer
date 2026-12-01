@@ -179,8 +179,7 @@ bool sidTune::loadPaired(const ubyte* rawData, udword rawLength,
         return false;
     }
 
-    // The legacy ASCII decoder requires a NUL-terminated description;
-    // callers supply a buffer with one extra trailing zero byte.
+    // The ASCII decoder makes its own bounded, NUL-terminated copy.
     const bool recognized = asciiSidInfo
         ? SID_fileSupport(rawData, rawLength, description, descriptionLength)
         : INFO_fileSupport(rawData, rawLength, description, descriptionLength);

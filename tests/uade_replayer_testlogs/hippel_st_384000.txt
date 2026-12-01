@@ -1,0 +1,18 @@
+uadecore: No more songs to play.
+uadecore: No more songs to play.
+astaroth4.hpc classic=0 LOAD ERROR UADE: Unsupported module format
+uadecore: No more songs to play.
+uadecore: No more songs to play.
+astaroth4.hpc classic=1 LOAD ERROR UADE: Unsupported module format
+astaroth4.hst classic=0 UADE: Jochen Hippel ST format=UADE: unbekannter Decoderfehler HST=2 subs=1..7 current=1 frames=7680000 peak=0.480835 rms=0.171242 scopes=1011 hash=295f516d5ae31dfe nonfinite=0 last=2048 UADE: unbekannter Decoderfehler
+uadecore: No more input. Exiting succesfully.
+astaroth4.hst classic=1 UADE: Jochen Hippel ST format=UADE: unbekannter Decoderfehler HST=1 subs=1..7 current=1 frames=7680000 peak=0.480835 rms=0.200351 scopes=1011 hash=c933d2a98fdfa697 nonfinite=0 last=2048 UADE: unbekannter Decoderfehler
+uadecore: No more input. Exiting succesfully.
+astaroth4.soc classic=0 UADE: Jochen Hippel ST format=UADE: unbekannter Decoderfehler HST=2 subs=1..7 current=1 frames=7680000 peak=0.480835 rms=0.171242 scopes=1011 hash=295f516d5ae31dfe nonfinite=0 last=2048 UADE: unbekannter Decoderfehler
+uadecore: No more input. Exiting succesfully.
+astaroth4.soc classic=1 UADE: Jochen Hippel ST format=UADE: unbekannter Decoderfehler HST=1 subs=1..7 current=1 frames=7680000 peak=0.480835 rms=0.200351 scopes=1011 hash=c933d2a98fdfa697 nonfinite=0 last=2048 UADE: unbekannter Decoderfehler
+uadecore: No more input. Exiting succesfully.
+astaroth4.sog classic=0 UADE: Jochen Hippel ST format=UADE: unbekannter Decoderfehler HST=2 subs=1..7 current=1 frames=7680000 peak=0.480835 rms=0.171242 scopes=1011 hash=295f516d5ae31dfe nonfinite=0 last=2048 UADE: unbekannter Decoderfehler
+uadecore: No more input. Exiting succesfully.
+astaroth4.sog classic=1 UADE: Jochen Hippel ST format=UADE: unbekannter Decoderfehler HST=1 subs=1..7 current=1 frames=7680000 peak=0.480835 rms=0.200351 scopes=1011 hash=c933d2a98fdfa697 nonfinite=0 last=2048 UADE: unbekannter Decoderfehler
+uadecore: No more input. Exiting succesfully.

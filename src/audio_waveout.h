@@ -68,6 +68,7 @@ public:
     // Shutdown only, at player destruction (not at the end of a song).
     void Close();
     std::wstring LastError() const;
+    bool HasMusicFrames() const; // excludes idle and SoXR transport frames
     double PlaybackSeconds() const;
     void WriteChannelSamples(const int16_t* interleaved, unsigned frames,
                              unsigned activeChannels = 4);

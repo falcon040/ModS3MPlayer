@@ -1,6 +1,7 @@
 #include "sid_engine.h"
 #include "resid_backend.h"
 #include "fastsid_backend.h"
+#include "frodo_backend.h"
 #include "audio_waveout.h"
 #include "sid_oversampling.h"
 #include "sid_memory_compat.h"
@@ -196,6 +197,11 @@ bool LoadSidMemory(const std::vector<uint8_t>& bytes, sidTune& tune,
 }
 
 
+// Match the existing Frodo playback policy, including unknown/ANY metadata.
+unsigned FrodoModel(const sidTuneInfo& info) noexcept {
+    return info.sidModel == SIDTUNE_SIDMODEL_8580 ? 8580u : 6581u;
+}
+
 std::vector<std::wstring> SidMetadataFromTune(sidTune& tune) {
     sidTuneInfo info{};
     if (!tune || !tune.getInfo(info)) return {};
@@ -238,6 +244,7 @@ bool ReadSidSubsongInfo(const std::wstring& path, SidSubsongInfo& out) {
         info.startSong < 1 || info.startSong > info.songs) return false;
     out.count = static_cast<uint16_t>(info.songs);
     out.startSong = static_cast<uint16_t>(info.startSong);
+    out.frodoModel = FrodoModel(info);
     return true;
 }
 
@@ -296,6 +303,8 @@ bool PlaySidLoaded(sidTune& tune, const std::atomic_bool& cancel,
     else if (clockMode == SidClockMode::NTSC) config.clockSpeed = SIDTUNE_CLOCK_NTSC;
     std::unique_ptr<ResidPlayback> resid;
     std::unique_ptr<FastSidPlayback> fastsid;
+    std::unique_ptr<FrodoPlayback> frodo;
+    const bool nativeFloat = backend == SidBackend::ReSID || backend == SidBackend::Frodo;
     if (backend == SidBackend::ReSID) {
         // No legacy amplification scan: reSID uses its own chip gain.
         // PlaySID software samples are decoded during playback.
@@ -306,12 +315,20 @@ bool PlaySidLoaded(sidTune& tune, const std::atomic_bool& cancel,
         config.digiPlayerScans = 0;
         fastsid = std::make_unique<FastSidPlayback>(info.sidModel == SIDTUNE_SIDMODEL_8580);
     }
+    if (backend == SidBackend::Frodo) {
+        config.digiPlayerScans = 0;
+        frodo = std::make_unique<FrodoPlayback>(FrodoModel(info) == 8580u, &cancel);
+    }
     if (!emulator.setConfig(config) ||
         !sidEmuInitializeSong(emulator, tune, chosenSong)) {
-        error = L"SID-Song konnte nicht initialisiert werden.";
+        if (cancel.load()) return false;
+        error = frodo && frodo->Failed()
+            ? L"Frodo: SID-INIT fehlgeschlagen (Schutzgrenze)."
+            : L"SID-Song konnte nicht initialisiert werden.";
         return false;
     }
     if (cancel.load()) return false;
+    if (frodo && frodo->Failed()) { error=L"Frodo: SID-INIT fehlgeschlagen (Schutzgrenze)."; return false; }
 
     // No EOF is encoded in PSID/DAT. The legacy SID library reserves a song
     // length field, but it is normally zero. Honor a positive value if provided,
@@ -329,7 +346,7 @@ bool PlaySidLoaded(sidTune& tune, const std::atomic_bool& cancel,
     if (settings.resampler && backend != SidBackend::Sidplay) downsampler.SetOutputFade(settings.sampleRate/50U,0,true);
     std::array<int16_t, kSidBlockFrames * 8 * 2> oversampled{};
     std::array<float, kSidBlockFrames * 2> stereo{};
-    std::vector<float> precise(backend==SidBackend::ReSID?kSidBlockFrames*8*2:0);
+    std::vector<float> precise(nativeFloat?kSidBlockFrames*8*2:0);
     std::array<int16_t, kSidBlockFrames * 4> wave{};
     std::vector<int16_t> highScopes(kSidBlockFrames * 8 * 4);
     uint64_t framesDone = 0;
@@ -339,7 +356,7 @@ bool PlaySidLoaded(sidTune& tune, const std::atomic_bool& cancel,
             std::min<uint64_t>(kSidBlockFrames, lengthFrames - framesDone));
         const unsigned highFrames = frames * settings.oversampling;
         SidScopeAttach(highScopes.data(), highFrames);
-        if(backend==SidBackend::ReSID)gResidFloatCapture={oversampled.data(),precise.data(),highFrames*2};
+        if(nativeFloat)gResidFloatCapture={oversampled.data(),precise.data(),highFrames*2};
         struct ClearCapture { ~ClearCapture(){gResidFloatCapture={};} } clearCapture;
         if (framesDone == 0) {
             const auto compatibility = FillFirstSidBlockWithCompatibility(
@@ -356,10 +373,11 @@ bool PlaySidLoaded(sidTune& tune, const std::atomic_bool& cancel,
         }
         SidScopeDetach();
         if (cancel.load()) { good = false; break; }
+        if (frodo && frodo->Failed()) { error=L"Frodo: SID-PLAY fehlgeschlagen (Schutzgrenze)."; return false; }
         // Stateful FIR low-pass + selectable integer decimation. Keep the sample count exactly
         // synchronized with the existing 44.1-kHz duration and waveOut clock.
         gResidFloatCapture={};
-        const auto written=backend==SidBackend::ReSID?downsampler.Process(precise.data(),highFrames,stereo.data()):downsampler.Process(oversampled.data(),highFrames,stereo.data());
+        const auto written=nativeFloat?downsampler.Process(precise.data(),highFrames,stereo.data()):downsampler.Process(oversampled.data(),highFrames,stereo.data());
         if (written != frames) {
             error = L"SID-Oversampling: unerwartete PCM-Blocklänge.";
             good = false;
@@ -431,6 +449,7 @@ bool ReadSidSubsongInfoMemory(const std::vector<uint8_t>& bytes,
         info.startSong < 1 || info.startSong > info.songs) return false;
     out.count = static_cast<uint16_t>(info.songs);
     out.startSong = static_cast<uint16_t>(info.startSong);
+    out.frodoModel = FrodoModel(info);
     return true;
 }
 

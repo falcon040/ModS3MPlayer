@@ -24,7 +24,7 @@ unsigned expectedRate, expectedFactor;
 uint64_t scopeFrames;
 unsigned pendingScopeFrames;
 std::vector<float> captured;
-std::vector<int16_t> highInput;
+std::vector<float> highInput;
 bool shortReads;
 std::atomic<uint64_t>* published;
 std::atomic_bool* cancelOnWrite;
@@ -52,19 +52,23 @@ int UADE_GetInfo(UADE_Engine*, UADE_Info* info) {
 }
 int UADE_SetSubsong(UADE_Engine*, int) { return 0; }
 const char* UADE_GetLastError(UADE_Engine*) { return "mock"; }
-int UADE_RenderWithScopes(UADE_Engine* e, int16_t* pcm, int16_t* scopes, uint32_t frames) {
+int UADE_RenderFloatWithScopes(UADE_Engine* e, float* pcm, int16_t* scopes, uint32_t frames) {
     assert(published->load() == estimate);
     assert(frames == 2048 * expectedFactor);
     auto n = std::min<uint64_t>(shortReads ? 777 : frames, e->remaining);
     for (size_t i = 0; i < n; ++i) {
         const auto at = expectedFrames - e->remaining + i;
-        pcm[2*i] = static_cast<int16_t>((at % 200) * 100 - 10000);
+        pcm[2*i] = (static_cast<float>(at % 200) * 100.0f - 10000.25f) / 32768.0f;
         pcm[2*i+1] = -pcm[2*i];
         for (unsigned ch = 0; ch < 4; ++ch) scopes[4*i+ch] = static_cast<int16_t>(1000 * (ch + 1));
     }
     highInput.insert(highInput.end(), pcm, pcm + 2*n);
     e->remaining -= n;
     return static_cast<int>(n);
+}
+// The legacy PCM probe is only used for ambiguous Hippel aliases, not these cases.
+int UADE_RenderWithScopes(UADE_Engine*, int16_t*, int16_t*, uint32_t) {
+    assert(false); return -1;
 }
 WaveOutSink::~WaveOutSink() = default;
 bool WaveOutSink::Open(std::wstring&) { assert(metadataPublished); return true; }
@@ -115,7 +119,7 @@ void Test(unsigned rate, unsigned factor, uint64_t frames, bool cancel, bool tfm
           const std::wstring& filename = L"mock.mod", unsigned sub = 0,
           double mpt = 0, uint32_t native = 0, bool disk = false,
           bool cancelProbe = false) {
-    expectedFactor = std::min(factor, 4u);
+    expectedFactor = factor;
     expectedRate = rate * expectedFactor;
     expectedFrames = frames * expectedFactor + expectedFactor - 1; // fractional output tail
     shortReads = !cancel;

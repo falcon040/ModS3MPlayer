@@ -8,6 +8,8 @@ extern "C" {
 #endif
 /* Exactly the samples emitted by the Paula engine, separate from stereo PCM.
    Core/renderer communicate through the existing serialized UADE IPC calls. */
+/* Same frame cursor and IPC synchronization as the voice scope block. */
+extern float ue_float_audio_block[UADE_SCOPE_MAX_FRAMES * 2];
 extern int16_t ue_voice_scope_block[UADE_SCOPE_MAX_FRAMES * 4];
 #ifdef __cplusplus
 }

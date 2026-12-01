@@ -1,0 +1,1 @@
+UADE duration, FIR and 4 scopes passed at 44.1/48 kHz x 2/4/8

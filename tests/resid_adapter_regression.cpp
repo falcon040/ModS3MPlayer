@@ -1,5 +1,5 @@
 // Linux integration test of the real PlaySid / PlaySidMemory adapter:
-// g++ -std=c++17 -O2 -pthread -Itests/mock_winmm -Isid -DVERSION='"1.0-pre2"' tests/resid_adapter_regression.cpp src/{sid_engine,resid_backend,fastsid_backend}.cpp third_party/fastsid/fastsid_core.cpp sid/{6510_,6581_,eeconfig,envelope,fformat_,info_,mixing,mus_,player,pp_,psid_,samples,sid_,sidtune}.cpp third_party/resid/{sid,voice,wave,envelope,filter8580new,dac,extfilt,pot,version}.cc -o /tmp/resid_adapter_regression
+// g++ -std=c++17 -O2 -pthread -Itests/mock_winmm -Isid -DVERSION='"1.0-pre2"' tests/resid_adapter_regression.cpp src/{sid_engine,resid_backend,fastsid_backend,frodo_backend}.cpp third_party/fastsid/fastsid_core.cpp third_party/frodo/frodo_sid.cpp sid/{6510_,6581_,eeconfig,envelope,fformat_,info_,mixing,mus_,player,pp_,psid_,samples,sid_,sidtune}.cpp third_party/resid/{sid,voice,wave,envelope,filter8580new,dac,extfilt,pot,version}.cc -o /tmp/resid_adapter_regression
 #include "../src/sid_engine.h"
 #include "../src/audio_waveout.h"
 #include "../sid/resid_hooks.h"

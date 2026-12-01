@@ -114,6 +114,11 @@ static const char *offset_0000_patterns[] = {
   "YM!", "",                    /* stplay -- intentionally sabotaged */
   "ST1.2 ModuleINFO", "",       /* Startrekker AM .NT -- intentionally sabotaged */
   "AudioSculpture10", "",       /* Audiosculpture .AS -- intentionally sabotaged */
+  "COMP", "NPP",
+  "AN COOL", "TCB",
+  "TMK", "TMK",
+  "MSNG", "TPU",
+  "PRT", "PRT",
   NULL, NULL
 };
 
@@ -993,6 +998,8 @@ void uade_filemagic(unsigned char *buf, size_t bufsize, char *pre,
 
     /* generic ID Check at offset 0x24 */
 
+  } else if (bufsize >= 0x2c && !memcmp(buf + 0x26, "JOSEPH", 6)) {
+    strcpy(pre, "RJ");
   } else if (chk_id_offset(buf, bufsize, offset_0024_patterns, 0x24, pre)) {
 
     /* HIP7 ID Check at offset 0x04 */
@@ -1068,6 +1075,8 @@ void uade_filemagic(unsigned char *buf, size_t bufsize, char *pre,
     strcpy(pre, "TRONIC");	/* Tronic */
 
     /* generic ID Check at offset 0x00 */
+  } else if (bufsize >= 12 && !memcmp(buf, "ADRVPACK\0\0\0", 11) && buf[11] != 0) {
+    strcpy(pre, "APS");
   } else if (chk_id_offset(buf, bufsize, offset_0000_patterns, 0x00, pre)) {
 
     /*magic ids of some modpackers */

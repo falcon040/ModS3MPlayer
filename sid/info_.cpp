@@ -15,6 +15,7 @@
 #include "info_.h"
 #include <algorithm>
 #include <cstring>
+#include <cstdint>
 
 
 const char text_format[] = "Raw plus PlaySID icon tooltype file (INFO)";
@@ -48,23 +49,6 @@ static void copyInfoText(char* destination, const char* source)
 
 
 
-bool copyItem(smartPtr<const char>& spIn, smartPtr<char>& spCmpBuf, udword itemLen)
-{
-    // The INFO string parser expects a C string.  A corrupt tool length must
-    // never overrun the 64-byte temporary buffer or leave it unterminated.
-    if (itemLen >= safeBufferSize || !spIn || !spCmpBuf)
-        return false;
-    for (udword i = 0; i < itemLen; ++i)
-    {
-        spCmpBuf[i] = spIn[i];
-        if (!spIn || !spCmpBuf)
-            return false;
-    }
-    spCmpBuf[itemLen] = '\0';
-    return spIn && spCmpBuf;
-}
-
-
 bool sidTune::INFO_fileSupport(const void* dataBuffer, udword dataLength,
                                const void* infoBuffer, udword infoLength)
 {
@@ -73,10 +57,12 @@ bool sidTune::INFO_fileSupport(const void* dataBuffer, udword dataLength,
 
     // Require a first minimum safety size.
     ulong minSize = 1+sizeof(struct DiskObject);
-    if (infoLength < minSize)
+    if (!infoBuffer || infoLength < minSize || (!dataBuffer && dataLength != 0))
         return( false );
 
-    const DiskObject *dobject = (const DiskObject *)infoBuffer;
+    DiskObject object{};
+    std::memcpy(&object, infoBuffer, sizeof(object));
+    const DiskObject* dobject = &object;
 
     // Require Magic_Id in the first two bytes of the file.
     if ( readEndian(dobject->Magic[0],dobject->Magic[1]) != WB_DISKMAGIC )
@@ -90,134 +76,49 @@ bool sidTune::INFO_fileSupport(const void* dataBuffer, udword dataLength,
     if ( dobject->Type != WB_PROJECT )
         return false;
 
-    int i;  // general purpose index variable
-
-    // We want to skip a possible Gadget Image item.
-    const char *icon = (const char*)infoBuffer + sizeof(DiskObject);
-
-    if ( (readEndian(dobject->Gadget.Flags[0],dobject->Gadget.Flags[1]) & GFLG_GADGIMAGE) == 0)
-    {
-        // Calculate size of gadget borders (vector image).
-		
-        if (dobject->Gadget.pGadgetRender[0] |
-            dobject->Gadget.pGadgetRender[1] |
-            dobject->Gadget.pGadgetRender[2] |
-            dobject->Gadget.pGadgetRender[3])  // border present?
-        {
-            // Require another minimum safety size.
-            minSize += sizeof(struct Border);
-            if (infoLength < minSize)
-                return( false );
-
-            const Border *brd = (const Border *)icon;
-            icon += sizeof(Border);
-            icon += brd->Count * (2+2);	       // pair of uword
+    // Bounded parsing of both optional render objects and tooltype strings.
+    size_t pos = sizeof(DiskObject);
+    const auto* bytes = static_cast<const char*>(infoBuffer);
+    auto take = [&](size_t n) -> const char* {
+        if (pos > infoLength || n > infoLength-pos) return nullptr;
+        const char* result=bytes+pos; pos+=n; return result;
+    };
+    const bool bitmap = (readEndian(dobject->Gadget.Flags[0],dobject->Gadget.Flags[1]) & GFLG_GADGIMAGE) != 0;
+    auto skipRender = [&](const ubyte* ptr) -> bool {
+        if (!(ptr[0]|ptr[1]|ptr[2]|ptr[3])) return true;
+        if (!bitmap) {
+            Border border{};
+            const auto* p = take(sizeof(border));
+            if (!p) return false;
+            std::memcpy(&border, p, sizeof(border));
+            return take(size_t(border.Count)*4) != nullptr;
         }
+        Image image{};
+        const auto* p = take(sizeof(image));
+        if (!p) return false;
+        std::memcpy(&image, p, sizeof(image));
+        const Image* img = &image;
+        const unsigned depth=readEndian(img->Depth[0],img->Depth[1]);
+        // PlanePick is an 8-bit mask; reject invalid depths before shifting.
+        if (depth>8) return false;
+        unsigned planes=0;
+        for (unsigned i=0;i<depth;++i) planes+=(unsigned(img->PlanePick)>>i)&1u;
+        const uint64_t row=((uint64_t(readEndian(img->Width[0],img->Width[1]))+15)/16)*2;
+        const uint64_t size=row*readEndian(img->Height[0],img->Height[1])*planes;
+        return size<=infoLength-pos && take(static_cast<size_t>(size));
+    };
+    if (!skipRender(dobject->Gadget.pGadgetRender) || !skipRender(dobject->Gadget.pSelectRender)) return false;
+    auto readLength = [&](udword& value) -> bool {
+        const char* p=take(4); if (!p) return false;
+        value=readEndian(p[0],p[1],p[2],p[3]); return true;
+    };
+    udword defaultLen=0,tableLen=0;
+    if (!readLength(defaultLen)||!take(defaultLen)||!readLength(tableLen)||tableLen<4||tableLen%4) return false;
+    const udword tools=tableLen/4-1;
+    if (tools>(infoLength-pos)/4) return false;
 
-        if (dobject->Gadget.pSelectRender[0] |
-            dobject->Gadget.pSelectRender[1] |
-            dobject->Gadget.pSelectRender[2] |
-            dobject->Gadget.pSelectRender[3])  // alternate border present?
-        {
-            // Require another minimum safety size.
-            minSize += sizeof(Border);
-            if (infoLength < minSize)
-                return( false );
-
-            const Border *brd = (const Border *)icon;
-            icon += sizeof(Border);
-            icon += brd->Count * (2+2);	       // pair of uword
-        }
-    }
-    else
-    {
-        // Calculate size of gadget images (bitmap image).
-
-        if (dobject->Gadget.pGadgetRender[0] |
-            dobject->Gadget.pGadgetRender[1] |
-            dobject->Gadget.pGadgetRender[2] |
-            dobject->Gadget.pGadgetRender[3])  // image present?
-        {
-            // Require another minimum safety size.
-            minSize += sizeof(Image);
-            if (infoLength < minSize)
-                return( false );
-
-            const Image *img = (const Image *)icon;
-            icon += sizeof(Image);
-
-            udword imgsize = 0;
-            for(i=0;i<readEndian(img->Depth[0],img->Depth[1]);i++)
-            {
-                if ( (img->PlanePick & (1<<i)) != 0)
-                {
-                    // NOTE: Intuition relies on PlanePick to know how many planes
-                    // of data are found in ImageData. There should be no more
-                    // '1'-bits in PlanePick than there are planes in ImageData.
-                    imgsize++;
-                }
-            }
-
-            imgsize *= ((readEndian(img->Width[0],img->Width[1])+15)/16)*2;  // bytes per line
-            imgsize *= readEndian(img->Height[0],img->Height[1]);            // bytes per plane
-
-            icon += imgsize;
-        }
-      
-        if (dobject->Gadget.pSelectRender[0] |
-            dobject->Gadget.pSelectRender[1] |
-            dobject->Gadget.pSelectRender[2] |
-            dobject->Gadget.pSelectRender[3])  // alternate image present?
-        {
-            // Require another minimum safety size.
-            minSize += sizeof(Image);
-            if (infoLength < minSize)
-                return( false );
-
-            const Image *img = (const Image *)icon;
-            icon += sizeof(Image);
-
-            udword imgsize = 0;
-            for(i=0;i<readEndian(img->Depth[0],img->Depth[1]);i++)
-            {
-                if ( (img->PlanePick & (1<<i)) != 0)
-                {
-                    // NOTE: Intuition relies on PlanePick to know how many planes
-                    // of data are found in ImageData. There should be no more
-                    // '1'-bits in PlanePick than there are planes in ImageData.
-                    imgsize++;
-                }
-            }
-
-            imgsize *= ((readEndian(img->Width[0],img->Width[1])+15)/16)*2;  // bytes per line
-            imgsize *= readEndian(img->Height[0],img->Height[1]);            // bytes per plane
-            icon += imgsize;
-        }
-    }
-
-    // Here use a smart pointer to prevent access violation errors.
-    smartPtr<const char> spTool((const char*)icon,infoLength-(ulong)(icon-(const char*)infoBuffer));
-    if ( !spTool )
-    {
-        info.formatString = text_corruptError;
-        return false;
-    }
-
-    // A separate safe buffer is used for each tooltype string.
-#ifdef SID_HAVE_EXCEPTIONS
-    smartPtr<char> spCmpBuf(new(std::nothrow) char[safeBufferSize],safeBufferSize,true);
-#else
-    smartPtr<char> spCmpBuf(new char[safeBufferSize],safeBufferSize,true);
-#endif
-    if ( !spCmpBuf )
-    {
-        info.formatString = text_noMemError;
-        return false;
-    }
-    char* cmpBuf = spCmpBuf.tellBegin();
-
-    // Skip default tool.
-    spTool += readEndian(spTool[0],spTool[1],spTool[2],spTool[3]) + 4;
+    // Each tooltype fits in this small, explicitly terminated buffer.
+    char cmpBuf[safeBufferSize]{};
 
     // Defaults.
     fileOffset = 0;	               // no header in separate data file
@@ -233,23 +134,17 @@ bool sidTune::INFO_fileSupport(const void* dataBuffer, udword dataLength,
         hasSongs = false,
         hasSpeed = false;
 
-    // Calculate number of tooltype strings.
-    i = (readEndian(spTool[0],spTool[1],spTool[2],spTool[3])/4) - 1;
-    spTool += 4;  // skip size info
-
-    while( i-- > 0 )
-    {
-        // Get length of this tool.
-        udword toolLen = readEndian(spTool[0],spTool[1],spTool[2],spTool[3]);
-        spTool += 4;  // skip tool length
-        // Copy item to safe buffer.
-        if ( !copyItem(spTool,spCmpBuf,toolLen) )
-        {
-            return false;
-        }
+    for (udword i=0;i<tools;++i) {
+        udword toolLen=0;
+        if (!readLength(toolLen)||toolLen>=safeBufferSize) return false;
+        const char* item=take(toolLen); if (!item) return false;
+        std::memcpy(cmpBuf,item,toolLen); cmpBuf[toolLen]=0;
+        auto matches = [&](const char* keyword) {
+            return toolLen >= std::strlen(keyword) && myStrNcaseCmp(cmpBuf, keyword) == 0;
+        };
 
         // Now check all possible keywords.
-        if ( myStrNcaseCmp(cmpBuf,keyword_address) == 0 )
+        if ( matches(keyword_address) )
         {
 #ifdef SID_HAVE_SSTREAM
             string sAddrIn(cmpBuf + strlen(keyword_address),
@@ -268,7 +163,7 @@ bool sidTune::INFO_fileSupport(const void* dataBuffer, udword dataLength,
             }
             hasAddress = true;
         }
-        else if ( myStrNcaseCmp(cmpBuf,keyword_songs) == 0 )
+        else if ( matches(keyword_songs) )
         {
 #ifdef SID_HAVE_SSTREAM
             string sNumIn( cmpBuf + strlen(keyword_songs),
@@ -286,7 +181,7 @@ bool sidTune::INFO_fileSupport(const void* dataBuffer, udword dataLength,
             info.startSong = (uword)readDec( numIn );
             hasSongs = true;
         }
-        else if ( myStrNcaseCmp(cmpBuf,keyword_speed) == 0 )
+        else if ( matches(keyword_speed) )
         {
 #ifdef SID_HAVE_SSTREAM
             string sSpeedIn( cmpBuf + strlen(keyword_speed),
@@ -303,28 +198,28 @@ bool sidTune::INFO_fileSupport(const void* dataBuffer, udword dataLength,
             oldStyleSpeed = readHex(speedIn);
             hasSpeed = true;
         }
-        else if ( myStrNcaseCmp(cmpBuf,keyword_name) == 0 )
+        else if ( matches(keyword_name) )
         {
             copyInfoText(&infoString[0][0], cmpBuf + strlen(keyword_name));
             info.nameString = &infoString[0][0];
             info.infoString[0] = &infoString[0][0];
             hasName = true;
         }
-        else if ( myStrNcaseCmp(cmpBuf,keyword_author) == 0 )
+        else if ( matches(keyword_author) )
         {
             copyInfoText(&infoString[1][0], cmpBuf + strlen(keyword_author));
             info.authorString = &infoString[1][0];
             info.infoString[1] = &infoString[1][0];
             hasAuthor = true;
         }
-        else if ( myStrNcaseCmp(cmpBuf,keyword_copyright) == 0 )
+        else if ( matches(keyword_copyright) )
         {
             copyInfoText(&infoString[2][0], cmpBuf + strlen(keyword_copyright));
             info.copyrightString = &infoString[2][0];
             info.infoString[2] = &infoString[2][0];
             hasCopyright = true;
         }
-        else if ( myStrNcaseCmp(cmpBuf,keyword_musPlayer) == 0 )
+        else if ( matches(keyword_musPlayer) )
         {
             info.musPlayer = true;
         }
@@ -335,8 +230,6 @@ bool sidTune::INFO_fileSupport(const void* dataBuffer, udword dataLength,
             return false;
 #endif
         }
-        // Skip to next tool.
-        spTool += toolLen;
     }
 
     // Collected ``required'' information complete ?
@@ -346,14 +239,13 @@ bool sidTune::INFO_fileSupport(const void* dataBuffer, udword dataLength,
         convertOldStyleSpeedToTables(oldStyleSpeed);
         if (( info.loadAddr == 0 ) && ( dataLength != 0 ))
         {
-            smartPtr<const ubyte> spDataBuf((const ubyte*)dataBuffer,dataLength);
-            spDataBuf += fileOffset;
-            info.loadAddr = readEndian(spDataBuf[1],spDataBuf[0]);
-            if ( !spDataBuf )
+            if (!dataBuffer || dataLength < 2)
             {
                 info.formatString = text_dataCorruptError;
                 return false;
             }
+            const auto* raw = static_cast<const ubyte*>(dataBuffer);
+            info.loadAddr = readEndian(raw[1], raw[0]);
             fileOffset += 2;
         }
         if ( info.initAddr == 0 )

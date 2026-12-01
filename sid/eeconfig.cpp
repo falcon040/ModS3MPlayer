@@ -531,7 +531,7 @@ void emuEngine::initMixerEngine()
 			// 8-bit mixing modulation tables.
 			signedPanMix8[uk] = (sbyte)(((si*sj)/255)/ampDiv);
 			// 16-bit mixing modulation tables.
-			signedPanMix16[uk] = (uword)((si*sj)/ampDiv);
+			signedPanMix16[uk] = (sword)((si*sj)/ampDiv);
 		}
 	}
 #else
@@ -584,7 +584,7 @@ void emuEngine::initMixerEngine()
 			// 8-bit mixing modulation tables.
 			signedPanMix8[uk] = (sbyte)((si*sj)/(255*ampDiv));
 			// 16-bit mixing modulation tables.
-			signedPanMix16[uk] = (uword)((si*sj)/ampDiv);
+			signedPanMix16[uk] = (sword)((si*sj)/ampDiv);
 		}
 	}
 #endif  

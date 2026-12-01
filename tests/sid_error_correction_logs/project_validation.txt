@@ -1,0 +1,9 @@
+SLN -> ModS3MPlayer.vcxproj
+SLN -> third_party/openmpt/build/vs2022win7/libopenmpt-mod-s3m.vcxproj
+SLN -> third_party/uade/uadeengine.vcxproj
+SLN -> third_party/sidplayfp/sidplayfp.vcxproj
+Project OK: ModS3MPlayer.vcxproj
+Filters OK: ModS3MPlayer.vcxproj.filters
+Project OK: third_party/openmpt/build/vs2022win7/libopenmpt-mod-s3m.vcxproj
+Filters OK: third_party/openmpt/build/vs2022win7/libopenmpt-mod-s3m.vcxproj.filters
+Official OpenMPT 0.8.10 version header OK

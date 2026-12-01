@@ -1,0 +1,1 @@
+86335 malformed/truncated inputs and digi scales checked, valid fixtures, capture guard and 5 injected CPU/scheduler stop cases passed

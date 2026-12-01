@@ -37,7 +37,9 @@ bool sidTune::MUS_fileSupport(const void* musBuffer, udword musLength)
     // Remove any format description or format error string.
     info.formatString = 0;
 	
+    if (!musBuffer || musLength < 8) return false;
     smartPtr<const ubyte> spMus((const ubyte*)musBuffer,musLength);
+    if (readEndian(spMus[3],spMus[2])<2 || readEndian(spMus[5],spMus[4])<2 || readEndian(spMus[7],spMus[6])<2) return false;
     // Skip load address and 3x length entry.
     udword voice1Index = (2+3*2);
     // Add length of voice 1 data.
@@ -67,7 +69,7 @@ bool sidTune::MUS_fileSupport(const void* musBuffer, udword musLength)
     {
         char c;
         int si = 0;  // count copied characters
-        do
+        while (spPet.good() && spPet)
         {
             // ASCII CHR$ conversion
             c = CHRtab[*spPet];
@@ -76,13 +78,14 @@ bool sidTune::MUS_fileSupport(const void* musBuffer, udword musLength)
                 infoString[line][si++] = c;  // copy to info string
             }
             // If character is 0x9d (left arrow key) then move back.
-            if ((*spPet == 0x9d) && (si>=0))
+            if ((*spPet == 0x9d) && (si>0))
             {
                 si--;
             }
             spPet++;
+            if (c == 0x0D || c == 0x00) break;
         }
-        while ( !((c == 0x0D) || (c == 0x00) || spPet.fail()) );
+        infoString[line][si] = 0;
         info.infoString[line] = &infoString[line][0];
     }
     info.numberOfInfoStrings = 5;

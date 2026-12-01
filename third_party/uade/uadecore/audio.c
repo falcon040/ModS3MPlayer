@@ -56,7 +56,7 @@ static int audperhack;
 
 static struct filter_state {
     float rc1, rc2, rc3, rc4, rc5;
-} sound_filter_state[2];
+} sound_filter_state[2], float_filter_state[2];
 
 static float a500e_filter1_a0;
 static float a500e_filter2_a0;
@@ -92,7 +92,7 @@ static inline int clamp_sample(int o)
  * and to 1 dB with the filter off.
 */
 
-static int filter(int input, struct filter_state *fs)
+static float filter(float input, struct filter_state *fs)
 {
     float tmp, normal_output, led_output;
 
@@ -124,7 +124,7 @@ static int filter(int input, struct filter_state *fs)
 	exit(-1);
     }
 
-    return clamp_sample(gui_ledstate ? led_output : normal_output);
+    return gui_ledstate ? led_output : normal_output;
 }
 
 
@@ -173,7 +173,17 @@ static inline void uade_scope_capture(const int datas[4])
     }
 }
 
-static inline void sample_backend(int left, int right)
+/* Keep the existing PCM16 IPC framing and its frame cursor. Native float
+ * samples travel alongside the four scopes in the same serialized RAM block. */
+static inline void capture_float(float left, float right)
+{
+    const ptrdiff_t frame = (sndbufpt - sndbuffer) / 2;
+    if (frame < 0 || frame >= UADE_SCOPE_MAX_FRAMES) return;
+    ue_float_audio_block[frame * 2] = left * (1.0f / 32768.0f);
+    ue_float_audio_block[frame * 2 + 1] = right * (1.0f / 32768.0f);
+}
+
+static inline void sample_backend(int left, int right, float native_left, float native_right)
 {
 #if AUDIO_DEBUG
     int nr;
@@ -186,15 +196,20 @@ static inline void sample_backend(int left, int right)
 #endif
 
     /* samples are in range -16384 (-128*64*2) and 16256 (127*64*2) */
-    left <<= 16 - 14 - 1;
-    right <<= 16 - 14 - 1;
+    left *= 2;
+    right *= 2;
+    native_left *= 2.0f;
+    native_right *= 2.0f;
     /* [-32768, 32512] */
 
     if (sound_use_filter) {
-	left = filter(left, &sound_filter_state[0]);
-	right = filter(right, &sound_filter_state[1]);
+	left = clamp_sample((int)filter((float)left, &sound_filter_state[0]));
+	right = clamp_sample((int)filter((float)right, &sound_filter_state[1]));
+        native_left = filter(native_left, &float_filter_state[0]);
+        native_right = filter(native_right, &float_filter_state[1]);
     }
 
+    capture_float(native_left, native_right);
     *(sndbufpt++) = left;
     *(sndbufpt++) = right;
 
@@ -213,7 +228,8 @@ static void sample16s_handler (void)
     }
 
     uade_scope_capture(datas);
-    sample_backend(datas[0] + datas[3], datas[1] + datas[2]);
+    sample_backend(datas[0] + datas[3], datas[1] + datas[2],
+                   (float)(datas[0] + datas[3]), (float)(datas[1] + datas[2]));
 }
 
 
@@ -223,15 +239,20 @@ static void sample16si_anti_handler (void)
 {
     int i;
     int datas[4];
+    float native[4];
 
     for (i = 0; i < 4; i += 1) {
-        datas[i] = audio_channel[i].sample_accum / audio_channel[i].sample_accum_time;
+        const int time = audio_channel[i].sample_accum_time;
+        const int accum = audio_channel[i].sample_accum;
+        datas[i] = time > 0 ? accum / time : 0;
+        native[i] = time > 0 ? (float)accum / (float)time : 0.0f;
         audio_channel[i].sample_accum = 0;
 	audio_channel[i].sample_accum_time = 0;
     }
 
     uade_scope_capture(datas);
-    sample_backend(datas[0] + datas[3], datas[1] + datas[2]);
+    sample_backend(datas[0] + datas[3], datas[1] + datas[2],
+                   native[0] + native[3], native[1] + native[2]);
 }
 
 
@@ -242,6 +263,7 @@ static void sample16si_sinc_handler (void)
     int i, n;
     int const *winsinc;
     int datas[4];
+    float native[4];
 
     if (sound_use_filter) {
 	n = (sound_use_filter == FILTER_MODEL_A500) ? 0 : 2;
@@ -256,20 +278,22 @@ static void sample16si_sinc_handler (void)
         int j;
         struct audio_channel_data *acd = &audio_channel[i];
         /* The sum rings with harmonic components up to infinity... */
-	int sum = acd->output_state << 17;
+	int64_t sum = (int64_t)acd->output_state * 131072;
         /* ...but we cancel them through mixing in BLEPs instead */
         int offsetpos = acd->sinc_queue_head & (SINC_QUEUE_LENGTH - 1);
         for (j = 0; j < SINC_QUEUE_LENGTH; j += 1) {
             int age = acd->sinc_queue_time - acd->sinc_queue[offsetpos].time;
             if (age >= SINC_QUEUE_MAX_AGE)
                 break;
-            sum -= winsinc[age] * acd->sinc_queue[offsetpos].output;
+            sum -= (int64_t)winsinc[age] * acd->sinc_queue[offsetpos].output;
             offsetpos = (offsetpos + 1) & (SINC_QUEUE_LENGTH - 1);
         }
-        datas[i] = sum >> 16;
+        datas[i] = (int)(sum >> 16);
+        native[i] = (float)((double)sum / 65536.0);
     }
 
     uade_scope_capture(datas);
+    capture_float(native[0] + native[3], native[1] + native[2]);
     *(sndbufpt++) = clamp_sample(datas[0] + datas[3]);
     *(sndbufpt++) = clamp_sample(datas[1] + datas[2]);
 
@@ -452,6 +476,7 @@ void audio_reset (void)
     audperhack = 0;
 
     memset(sound_filter_state, 0, sizeof sound_filter_state);
+    memset(float_filter_state, 0, sizeof float_filter_state);
 
     audio_set_resampler(NULL);
 
