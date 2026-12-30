@@ -55,6 +55,16 @@ int main() {
         reject(std::string("format_version=1\n") + (std::string(p.first)=="volume_percent"?"":"volume_percent=70\n") + p.first+"="+std::to_string(val));
     const char* bands[]={"eq_31_db","eq_63_db","eq_125_db","eq_250_db","eq_500_db","eq_1k_db","eq_2k_db","eq_4k_db","eq_8k_db","eq_16k_db"};
     for(auto key:bands)for(int val:{-13,13})reject(std::string("format_version=1\n")+key+"="+std::to_string(val));
+    Config roots;
+    roots.playlistSources={{PlaylistSourceKind::Folder,u8"C:\\Musik\\ÄÖ 日本語 %20"},{PlaylistSourceKind::Zip,u8"D:\\ZIP Sammlung\\Test=1.zip"}};
+    assert(Valid(roots));
+    const auto rootText=Serialize(roots);
+    Config restored;assert(Parse(rootText,restored,error)&&Serialize(restored)==rootText);
+    assert(restored.playlistSources.size()==2&&restored.playlistSources[0].path==roots.playlistSources[0].path&&restored.playlistSources[1].path==roots.playlistSources[1].path);
+    for(const std::string bad:{"playlist_source_1=folder|C:/music","playlist_source_0=track|C:/a.mod","playlist_source_0=folder|","playlist_source_0=zip|C:/bad%00.zip","playlist_source_0=zip|C:/bad%xx.zip","playlist_source_0=zip|C:/a.zip\nplaylist_source_0=zip|C:/b.zip"}) {
+        assert(!Parse("format_version=1\n"+bad+"\n",restored,error));assert(Serialize(restored)==rootText);++invalid;
+    }
+    assert(Parse("format_version=1\nvolume_percent=54\n",restored,error)&&restored.playlistSources.empty()&&restored.volume==54);
     spectrum_colors::Selection colors;
     for(size_t i=0;i<44;++i){assert(colors.Begin(true,100,100,{36,158,168,210}));colors.SetIndex(i);assert(!colors.IsPressed()&&colors.Index()==i);
         Config old; assert(Parse("format_version=1\nspectrum_profile="+std::to_string(i),old,error));assert(old.spectrumProfile==static_cast<int>(i));}

@@ -550,6 +550,17 @@ public:
     void SetInitialArgument(const std::wstring& path) {
         LoadInputSongs({path}, true);
     }
+    void InitializeStartup(bool restorePlaylist = true) {
+        // The HWND and initial layered opacity are ready, but the window has
+        // not been shown and command-line playback has not started yet.
+        // Restore the portable preferences before opening the audio device.
+        ReadPlayerConfig(true);
+        std::wstring audioStartError;
+        if (!audio_.Reconfigure(selectedAudio_, audioStartError))
+            SetStatus(audioStartError.empty() ? L"Audioausgabe nicht verfügbar" : audioStartError);
+        // As before, a failed endpoint can be retried by the decoder.
+        if (restorePlaylist) RestorePlaylistSources();
+    }
     static LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM w, LPARAM l) {
         if (message == WM_NCCREATE) {
             const auto* cs = reinterpret_cast<CREATESTRUCTW*>(l);
@@ -603,11 +614,13 @@ private:
         g.DrawString(value, -1, &font, bounds, format, &brush);
     }
     // Double-click on the player surface cycles 50 -> 70 -> 100 -> 50.
-    size_t scaleStep_ = 1; // 70% on every fresh launch
+    size_t scaleStep_ = 1; // 70% if no saved preference
     REAL uiScale_ = kDefaultUiScale;
     HINSTANCE instance_{};
     UiLayout layout_{};
     std::vector<SongEntry> tracks_;
+    std::vector<player_config::PlaylistSource> playlistSources_;
+    bool closing_ = false;
     // Cache metadata for visited Amiga tracks to avoid another full song
     // duration dry-run when navigating back and forth in the playlist.
     std::unordered_map<std::wstring, AmigaTuneInfo> amigaInfoCache_;
@@ -635,6 +648,8 @@ private:
             uadeMetadata_ = std::move(uadeSlot_->pending);
             uadeSlot_->pending.reset();
         }
+        if (state_ != PlaybackState::Idle && audioInfoDecoder_==L"UADE" && uadeMetadata_ && !uadeMetadata_->replayer.empty())
+            audioInfoHardware_.detail=L"UAE 68000 / "+uadeMetadata_->replayer;
         if (instrumentPopupWindow_) {
             CloseInstrumentPopup();
             ToggleInstrumentPopup();
@@ -694,6 +709,13 @@ private:
     unsigned audioInfoSidChips_ = 0;
     unsigned audioInfoFrodoModel_ = 0; // snapshot of the active worker
     unsigned selectedFrodoModel_ = 0; // same legacy loader as playback
+    bool selectedSidNtsc_ = false;
+    audio_info::Hardware audioInfoHardware_; // UI-thread snapshot of active playback
+    struct TrackerHardwareSlot {
+        std::mutex mutex;
+        std::optional<audio_info::Hardware> info;
+    };
+    std::shared_ptr<TrackerHardwareSlot> trackerHardwareSlot_; // one per worker
     std::wstring audioInfoDecoder_; // UI-thread snapshot of the running worker
     bool subsongRightPressed_ = false; // track right-click separately from left-click
     bool pendingStart_ = false;
@@ -739,7 +761,7 @@ private:
     int playlistHover_ = -1;
     int playlistWheelRemainder_ = 0;
     int playlistMeasuredScroll_ = -1;
-    int playlistMeasuredRows_ = 0;
+    int playlistMeasuredHeight_ = 0;
     int playlistNumberWidth_ = 18;
     int playlistContentWidth_ = 1;
     std::vector<std::wstring> instrumentNames_;
@@ -759,7 +781,7 @@ private:
     int volumePercent_ = 100; // 100% default; 100..120% is the amber boost range
     int opacityPercent_ = kDefaultOpacityPercent;
     int waveformRateHz_ = kDefaultWaveformHz;
-    bool spectrumMode_ = false; // original four scopes at startup
+    bool spectrumMode_ = false; // original four scopes unless config restores FFT
     spectrum_colors::Selection spectrumColors_; // survives track and mode changes; saved explicitly
     spectrum::Levels spectrumLevels_{}; // GUI-thread cache, updated by the visualization timer
     int stereoMonoPercent_ = 50; // default: 50% normalized crossfeed
@@ -902,6 +924,50 @@ private:
             ? L"OpenMPT" : L"NSP MOD";
     }
 
+    audio_info::Hardware SelectedAudioHardware(const std::wstring& decoder) const {
+        audio_info::Hardware hw;
+        if (decoder.empty() || !HasTrack()) return hw;
+        const auto voices=[](unsigned n) {return n?L" / "+std::to_wstring(n)+L" voices":std::wstring{};};
+        if (decoder==L"SidplayFP" || decoder==L"Frodo" || decoder==L"reSID" || decoder==L"FastSID" || decoder==L"Sidplay") {
+            if (decoder==L"SidplayFP" ? bool(sidFpInfo_) : selectedFrodoModel_!=0)
+                hw.system=std::wstring(L"Commodore 64 / ")+( (decoder==L"SidplayFP"?sidFpInfo_.ntsc:selectedSidNtsc_) ? L"NTSC":L"PAL");
+            if(decoder==L"SidplayFP")hw.chip=sidFpInfo_.soundChips;
+        } else if (decoder==L"Game Music Emu" || decoder==L"VGM" || decoder==L"ASAP") {
+            const auto& info=decoder==L"VGM"?vgmInfo_:decoder==L"ASAP"?static_cast<const GmeTrackInfo&>(asapInfo_):gmeInfo_;
+            hw.system=info.system;hw.chip=info.soundChips;
+            hw.detail=decoder==L"VGM"?L"libvgm":decoder==L"ASAP"?L"6502 / ASAP":L"GME 0.6.5";
+            if(!info.format.empty())hw.detail+=L" / "+info.format;
+            hw.detail+=voices(info.voices);
+        } else if (decoder==L"SC68") {
+            const size_t sub=sidSubsong_?sidSubsong_-1:0;
+            if(sub<sc68Info_.systems.size()) hw.system=sc68Info_.systems[sub];
+            if(sub<sc68Info_.soundChips.size()) hw.chip=sc68Info_.soundChips[sub];
+            hw.detail=L"emu68 68000 / BLEP";
+            if(sub<sc68Info_.replayers.size()&&!sc68Info_.replayers[sub].empty())hw.detail+=L" / "+sc68Info_.replayers[sub];
+        } else if(decoder==L"AtariAudio YM" || decoder==L"StSound") {
+            const bool sample=ymInfo_.format==L"MIX1" || ymInfo_.format.rfind(L"YMT",0)==0;
+            // YM logs need not have originated on an Atari computer.
+            hw.system=sample?L"Sample music / system unknown":L"YM register music / system unknown";
+            hw.chip=sample?L"Software sample mixer":L"YM2149";
+            hw.detail=ymInfo_.format;
+            if(!sample&&ymInfo_.clock) hw.detail+=L" / "+audio_info::Number(ymInfo_.clock)+L" Hz";
+            if(!sample&&decoder==L"AtariAudio YM")hw.detail+=L" / "+std::wstring(audio_.Settings().atariAnalogFilter==1?L"STF":audio_.Settings().atariAnalogFilter==2?L"PWM":L"Unfiltered");
+        } else if(decoder==L"NSP MOD" || decoder==L"OpenMPT" || decoder==L"MikMod" || decoder==L"FC intern" || decoder==L"TFMX intern") {
+            // Reuse the already validated/cached tracker metadata. No file IO
+            // or decoder initialization in the popup refresh or paint path.
+            const auto pos=trackDetails_.find_last_of(L'·');
+            std::wstring format=pos==std::wstring::npos?std::wstring{}:trackDetails_.substr(pos+1);
+            unsigned channels=0;
+            if(decoder==L"MikMod"&&currentMikModFile_) {format=mikmodInfo_.format;channels=mikmodInfo_.channels;}
+            if(decoder==L"OpenMPT"&&currentOpenMPTExtra_) {format=openmptExtraInfo_.type;channels=openmptExtraInfo_.channels;}
+            if(format==L"MOD")hw.system=L"Amiga-origin tracker / software";
+            else if(format==L"S3M"||format==L"XM"||format==L"IT"||format==L"STM"||format==L"MTM"||format==L"669")hw.system=L"PC-origin tracker / software";
+            if(!format.empty()&&format.find(L" KB")==std::wstring::npos&&format.find(L" CH")==std::wstring::npos)hw.detail=format+voices(channels);
+            if(decoder==L"OpenMPT")hw.chip=L"Software tracker mixer";
+        }
+        return hw;
+    }
+
     audio_info::View CurrentAudioInfo() const {
         // During an asynchronous restart, use the old worker's identity and
         // the currently configured endpoint, not the newly selected buttons.
@@ -910,10 +976,16 @@ private:
             state_ == PlaybackState::Paused ? L"Paused" :
             state_ == PlaybackState::Playing ? L"Playback" : HasTrack() ? L"Idle / selected" : L"No track";
         const bool open = audio_.IsOpen();
+        auto hardware=live?audioInfoHardware_:SelectedAudioHardware(SelectedAudioDecoder());
+        if(live && audioInfoDecoder_==L"OpenMPT" && trackerHardwareSlot_) {
+            std::lock_guard<std::mutex> lock(trackerHardwareSlot_->mutex);
+            if(trackerHardwareSlot_->info)hardware=*trackerHardwareSlot_->info;
+        }
         return audio_info::Build(audio_.Settings(), live ? audioInfoDecoder_ : SelectedAudioDecoder(),
             open, state, stereoMonoPercent_, volumePercent_, audio_.SoftwareQueueBlocks(),
             WaveOutSink::kStartQueueBlocks, WaveOutSink::kBufferCount, WaveOutSink::kFramesPerBlock, live ? audioInfoSidChips_ : sidFpInfo_.chips,
-            dspSettings_, live ? audioInfoFrodoModel_ : selectedFrodoModel_);
+            dspSettings_, live ? audioInfoFrodoModel_ : selectedFrodoModel_,
+            std::move(hardware));
     }
 
     void CloseAudioInfoPopup() {
@@ -1119,17 +1191,19 @@ private:
         playlistWheelRemainder_ = 0;
         playlistScroll_ = 0;
         playlistMeasuredScroll_ = -1;
+        playlistMeasuredHeight_ = 0;
     }
 
     void MeasurePlaylistPopupWidth(int height) {
         const int rows = playlistpopup::VisibleRows(height);
+        const auto metrics = playlistpopup::MetricsForHeight(height);
         if (playlistMeasuredScroll_ == playlistScroll_ &&
-            playlistMeasuredRows_ == rows) return;
+            playlistMeasuredHeight_ == height) return;
         // Use the same physical pixel font and rendering hint as WM_PAINT.
         Bitmap bitmap(1, 1, PixelFormat32bppARGB);
         Graphics g(&bitmap);
         g.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit);
-        Font font(L"Verdana", 13.5f, FontStyleRegular, UnitPixel);
+        Font font(L"Verdana", metrics.fontPixels, FontStyleRegular, UnitPixel);
         StringFormat format;
         format.SetFormatFlags(StringFormatFlagsNoWrap);
         format.SetAlignment(StringAlignmentNear);
@@ -1154,7 +1228,8 @@ private:
             int inkRight = measured;
             if (measured > 0 && measured <= 16320) {
                 const int canvasWidth = std::max(128, measured + 64);
-                const auto ink = MeasurePopupInk(filename, canvasWidth, playlistpopup::kRowHeight);
+                const auto ink = MeasurePopupInk(filename, canvasWidth, metrics.rowHeight,
+                                                  metrics.fontPixels);
                 if (ink.inkWidth > 0 && ink.leftInset + ink.inkWidth < canvasWidth - 32)
                     inkRight = ink.leftInset + ink.inkWidth;
             }
@@ -1162,7 +1237,7 @@ private:
         }
         playlistContentWidth_ = playlistpopup::ContentWidth(playlistNumberWidth_, widestInk);
         playlistMeasuredScroll_ = playlistScroll_;
-        playlistMeasuredRows_ = rows;
+        playlistMeasuredHeight_ = height;
     }
 
     void PositionPlaylistPopup() {
@@ -1176,8 +1251,15 @@ private:
         const int playerWidth = RectWidth(owner);
         const int height = RectHeight(owner); // exactly the same height as the player
         const int workWidth = RectWidth(work);
-        // Like the i popup, size to the visible text, not the player scale.
-        playlistScroll_ = playlistpopup::ClampScroll(playlistScroll_, tracks_.size(), height);
+        // Size to visible text using the same compact font as WM_PAINT.
+        const bool resized = playlistMeasuredHeight_ > 0 && playlistMeasuredHeight_ != height;
+        if (resized) {
+            playlistScroll_ = playlistpopup::ResizeScroll(playlistScroll_, index_,
+                tracks_.size(), playlistMeasuredHeight_, height);
+            playlistHover_ = -1;
+        } else {
+            playlistScroll_ = playlistpopup::ClampScroll(playlistScroll_, tracks_.size(), height);
+        }
         MeasurePlaylistPopupWidth(height);
         const int remaining = workWidth - playerWidth - kInstrumentPopupRightGap;
         const int width = playlistpopup::FitWidth(playlistContentWidth_, remaining);
@@ -1201,6 +1283,7 @@ private:
         if (region && !SetWindowRgn(playlistPopupWindow_, region, TRUE)) DeleteObject(region);
         SetWindowPos(playlistPopupWindow_, HWND_TOP, x, y, width, height,
                      SWP_NOACTIVATE | SWP_SHOWWINDOW);
+        if (resized) InvalidateRect(playlistPopupWindow_, nullptr, FALSE);
     }
 
     void EnsurePlaylistSelectionVisible() {
@@ -1265,19 +1348,33 @@ private:
                         g.FillPath(&glass, &rounded);
                         Pen edge(ThemeColor(135, 235, 240, 255), 1.0f);
                         g.DrawPath(&edge, &rounded);
-                        // Same fonts, palette and margins as the instrument popup.
-                        Font font(L"Verdana", 13.5f, FontStyleRegular, UnitPixel);
-                        SolidBrush normal(ThemeColor(255, 214, 222, 233));
-                        SolidBrush selected(ThemeColor(255, 247, 250, 255));
+                        // Keep the glass palette and Verdana face, with compact
+                        // physical-pixel rows/fonts for each player height.
+                        const auto metrics = playlistpopup::MetricsForHeight(h);
+                        Font font(L"Verdana", metrics.fontPixels, FontStyleRegular, UnitPixel);
+                        const REAL rowHeight = static_cast<REAL>(metrics.rowHeight);
+                        const REAL pointOffset = std::max<REAL>(0.0f,
+                            (rowHeight - font.GetHeight(&g)) * 0.5f);
+                        // High Contrast White: fixed light ink on every
+                        // theme, with a slightly softer numbering column.
+                        const auto filenameRgb = playlistpopup::kFilenameInk;
+                        const auto numberRgb = playlistpopup::kNumberInk;
+                        const auto selectedNumberRgb = playlistpopup::kSelectedNumberInk;
+                        SolidBrush filenameInk(Color(255, filenameRgb.r, filenameRgb.g, filenameRgb.b));
+                        SolidBrush numberInk(Color(255, numberRgb.r, numberRgb.g, numberRgb.b));
+                        SolidBrush selectedNumberInk(Color(255, selectedNumberRgb.r,
+                            selectedNumberRgb.g, selectedNumberRgb.b));
                         // GDI+ must draw the track number and the filename in
                         // independent rectangles. A single "<number>. <name>"
                         // string shifts the filename at 10/100/1000 tracks.
                         StringFormat numberFormat;
                         numberFormat.SetFormatFlags(StringFormatFlagsNoWrap);
                         numberFormat.SetAlignment(StringAlignmentFar);
+                        numberFormat.SetLineAlignment(StringAlignmentCenter);
                         StringFormat filenameFormat;
                         filenameFormat.SetFormatFlags(StringFormatFlagsNoWrap);
                         filenameFormat.SetAlignment(StringAlignmentNear);
+                        filenameFormat.SetLineAlignment(StringAlignmentCenter);
                         filenameFormat.SetTrimming(StringTrimmingEllipsisCharacter);
                         StringFormat fullFilenameFormat;
                         fullFilenameFormat.SetFormatFlags(StringFormatFlagsNoWrap);
@@ -1289,13 +1386,13 @@ private:
                         for (int row = 0; row < visible; ++row) {
                             const int i = playlistScroll_ + row;
                             if (i < 0 || static_cast<size_t>(i) >= tracks_.size()) break;
-                            const REAL y = static_cast<REAL>(playlistpopup::kPadding +
-                                                       row * playlistpopup::kRowHeight);
+                            const REAL y = static_cast<REAL>(playlistpopup::RowTop(row, h));
                             const bool current = static_cast<size_t>(i) == index_;
                             const bool hover = i == playlistHover_;
                             if (current || hover) {
-                                const RectF mark(4.0f, y, static_cast<REAL>(w - 8),
-                                                 static_cast<REAL>(playlistpopup::kRowHeight));
+                                constexpr int inset = playlistpopup::kHighlightInset;
+                                const RectF mark(static_cast<REAL>(inset), y,
+                                    static_cast<REAL>(std::max(0, w - 2 * inset)), rowHeight);
                                 SolidBrush highlight(current ? ThemeColor(53, 215, 229, 245)
                                                              : ThemeColor(25, 224, 232, 245));
                                 g.FillRectangle(&highlight, mark);
@@ -1304,25 +1401,25 @@ private:
                             const std::wstring filename =
                                 DisplayFileName(tracks_[static_cast<size_t>(i)].path);
                             const RectF numberRect(static_cast<REAL>(columns.numberLeft),
-                                                   y + 1.0f,
+                                                   y,
                                                    static_cast<REAL>(columns.numberWidth),
-                                                   static_cast<REAL>(playlistpopup::kRowHeight));
+                                                   rowHeight);
                             const RectF filenameRect(static_cast<REAL>(columns.filenameLeft),
-                                                     y + 1.0f,
+                                                     y,
                                                      static_cast<REAL>(columns.filenameWidth),
-                                                     static_cast<REAL>(playlistpopup::kRowHeight));
-                            SolidBrush& ink = current ? selected : normal;
-                            g.DrawString(number.c_str(), -1, &font, numberRect, &numberFormat, &ink);
+                                                     rowHeight);
+                            SolidBrush& indexInk = current ? selectedNumberInk : numberInk;
+                            g.DrawString(number.c_str(), -1, &font, numberRect, &numberFormat, &indexInk);
                             // A point origin avoids GDI+ layout padding cutting
                             // off a name that fits exactly by its painted pixels.
                             // Keep ellipsis trimming if monitor space limits width.
                             if (w >= playlistContentWidth_) {
                                 g.DrawString(filename.c_str(), -1, &font,
-                                             PointF(filenameRect.X, filenameRect.Y),
-                                             &fullFilenameFormat, &ink);
+                                             PointF(filenameRect.X, filenameRect.Y + pointOffset),
+                                             &fullFilenameFormat, &filenameInk);
                             } else if (columns.filenameWidth > 0) {
                                 g.DrawString(filename.c_str(), -1, &font,
-                                             filenameRect, &filenameFormat, &ink);
+                                             filenameRect, &filenameFormat, &filenameInk);
                             }
                         }
                     }
@@ -1424,15 +1521,16 @@ private:
     // operation used to paint the popup. MeasureString includes font side
     // bearings/overhang and may reserve invisible space, which made the
     // right edge look much farther from the text than the left edge.
-    // This measurement is in physical popup pixels, unaffected by the 50/70/100
-    // percent scale of the separate player window.
+    // The instrument popup keeps its original physical font size; the playlist
+    // supplies its compact row/font metrics explicitly.
     struct PopupInkMetrics {
         int leftInset = 0; // painted glyph's left edge relative to DrawString origin
         int inkWidth = 0;  // width of the painted glyph pixels
     };
 
     static PopupInkMetrics MeasurePopupInk(const std::wstring& value, int canvasWidth = 1024,
-                                           int canvasHeight = kInstrumentPopupRowHeight) {
+                                           int canvasHeight = kInstrumentPopupRowHeight,
+                                           REAL fontPixels = 13.5f) {
         if (value.empty()) return {};
         constexpr int originX = 32;
         Bitmap bitmap(canvasWidth, canvasHeight, PixelFormat32bppARGB);
@@ -1440,7 +1538,7 @@ private:
         Graphics inkGraphics(&bitmap);
         inkGraphics.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit);
         inkGraphics.Clear(Color(0, 0, 0, 0));
-        Font font(L"Verdana", 13.5f, FontStyleRegular, UnitPixel);
+        Font font(L"Verdana", fontPixels, FontStyleRegular, UnitPixel);
         SolidBrush white(Color(255, 255, 255, 255));
         StringFormat format;
         format.SetFormatFlags(StringFormatFlagsNoWrap);
@@ -1798,6 +1896,7 @@ private:
         currentDatUade_ = false;
         currentSidLegacy_ = false;
         selectedFrodoModel_ = 0;
+        selectedSidNtsc_ = false;
         sidFpInfo_ = {};
         currentYmFile_ = false;
         currentSndhFile_=currentAtariCompatible_=false; atariInfo_={};
@@ -1947,6 +2046,7 @@ private:
                 ? ReadSidSubsongInfoMemory(*SelectedMemory(), info, SelectedCompanion().get())
                 : ReadSidSubsongInfo(SelectedPath(), info);
             selectedFrodoModel_ = loaded ? info.frodoModel : 0;
+            selectedSidNtsc_ = loaded && info.ntsc;
             currentSidLegacy_ = loaded && (!sidFpInfo_ || (!sidFpInfo_.rsid && sidFpInfo_.version <= 2 && sidFpInfo_.chips == 1));
             if (sidFpInfo_) {
                 sidSubsong_ = static_cast<uint16_t>(sidFpInfo_.startSong);
@@ -2037,15 +2137,44 @@ private:
         std::vector<SongEntry> songs;
         songs.reserve(files.size());
         for (auto& path : files) songs.push_back({std::move(path), nullptr});
+        if (!songs.empty()) playlistSources_.clear();
         SetPlaylistEntries(std::move(songs), startNow);
+    }
+
+    void RestorePlaylistSources() {
+        const auto saved = playlistSources_;
+        std::vector<std::wstring> inputs;
+        for (const auto& source : saved) {
+            try {
+                const auto path = fs::u8path(source.path);
+                if (!path.is_absolute()) continue;
+                std::error_code ec;
+                const bool available = source.kind == player_config::PlaylistSourceKind::Folder
+                    ? fs::is_directory(path, ec)
+                    : fs::is_regular_file(path, ec) && IsZipFile(path);
+                if (available) inputs.push_back(path.wstring());
+            } catch (...) {
+                // Invalid/unavailable paths must never prevent startup.
+            }
+        }
+        if (!inputs.empty()) LoadInputSongs(inputs, false);
+        // Keep unavailable roots, e.g. a temporarily disconnected USB drive,
+        // for the next launch. Explicitly loading a new playlist replaces them.
+        playlistSources_ = saved;
     }
 
     void LoadInputSongs(const std::vector<std::wstring>& items, bool playNow) {
         std::vector<SongEntry> songs;
+        std::vector<player_config::PlaylistSource> sources;
         for (const auto& item : items) {
             if (songs.size() >= kMaxPlaylistFiles) break;
+            const size_t before = songs.size();
+            const fs::path input(item);
             std::error_code ec;
-            if (fs::is_regular_file(fs::path(item), ec) && IsZipFile(fs::path(item))) {
+            const bool zip = fs::is_regular_file(input, ec) && IsZipFile(input);
+            ec.clear();
+            const bool folder = fs::is_directory(input, ec);
+            if (zip) {
                 try { UnzipTracks(item, songs); } catch (...) {
                     // Invalid or oversized archives must not crash the player.
                 }
@@ -2079,6 +2208,20 @@ private:
                     } else songs.push_back({std::move(path), nullptr});
                 }
             }
+            // Store only successful top-level folder/ZIP inputs, not nested
+            // ZIPs, expanded TFMX tracks, ordinary songs or archive members.
+            if (songs.size() > before && (folder || zip)) {
+                try {
+                    ec.clear();
+                    const auto absolute = fs::absolute(input, ec);
+                    if (!ec && absolute.is_absolute()) {
+                        player_config::PlaylistSource source{
+                            folder ? player_config::PlaylistSourceKind::Folder : player_config::PlaylistSourceKind::Zip,
+                            absolute.u8string()};
+                        if (player_config::ValidSource(source)) sources.push_back(std::move(source));
+                    }
+                } catch (...) {}
+            }
         }
         // Only suppress a sample file if its matching main module is in the same disk playlist.
         std::unordered_set<std::wstring> asapMainNames;
@@ -2092,6 +2235,7 @@ private:
             themePopupOpen_ = opacityPopupOpen_ = false;
             configPopupOpen_ = false;
             dspPopupOpen_ = false;
+            playlistSources_ = std::move(sources);
             SetPlaylistEntries(std::move(songs), playNow);
         }
     }
@@ -2185,11 +2329,14 @@ private:
         audioInfoDecoder_ = SelectedAudioDecoder();
         audioInfoSidChips_ = sidFpInfo_.chips;
         audioInfoFrodoModel_ = selectedFrodoModel_;
+        audioInfoHardware_ = SelectedAudioHardware(audioInfoDecoder_);
         ResetUadeMetadata();
         if (codec == TrackerCodec::Uade) uadeSlot_=std::make_shared<UadeMetadataSlot>();
         const auto uadeSlot=uadeSlot_;
+        trackerHardwareSlot_ = codec==TrackerCodec::OpenMPT ? std::make_shared<TrackerHardwareSlot>() : nullptr;
+        const auto trackerSlot=trackerHardwareSlot_;
         const HWND target=window;
-        worker_ = std::thread([this, file, subSong, isAmiga, isYm, needsBasicRom, inMemory, sidCompanion, asapSamples, codec, uadeSlot, target] {
+        worker_ = std::thread([this, file, subSong, isAmiga, isYm, needsBasicRom, inMemory, sidCompanion, asapSamples, codec, uadeSlot, trackerSlot, target] {
             // Give decoding a modest scheduling advantage under sustained CPU
             // load, without raising the entire application process priority.
             // WaveOutSink's pump still has the higher scheduling priority.
@@ -2206,13 +2353,23 @@ private:
                     }
                     PostMessageW(target, WM_UADE_METADATA, 0, 0);
                 };
+                const OpenMPTPlaybackInfo trackerInfo=[trackerSlot](const std::wstring& format,unsigned channels,bool opl) {
+                    if(!trackerSlot)return;
+                    audio_info::Hardware hw;
+                    hw.system=format==L"MOD"?L"Amiga-origin tracker / software":
+                        format==L"S3M"||format==L"XM"||format==L"IT"||format==L"STM"||format==L"MTM"||format==L"669"?L"PC-origin tracker / software":L"Tracker / cross-platform";
+                    hw.chip=opl?L"OPL (Opal) / software PCM":L"Software PCM mixer";
+                    hw.detail=format+(channels?L" / "+std::to_wstring(channels)+L" channels":std::wstring{});
+                    std::lock_guard<std::mutex> lock(trackerSlot->mutex);
+                    trackerSlot->info=std::move(hw);
+                };
                 if (needsBasicRom) {
                     workerError_ = L"RSID BASIC benötigt C64 BASIC-/KERNAL-ROMs; diese sind nicht integriert.";
                     workerSucceeded_ = false;
                 } else if (codec == TrackerCodec::Nsp) {
                     workerSucceeded_=inMemory?PlayModuleMemory(*inMemory,stopRequested_,audio_,workerError_,totalFrames_):PlayModule(file,stopRequested_,audio_,workerError_,totalFrames_);
                 } else if (codec == TrackerCodec::OpenMPT) {
-                    workerSucceeded_=inMemory?PlayOpenMPTMemory(*inMemory,stopRequested_,audio_,workerError_,totalFrames_):PlayOpenMPT(file,stopRequested_,audio_,workerError_,totalFrames_);
+                    workerSucceeded_=inMemory?PlayOpenMPTMemory(*inMemory,stopRequested_,audio_,workerError_,totalFrames_,trackerInfo):PlayOpenMPT(file,stopRequested_,audio_,workerError_,totalFrames_,trackerInfo);
                 } else if (codec == TrackerCodec::MikMod) {
                     workerSucceeded_=inMemory?PlayMikModMemory(*inMemory,stopRequested_,audio_,workerError_,totalFrames_):PlayMikMod(file,stopRequested_,audio_,workerError_,totalFrames_);
                 } else if (codec == TrackerCodec::Asap) {
@@ -2885,6 +3042,7 @@ private:
         c.scalePercent=static_cast<int>(std::lround(uiScale_*100));
         c.spectrum=spectrumMode_; c.spectrumProfile=static_cast<int>(spectrumColors_.Index());
         c.repeat=repeatCurrent_; c.theme=themeIndex_;
+        c.playlistSources=playlistSources_;
         return c;
     }
 
@@ -2892,20 +3050,23 @@ private:
         MessageBoxW(window, reason.c_str(), action, MB_OK | MB_ICONWARNING);
     }
 
-    void WritePlayerConfig() {
-        const auto path=ConfigPath();
-        const auto c=CurrentConfig();
+    void WritePlayerConfig() { WriteConfigFile(ConfigPath(), CurrentConfig(), L"Write Config"); }
+
+    void WriteConfigFile(const fs::path& path, const player_config::Config& c, const wchar_t* action) {
         if(path.empty()||!player_config::Valid(c)) {
-            ConfigError(L"Write Config",L"Konfiguration oder EXE-Verzeichnis ungültig.");return;
+            ConfigError(action,L"Konfiguration oder EXE-Verzeichnis ungültig.");return;
         }
         // Write to a temporary file in the same directory first. The old
         // configuration survives failed writes and failed replacements.
         const auto text=player_config::Serialize(c);
+        if(text.size()>player_config::kMaxBytes) {
+            ConfigError(action,L"Konfiguration überschreitet 32 KiB.");return;
+        }
         auto temporary=path;
         temporary += L"."+std::to_wstring(GetCurrentProcessId())+L".tmp";
         HANDLE file=CreateFileW(temporary.c_str(),GENERIC_WRITE,0,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
         if(file==INVALID_HANDLE_VALUE) {
-            ConfigError(L"Write Config",L"Temporäre Datei konnte nicht erstellt werden:\n"+temporary.wstring());return;
+            ConfigError(action,L"Temporäre Datei konnte nicht erstellt werden:\n"+temporary.wstring());return;
         }
         DWORD written=0;
         bool ok=WriteFile(file,text.data(),static_cast<DWORD>(text.size()),&written,nullptr)!=FALSE &&
@@ -2914,27 +3075,64 @@ private:
         if(ok) ok=MoveFileExW(temporary.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH)!=FALSE;
         if(!ok) {
             DeleteFileW(temporary.c_str());
-            ConfigError(L"Write Config",L"Konfiguration konnte nicht gespeichert werden:\n"+path.wstring());return;
+            ConfigError(action,L"Konfiguration konnte nicht gespeichert werden:\n"+path.wstring());return;
         }
         Invalidate();
     }
 
-    void ReadPlayerConfig() {
-        if(state_==PlaybackState::Stopping) {
-            ConfigError(L"Read Config",L"Während eines Titel- oder Audiowechsels nicht verfügbar.");return;
-        }
-        const auto path=ConfigPath();
-        if(path.empty()) {ConfigError(L"Read Config",L"EXE-Verzeichnis konnte nicht ermittelt werden.");return;}
+    enum class ConfigReadResult { Loaded, Missing, Error };
+    ConfigReadResult ReadConfigFile(const fs::path& path, player_config::Config& c, std::wstring& reason) {
+        if(path.empty()) {reason=L"EXE-Verzeichnis konnte nicht ermittelt werden.";return ConfigReadResult::Error;}
         std::ifstream in(path,std::ios::binary);
-        if(!in) {ConfigError(L"Read Config",L"Konfiguration konnte nicht geöffnet werden:\n"+path.wstring());return;}
+        if(!in) {
+            std::error_code ec;
+            reason=L"Konfiguration konnte nicht geöffnet werden:\n"+path.wstring();
+            return !fs::exists(path,ec)&&!ec ? ConfigReadResult::Missing : ConfigReadResult::Error;
+        }
         std::string text(player_config::kMaxBytes+1,'\0');
         in.read(text.data(),static_cast<std::streamsize>(text.size()));
-        if(in.bad() || (in.fail()&&!in.eof())) {ConfigError(L"Read Config",L"Lesefehler:\n"+path.wstring());return;}
-        text.resize(static_cast<size_t>(in.gcount()));
-        auto c=CurrentConfig();std::string error;
-        if(!player_config::Parse(text,c,error)) {
-            ConfigError(L"Read Config",std::wstring(error.begin(),error.end()));return;
+        if(in.bad() || (in.fail()&&!in.eof())) {
+            reason=L"Lesefehler:\n"+path.wstring();return ConfigReadResult::Error;
         }
+        text.resize(static_cast<size_t>(in.gcount()));
+        std::string error;
+        if(!player_config::Parse(text,c,error)) {
+            reason.assign(error.begin(),error.end());return ConfigReadResult::Error;
+        }
+        return ConfigReadResult::Loaded;
+    }
+
+    void SavePlaylistOnExit() {
+        const auto path=ConfigPath();
+        player_config::Config saved;
+        std::wstring reason;
+        const auto result=ReadConfigFile(path,saved,reason);
+        if(result==ConfigReadResult::Error) {
+            // An invalid existing config must not be silently overwritten.
+            ConfigError(L"Playlist speichern",reason);return;
+        }
+        if(result==ConfigReadResult::Missing && playlistSources_.empty()) return;
+        if(result==ConfigReadResult::Loaded &&
+           player_config::SamePlaylistSources(saved.playlistSources,playlistSources_)) return;
+        // Automatic exit saving changes only playlist roots. Manual Write
+        // Config remains the user's way to persist other settings.
+        saved.playlistSources=playlistSources_;
+        WriteConfigFile(path,saved,L"Playlist speichern");
+    }
+
+    void ReadPlayerConfig(bool startup = false) {
+        const wchar_t* action = startup ? L"Startkonfiguration" : L"Read Config";
+        if(state_==PlaybackState::Stopping) {
+            ConfigError(action,L"Während eines Titel- oder Audiowechsels nicht verfügbar.");return;
+        }
+        auto c=CurrentConfig();
+        std::wstring reason;
+        const auto result=ReadConfigFile(ConfigPath(),c,reason);
+        if(result!=ConfigReadResult::Loaded) {
+            if(!startup || result!=ConfigReadResult::Missing) ConfigError(action,reason);
+            return;
+        }
+        if(startup) playlistSources_=c.playlistSources;
         const bool audioChanged=!player_config::SameAudio(selectedAudio_,c.audio);
         selectedAudio_=c.audio;
         SetOpacityPercent(c.opacity);SetWaveformRateHz(c.waveformHz);
@@ -2947,8 +3145,9 @@ private:
         SetUiScaleStep(scale);
         // At most one restart. The existing audio-reconfigure lifecycle
         // preserves pause and safely waits for the old decoder to finish.
-        SetCodecPreference(static_cast<TrackerCodec>(c.codec),c.manualCodec,!audioChanged);
-        if(audioChanged) ApplyAudioConfiguration();
+        SetCodecPreference(static_cast<TrackerCodec>(c.codec),c.manualCodec,!startup&&!audioChanged);
+        // Startup opens the endpoint once, with these settings, in InitializeStartup.
+        if(audioChanged&&!startup) ApplyAudioConfiguration();
         RefreshSpectrum();Invalidate();
     }
 
@@ -3848,10 +4047,8 @@ private:
             DragAcceptFiles(window, TRUE);
             RECT client{}; GetClientRect(window, &client);
             Layout(kDesignWidth, kDesignHeight);
-            // Open waveOut as the window is created. Its audio thread keeps
-            // delivering quiet idle PCM even before the first song is dropped.
-            std::wstring audioStartError;
-            audio_.Open(audioStartError); // A failed device can be retried by the decoder.
+            // InitializeStartup opens the continuous idle audio stream after
+            // the portable configuration has been restored.
             // The waveform and spectrum refresh rate is adjusted in the glass-settings popup.
             // The wrench popup controls the independent audio output rate.
             highResolutionTimer_ = (timeBeginPeriod(1) == TIMERR_NOERROR);
@@ -4303,9 +4500,12 @@ private:
             return 0;
         }
         case WM_UADE_METADATA: ReceiveUadeMetadata(); return 0;
-        case WM_PLAYBACK_FINISHED: PlaybackFinished(); return 0;
+        case WM_PLAYBACK_FINISHED: if(!closing_) PlaybackFinished(); return 0;
         case WM_PAINT: Paint(); return 0;
         case WM_CLOSE:
+            if(closing_) return 0;
+            closing_=true;
+            DragAcceptFiles(window,FALSE);
             CloseAudioInfoPopup();
             ClosePlaylistPopup();
             CloseInstrumentPopup();
@@ -4313,6 +4513,7 @@ private:
             audio_.Stop();
             if (worker_.joinable()) worker_.join();
             audio_.Close();
+            SavePlaylistOnExit();
             DestroyWindow(window);
             return 0;
         case WM_DESTROY:
@@ -4386,14 +4587,18 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
         GdiplusShutdown(token);
         return 1;
     }
-    ShowWindow(window, show == SW_SHOWMINIMIZED ? SW_SHOWMINIMIZED : SW_SHOWNORMAL);
-    UpdateWindow(window);
     int argc = 0;
     LPWSTR* args = CommandLineToArgvW(GetCommandLineW(), &argc);
+    std::wstring initialArgument;
     if (args) {
-        if (argc > 1) app.SetInitialArgument(args[1]);
+        if (argc > 1) initialArgument = args[1];
         LocalFree(args);
     }
+    // A caller-supplied song, folder or ZIP takes precedence over restoration.
+    app.InitializeStartup(initialArgument.empty());
+    ShowWindow(window, show == SW_SHOWMINIMIZED ? SW_SHOWMINIMIZED : SW_SHOWNORMAL);
+    UpdateWindow(window);
+    if (!initialArgument.empty()) app.SetInitialArgument(initialArgument);
     MSG msg{};
     while (GetMessageW(&msg, nullptr, 0, 0) > 0) {
         TranslateMessage(&msg);

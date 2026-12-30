@@ -40,6 +40,15 @@ SidFpInfo Info(SidTune& tune, const std::vector<uint8_t>& bytes) {
     out.version=(unsigned(bytes[4])<<8)|bytes[5]; out.rsid=bytes[0]=='R';
     out.requiresBasicRom=i->compatibility()==SidTuneInfo::COMPATIBILITY_BASIC;
     out.format=std::wstring(out.rsid?L"RSID v":L"PSID v")+std::to_wstring(out.version);
+    out.ntsc=i->clockSpeed()==SidTuneInfo::CLOCK_NTSC;
+    unsigned first=6581;
+    for(unsigned chip=0;chip<out.chips;++chip) {
+        const auto model=i->sidModel(chip);
+        const unsigned effective=model==SidTuneInfo::SIDMODEL_8580?8580u:model==SidTuneInfo::SIDMODEL_6581?6581u:first;
+        if(!chip) first=effective;
+        else out.soundChips+=L" / ";
+        out.soundChips+=L"MOS "+std::to_wstring(effective);
+    }
     if (i->numberOfInfoStrings()>0) out.title=Widen(i->infoString(0));
     if (i->numberOfInfoStrings()>1) out.author=Widen(i->infoString(1));
     if (i->numberOfInfoStrings()>2) out.released=Widen(i->infoString(2));

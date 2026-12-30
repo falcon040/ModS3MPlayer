@@ -1,6 +1,6 @@
-# Release 1.4.0 — publication checklist
+# Release 1.4.1 — publication checklist
 
-This package is a local release candidate, not an assertion of legal clearance or a native Windows build. The source baseline is `ModS3MPlayer_1.3.1_UADE_Hippel_Updated_Only.zip`. No replay engine or runtime behavior is intentionally changed in release preparation.
+This package is a local release candidate, not an assertion of legal clearance or a native Windows build. The source baseline is the local 1.4.0 Audio Engine Infos snapshot plus the FFT long-run fix. This maintenance release adds startup configuration loading and playlist-source restoration. No replay engines or audio processing algorithms are changed.
 
 ## Before any public source push
 
@@ -10,8 +10,8 @@ This package is a local release candidate, not an assertion of legal clearance o
 
 ## Technical release validation
 
-- [x] Header version 1.4.0 / Windows file version 1.4.0.0; two current 35-page references; version-specific release notes and changelog.
-- [ ] Native Visual Studio 2022 Release x86 and x64 rebuild; verify executable version, startup, both output formats and playback. Smoke-test SC68, Frodo and UADE (including Astaroth, all six render rates, Blackman/SoXR, scopes and fallback). Check actual CPU load and DLL dependencies. Check Debug configurations as appropriate.
+- [x] Header version 1.4.1 / Windows file version 1.4.1.0; two retained 1.4.0 technical references; version-specific release notes and changelog.
+- [ ] Native Visual Studio 2022 Release x86 and x64 rebuild; verify executable version, startup with valid/missing/invalid portable config, playlist restoration from folder/ZIP sources and command-line precedence, both output formats, FFT long-duration recovery and playback. Smoke-test SC68, Frodo and UADE (including Astaroth, all six render rates, Blackman/SoXR, scopes and fallback). Check actual CPU load and DLL dependencies. Check Debug configurations as appropriate.
 - [ ] Confirm package contents, license notices and corresponding source/relinking material, SHA256 checksums and test the ZIPs on Windows.
 
 ## GitHub (after clearance)
@@ -25,10 +25,10 @@ After successful native tests and approval, commit the reviewed changes on the r
 ```sh
 git status --short
 git diff --cached --stat
-git commit -m "Release 1.4.0"
+git commit -m "Release 1.4.1"
 git push origin main
-git tag -a v1.4.0 -m "ModS3MPlayer 1.4.0"
-git push origin v1.4.0
+git tag -a v1.4.1 -m "ModS3MPlayer 1.4.1"
+git push origin v1.4.1
 ```
 
 The existing Windows Release workflow builds both architectures, verifies the executable product version, packages portable ZIPs with original notice files, attaches both PDFs and checksums, and creates a **draft** release. Review its assets and text, confirm corresponding source and licensing obligations are satisfied, then publish manually. Never move an existing published tag. No remote operations were performed during preparation.

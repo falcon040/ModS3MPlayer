@@ -10,9 +10,52 @@
 #include <system_error>
 #include <type_traits>
 #include <unordered_set>
+#include <vector>
+#include <utility>
 
 // Portable, versioned plain-text configuration. No platform or audio I/O.
 namespace player_config {
+enum class PlaylistSourceKind { Folder, Zip };
+struct PlaylistSource {
+    PlaylistSourceKind kind = PlaylistSourceKind::Folder;
+    std::string path; // absolute UTF-8 filesystem path, never a song or ZIP member
+};
+inline bool SamePlaylistSources(const std::vector<PlaylistSource>& a, const std::vector<PlaylistSource>& b) {
+    if (a.size()!=b.size()) return false;
+    for (size_t i=0;i<a.size();++i)
+        if (a[i].kind!=b[i].kind || a[i].path!=b[i].path) return false;
+    return true;
+}
+inline constexpr size_t kMaxBytes = 32768;
+inline constexpr size_t kMaxPlaylistSources = 5000;
+inline bool ValidSource(const PlaylistSource& source) {
+    if (source.kind != PlaylistSourceKind::Folder && source.kind != PlaylistSourceKind::Zip) return false;
+    if (source.path.empty() || source.path.size() > kMaxBytes) return false;
+    for (unsigned char c : source.path) if (c < 32 || c == 127) return false;
+    return true;
+}
+inline std::string EncodeSourcePath(std::string_view path) {
+    std::string out;
+    for (char c : path) {
+        if (c == '%') out += "%25";
+        else if (c == ' ') out += "%20";
+        else out += c;
+    }
+    return out;
+}
+inline bool DecodeSourcePath(std::string_view value, std::string& path) {
+    path.clear();
+    for (size_t i = 0; i < value.size(); ++i) {
+        if (value[i] != '%') path += value[i];
+        else {
+            if (value.substr(i,3) == "%25") path += '%';
+            else if (value.substr(i,3) == "%20") path += ' ';
+            else return false;
+            i += 2;
+        }
+    }
+    return !path.empty();
+}
 struct Config {
     AudioSettings audio{};
     audio_dsp::Settings dsp{};
@@ -21,6 +64,7 @@ struct Config {
     int volume = 100, opacity = 80, waveformHz = 15, stereoMono = 50, queueBlocks = 12;
     int scalePercent = 70, spectrumProfile = 0, theme = 1;
     bool spectrum = false, repeat = false;
+    std::vector<PlaylistSource> playlistSources;
 };
 
 // Keys and units are part of the version-1 file format. Only GUI-selected
@@ -57,6 +101,8 @@ inline bool Valid(const Config& c) {
         !in(c.dsp.crystal,0,audio_dsp::kCrystalizerMax)||!in(c.dsp.feed,10,150)||
         !in(c.dsp.cutoff,300,2000)) return false;
     for(int b:c.dsp.bands) if(!in(b,-12,12)) return false;
+    if(c.playlistSources.size()>kMaxPlaylistSources) return false;
+    for(const auto& source:c.playlistSources) if(!ValidSource(source)) return false;
     return true;
 }
 inline bool SameAudio(const AudioSettings& a, const AudioSettings& b) {
@@ -77,6 +123,12 @@ inline std::string Serialize(const Config& c) {
         "# 5=Graphite, 6=Champagne, 7=Emerald Glass, 8=Slate Violet.\n"
         "format_version=1\n";
     Visit(c,[&](const char* key,const auto& value){s+=key;s+='=';s+=std::to_string(static_cast<int>(value));s+='\n';});
+    for(size_t i=0;i<c.playlistSources.size();++i) {
+        const auto& source=c.playlistSources[i];
+        s+="playlist_source_"+std::to_string(i)+"=";
+        s+=source.kind==PlaylistSourceKind::Folder?"folder|":"zip|";
+        s+=EncodeSourcePath(source.path);s+='\n';
+    }
     return s;
 }
 inline std::string_view Trim(std::string_view v) {
@@ -84,14 +136,14 @@ inline std::string_view Trim(std::string_view v) {
     if(a==v.npos) return {};
     return v.substr(a,v.find_last_not_of(" \t\r")-a+1);
 }
-inline constexpr size_t kMaxBytes = 32768;
-// Missing keys retain current settings. Unknown, duplicate, invalid or
+// Missing numeric keys retain current settings; absent playlist sources mean empty. Unknown, duplicate, invalid or
 // out-of-range entries reject the whole file (no partial application).
 inline bool Parse(std::string_view text, Config& output, std::string& error) {
     error.clear();
     if(text.size()>kMaxBytes){error="Configuration exceeds 32 KiB.";return false;}
     if(text.substr(0,3)=="\xEF\xBB\xBF") text.remove_prefix(3);
     Config next=output;
+    next.playlistSources.clear();
     std::unordered_set<std::string> seen;
     bool version=false;
     size_t lineNo=0;
@@ -107,6 +159,20 @@ inline bool Parse(std::string_view text, Config& output, std::string& error) {
         const auto key=Trim(line.substr(0,split)), val=Trim(line.substr(split+1));
         if(key.empty()||val.empty()) return fail("Missing key or value.");
         if(!seen.emplace(key).second) return fail("Duplicate key.");
+        constexpr std::string_view prefix="playlist_source_";
+        if(key.substr(0,prefix.size())==prefix) {
+            if(next.playlistSources.size()>=kMaxPlaylistSources ||
+               key.substr(prefix.size())!=std::to_string(next.playlistSources.size()))
+                return fail("Invalid or out-of-order playlist source index.");
+            PlaylistSource source;
+            if(val.substr(0,7)=="folder|") {source.kind=PlaylistSourceKind::Folder;}
+            else if(val.substr(0,4)=="zip|") {source.kind=PlaylistSourceKind::Zip;}
+            else return fail("Invalid playlist source kind.");
+            const auto payload=val.substr(source.kind==PlaylistSourceKind::Folder?7:4);
+            if(!DecodeSourcePath(payload,source.path)||!ValidSource(source))
+                return fail("Invalid playlist source path.");
+            next.playlistSources.push_back(std::move(source));continue;
+        }
         int n=0;const auto r=std::from_chars(val.data(),val.data()+val.size(),n);
         if(r.ec!=std::errc{}||r.ptr!=val.data()+val.size()) return fail("Expected integer value.");
         if(key=="format_version") {if(n!=1)return fail("Unsupported format version.");version=true;continue;}

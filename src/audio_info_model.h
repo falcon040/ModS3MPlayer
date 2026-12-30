@@ -8,6 +8,7 @@
 #include <string>
 #include <string_view>
 #include <vector>
+#include <utility>
 
 // Presentation-only snapshot; no decoder or Windows device calls.
 namespace audio_info {
@@ -58,9 +59,65 @@ inline std::wstring Fixed(double n, int digits) {
     std::wostringstream s; s.imbue(std::locale::classic());
     s << std::fixed << std::setprecision(digits) << n; return s.str();
 }
+// Hardware identity is independent of the output sample format. Empty fields
+// mean that the metadata probe did not determine the corresponding hardware.
+struct Hardware {
+    std::wstring system, chip, detail;
+};
+inline std::wstring SidModel(unsigned model) {
+    return model==6581 ? L"MOS 6581" : model==8580 ? L"MOS 8580" : L"MOS SID (model unknown)";
+}
+inline std::wstring Bounded(std::wstring text) {
+    // Metadata may originate in music files. Keep this popup compact and single-line.
+    for (auto& c : text) if (c < 32 || c == 127) c = L' ';
+    if (text.size()>64) {
+        size_t n=61;
+        if(sizeof(wchar_t)==2 && text[n-1]>=0xd800 && text[n-1]<=0xdbff) --n;
+        text=text.substr(0,n)+L"...";
+    }
+    return text.empty()?L"Unknown":text;
+}
+inline Hardware RenderHardware(const std::wstring& decoder, AudioSettings render,
+                               unsigned sidChips, unsigned legacyModel, Hardware hw) {
+    const auto fill=[](std::wstring& dst,const std::wstring& fallback){if(dst.empty())dst=fallback;};
+    if (decoder==L"UADE") {
+        fill(hw.system,L"Commodore Amiga"); fill(hw.chip,L"Paula (4 voices)");
+        fill(hw.detail,L"UAE 68000 / 3.05 replayers");
+    } else if (decoder==L"FC intern" || decoder==L"TFMX intern") {
+        fill(hw.system,L"Commodore Amiga (music format)"); fill(hw.chip,L"Software Paula-style PCM");
+        fill(hw.detail,decoder==L"FC intern"?L"Internal Amiga replay":L"Internal TFMX replay");
+    } else if (decoder==L"NSP MOD" || decoder==L"OpenMPT" || decoder==L"MikMod") {
+        fill(hw.system,L"Tracker / cross-platform"); fill(hw.chip,decoder==L"OpenMPT"?L"Software tracker mixer":L"Software PCM mixer");
+        if(decoder==L"MikMod") {
+            if(!hw.detail.empty())hw.detail+=L" / ";
+            hw.detail+=L"HQ 4x / "+Number(render.MixerRate()*4)+L" Hz";
+        } else fill(hw.detail,decoder);
+    } else if (decoder==L"Frodo" || decoder==L"reSID" || decoder==L"FastSID" || decoder==L"Sidplay" || decoder==L"SidplayFP") {
+        fill(hw.system,L"Commodore 64");
+        // Classic Sidplay uses its default 6581 waveform model; the three
+        // external legacy SID cores choose 8580 only for explicit 8580 tunes.
+        fill(hw.chip,decoder==L"Sidplay"?L"MOS 6581 (waveform model)":decoder==L"SidplayFP"?L"MOS SID":SidModel(legacyModel));
+        if(decoder==L"SidplayFP") fill(hw.detail,(sidChips>1?L"reSIDfp multi-SID / ":sidChips==1?L"reSIDfp V1+3 L, V2 R / ":L"reSIDfp / ")+std::wstring(render.oversampling==8?L"1-pass SINC":L"2-pass SINC"));
+        else if(decoder==L"Frodo") fill(hw.detail,L"6510 / Float64 filter / V1+3 L, V2 R");
+        else fill(hw.detail,L"6510 / "+decoder);
+    } else if (decoder==L"AtariAudio ST/STE" || decoder==L"SC68") {
+        fill(hw.system,L"Atari ST/STE"); fill(hw.chip,L"YM2149 / STE DMA capable");
+        fill(hw.detail,decoder==L"SC68"?L"emu68 68000 / BLEP":L"Musashi 68000 / LMC1992 / "+std::wstring(render.atariAnalogFilter==1?L"STF":render.atariAnalogFilter==2?L"PWM":L"Unfiltered"));
+    } else if (decoder==L"StSound" || decoder==L"AtariAudio YM") {
+        fill(hw.system,L"YM register music / system unknown"); fill(hw.chip,L"YM2149");
+        fill(hw.detail,decoder==L"StSound"?L"Register / sample replay":L"YM filter: "+std::wstring(render.atariAnalogFilter==1?L"STF":render.atariAnalogFilter==2?L"PWM":L"Unfiltered"));
+    } else if (decoder==L"ASAP") {
+        fill(hw.system,L"Atari 8-bit"); fill(hw.chip,L"POKEY"); fill(hw.detail,L"6502 / ASAP 8.0.1");
+    } else if (decoder==L"VGM") {
+        fill(hw.system,L"Soundchip log / system unknown"); fill(hw.chip,L"Not reported"); fill(hw.detail,L"libvgm");
+    } else if (decoder==L"Game Music Emu") {
+        fill(hw.system,L"Multi-system / system unknown"); fill(hw.chip,L"Not reported"); fill(hw.detail,L"GME 0.6.5");
+    }
+    return hw;
+}
 inline View Build(AudioSettings cfg, const std::wstring& decoder, bool open,
                   const std::wstring& state, unsigned stereo, unsigned volume,
-                  unsigned fifo, unsigned prebuffer, unsigned buffers, unsigned frames, unsigned sidChips=0, audio_dsp::Settings dsp={}, unsigned frodoModel=0) {
+                  unsigned fifo, unsigned prebuffer, unsigned buffers, unsigned frames, unsigned sidChips=0, audio_dsp::Settings dsp={}, unsigned legacySidModel=0, Hardware hardware={}) {
     View v;
     v.title = L"Audio Engine Infos";
     v.status = decoder.empty() ? state : decoder + L" | " + state;
@@ -89,23 +146,11 @@ inline View Build(AudioSettings cfg, const std::wstring& decoder, bool open,
         v.left[7]={L"Passband / Stopband",cfg.sampleRate==48000?L"21.000 / 24.000 Hz":L"19.400 / 22.050 Hz"};
         v.left[8]={L"Ratio / Buffering",decoder.empty()?L"--":std::to_wstring(render.oversampling)+L":1 / streaming + flush"};
     }
-    if (decoder==L"MikMod") v.left.insert(v.left.begin()+4, Row{L"HQ mixer rate",Number(render.MixerRate()*4)+L" Hz"});
-    if (decoder==L"SC68") v.left.insert(v.left.begin()+4, Row{L"Chip / DMA",L"YM2149 BLEP / STE DMA"});
-    if (decoder==L"Frodo") {
-        v.left.insert(v.left.begin()+4, Row{L"SID chip", frodoModel==8580 ? L"MOS 8580" : frodoModel==6581 ? L"MOS 6581" : L"--"});
-        v.left.insert(v.left.begin()+5, Row{L"SID filter / stereo", L"Float64 / V1+3 L, V2 R"});
-    }
-    if (decoder.rfind(L"AtariAudio",0)==0) {
-        v.left.insert(v.left.begin()+4, decoder==L"AtariAudio ST/STE" ? Row{L"Chip / DMA",L"YM ABC / 8-byte FIFO / LMC"} : Row{L"Decoder mix",L"ABC / tracker stereo; MIX1 mono"});
-        v.left.insert(v.left.begin()+5, {L"YM analog filter", cfg.atariAnalogFilter==1?L"STF":cfg.atariAnalogFilter==2?L"PWM":L"Unfiltered"});
-        if (decoder==L"AtariAudio ST/STE") {
-            v.left.insert(v.left.begin()+6, {L"PSG / CPU clock", L"2.000 / 8.021 MHz"});
-            v.left.insert(v.left.begin()+7, {L"YM / LMC", L"Legacy avg / 118 Hz & 8.44 kHz"});
-        }
-    }
-    if (decoder==L"SidplayFP") {
-        v.left.insert(v.left.begin()+4, {L"Chip resampling", render.oversampling==8 ? L"Single-pass SINC" : L"Two-pass SINC"});
-        v.left.insert(v.left.begin()+5, {L"SID stereo", sidChips==1?L"V1+3 L / V2 R":sidChips>1?L"Native multi-SID":L"--"});
+    if (!decoder.empty()) {
+        const auto hw=RenderHardware(decoder,render,sidChips,legacySidModel,std::move(hardware));
+        v.left.insert(v.left.begin()+4, {{L"System",Bounded(hw.system)},
+                                        {L"Sound chip",Bounded(hw.chip)},
+                                        {L"Engine / Detail",Bounded(hw.detail)}});
     }
     // Keep complete sections together and balance the two columns.
     v.left.insert(v.left.end(), {

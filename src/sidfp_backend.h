@@ -7,7 +7,8 @@ class WaveOutSink;
 struct SidFpInfo {
     unsigned songs=0, startSong=0, chips=0, version=0;
     bool rsid=false, requiresBasicRom=false;
-    std::wstring title, author, released, format;
+    std::wstring title, author, released, format, soundChips;
+    bool ntsc=false;
     explicit operator bool() const noexcept { return songs != 0; }
     bool Playable() const noexcept { return songs != 0 && !requiresBasicRom; }
     std::vector<std::wstring> Metadata() const;

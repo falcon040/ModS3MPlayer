@@ -1,5 +1,7 @@
 # Playlisten-Fenster rechts neben dem Player
 
+> The later [Compact List update](PLAYLIST_COMPACT_LIST_UPDATE.md) replaces the fixed row height/font with adaptive compact geometry; the behavior and right-side positioning below are retained.
+
 ## Bedienung
 
 - **Klick auf den Dateicounter** unten rechts (`aktuell / gesamt`): Öffnet oder schließt die Playliste.

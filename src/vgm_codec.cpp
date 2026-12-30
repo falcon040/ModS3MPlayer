@@ -102,10 +102,10 @@ struct Scopes {
 }
 bool ReadVgmInfoMemory(const std::vector<uint8_t>& b,const std::wstring& name,GmeTrackInfo& o){try{
     Input in;if(!in.Load(b,name))return false;Engine e;if(!e.Open(in,44100)||!e.Start())return false;std::vector<PLR_DEV_INFO> dev;if(!e.Devices(dev)||!Voices(dev))return false;
-    o={};o.songs=1;o.voices=Voices(dev);o.format=in.zipped?L"VGZ":Wide(e.player->GetPlayerName());o.system=L"Soundchip log";o.lengths={e.Length()};
+    o={};o.songs=1;o.voices=Voices(dev);o.format=in.zipped?L"VGZ":Wide(e.player->GetPlayerName());o.system=L"Soundchip log / system unknown";o.lengths={e.Length()};
     o.metadata={L"Decoder: VGM (libvgm)",L"Format: "+o.format,L"Waveforms: bis zu 4 Stimmgruppen"};
-    if(auto tags=e.player->GetTags())for(unsigned i=0;tags[i]&&tags[i+1]&&i<128;i+=2){auto key=Wide(tags[i]),value=Wide(tags[i+1]);if(key==L"TITLE"&&!value.empty())o.title=value;if(!value.empty())o.metadata.push_back(key+L": "+value);}
-    for(auto& d:dev){if(d.devDecl&&d.devDecl->name&&d.core)o.metadata.push_back(Wide(d.devDecl->name(d.devCfg))+L" / "+std::to_wstring(Channels(d))+L" Voices / "+std::to_wstring(d.smplRate)+L" Hz");else o.metadata.push_back(L"Nicht initialisierter Soundchip: "+std::to_wstring(d.type));}
+    if(auto tags=e.player->GetTags())for(unsigned i=0;tags[i]&&tags[i+1]&&i<128;i+=2){auto key=Wide(tags[i]),value=Wide(tags[i+1]);if(key==L"TITLE"&&!value.empty())o.title=value;if(key==L"SYSTEM"&&!value.empty())o.system=value;if(!value.empty())o.metadata.push_back(key+L": "+value);}
+    for(auto& d:dev){if(d.devDecl&&d.devDecl->name&&d.core){const auto chip=Wide(d.devDecl->name(d.devCfg));if(!chip.empty()){if(!o.soundChips.empty())o.soundChips+=L" / ";o.soundChips+=chip;}o.metadata.push_back(chip+L" / "+std::to_wstring(Channels(d))+L" Voices / "+std::to_wstring(d.smplRate)+L" Hz");}else o.metadata.push_back(L"Nicht initialisierter Soundchip: "+std::to_wstring(d.type));}
     if(e.player->GetLoopTicks())o.metadata.push_back(L"Loop: ein Durchlauf; Player-Loop separat");return true;
 }catch(...){return false;}}
 bool ReadVgmInfo(const std::wstring& p,GmeTrackInfo& o){std::vector<uint8_t>b;return Read(p,b)&&ReadVgmInfoMemory(b,p,o);}

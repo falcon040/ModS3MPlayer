@@ -1,6 +1,21 @@
 # Changelog
 
+## 1.4.1
+
+### Added
+- Automatically load and apply an existing portable `ModS3MPlayer.conf` at startup, before audio initialization, initial window display and command-line playback. Missing files leave defaults silently; invalid or unreadable files warn without partially applying settings. Manual read/write of settings is retained.
+- On clean exit, persist the current playlist’s top-level folder and ZIP sources in the same config; on startup, rebuild the playlist without auto-playing or retaining individual songs. Explicit command-line input wins; missing roots are retained for retry. Other preferences remain manually saved. Older integer-only config files remain readable.
+
+### Changed
+- Compact right-side playlist: scale row height and Verdana font to the player window; 7/9/11 visible rows at 50/70/100% instead of 4/6/10. Original filenames, continuous numbering, theme, content-based width and mouse interaction are retained.
+- High Contrast White playlist: pure-white filenames and brighter, slightly softer numbering with a brighter selected index; background, transparency and font geometry unchanged.
+
+### Fixed
+- FFT and playback visualization long-run cursor synchronization: recover absolute WaveOut positions from the actual device queue and completed headers, including counter wraps and invalid cursor reports.
+
 ## 1.4.0
+
+- Audio Engine Infos: three compact, playback-specific Render Path rows for system, sound chip and engine details; active decoder metadata follows codec fallback and track changes.
 
 ### Added
 - Atari-only SC68 3.0.0a integration with embedded replay resources, native Float32, BLEP stereo and STE DMA.
@@ -18,4 +33,4 @@
 - Shared legacy SID error handling and Frodo output validation; Afterburner ring modulation and correct effective SID chip display.
 - UADE Hippel ST compatibility with the earlier Astaroth repair preserved.
 
-Previous development snapshots and their test records are retained in `docs/development/` and `tests/`. See `docs/releases/v1.4.0.md` for release notes and `docs/releases/RELEASE_CHECKLIST.md` for outstanding release checks.
+Previous development snapshots and their test records are retained in `docs/development/` and `tests/`. See `docs/releases/v1.4.1.md` for current release notes and `docs/releases/RELEASE_CHECKLIST.md` for outstanding release checks.

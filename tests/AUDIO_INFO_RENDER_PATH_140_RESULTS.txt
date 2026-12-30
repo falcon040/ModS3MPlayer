@@ -1,0 +1,9 @@
+72 Frodo chip display configurations OK
+312 loaded hardware / resampler configurations OK
+4608 DSP and resampler information configurations OK
+216 codec/settings combinations; 36 additional SidplayFP chip-count configurations
+ModS3MPlayer.vcxproj: 679 literal project references OK
+third_party\openmpt\build\vs2022win7\libopenmpt-mod-s3m.vcxproj: 375 literal project references OK
+third_party\uade\uadeengine.vcxproj: 89 literal project references OK
+third_party\sidplayfp\sidplayfp.vcxproj: 51 literal project references OK
+v1.4.0: version metadata, resource references, notes, PDF signatures and project paths OK (no native build)

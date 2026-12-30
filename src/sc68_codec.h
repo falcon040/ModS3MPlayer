@@ -9,6 +9,7 @@ struct Sc68TrackInfo {
     unsigned songs=0, defaultSong=1;
     std::vector<int> tracks; // logical UI subsong -> physical SC68 track (Amiga omitted)
     std::vector<double> durations;
+    std::vector<std::wstring> systems, soundChips, replayers;
     double Duration(unsigned sub) const {return sub && sub<=durations.size()?durations[sub-1]:0;}
     std::vector<std::wstring> Metadata() const;
 };

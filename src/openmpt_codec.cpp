@@ -20,7 +20,8 @@ using ModulePtr = std::unique_ptr<OpenMPTLiteModule, decltype(&OpenMPTLiteDestro
 
 bool PlayOpenMPTMemory(const std::vector<std::uint8_t>& input,
                        const std::atomic_bool& cancel, WaveOutSink& audio,
-                       std::wstring& error, std::atomic<std::uint64_t>& totalFrames) {
+                       std::wstring& error, std::atomic<std::uint64_t>& totalFrames,
+                       const OpenMPTPlaybackInfo& info) {
     if (input.empty() || input.size() > kMaxModuleBytes) {
         error = L"Tracker-Datei leer oder groesser als 32 MiB.";
         return false;
@@ -48,6 +49,18 @@ bool PlayOpenMPTMemory(const std::vector<std::uint8_t>& input,
     if (!module) {
         error = L"OpenMPT konnte das Tracker-Modul nicht laden.";
         return false;
+    }
+    if(info) {
+        // Presentation metadata must not turn a successfully loaded module
+        // into a failed playback if the notification cannot be allocated.
+        try {
+            std::wstring format;
+            OpenMPTLiteDescribe(module.get(),&format,[](void* context,unsigned kind,const wchar_t* text){
+                if(kind==3) *static_cast<std::wstring*>(context)=text;
+            });
+            for(auto& c:format)if(c>=L'a'&&c<=L'z')c-=L'a'-L'A';
+            info(format,OpenMPTLiteChannels(module.get()),OpenMPTLiteHasOPL(module.get())!=0);
+        } catch (...) {}
     }
     const double duration = OpenMPTLiteDuration(module.get());
     if (std::isfinite(duration) && duration > 0.0) {
@@ -120,7 +133,8 @@ bool PlayOpenMPTMemory(const std::vector<std::uint8_t>& input,
 
 bool PlayOpenMPT(const std::wstring& path, const std::atomic_bool& cancel,
                  WaveOutSink& audio, std::wstring& error,
-                 std::atomic<std::uint64_t>& totalFrames) {
+                 std::atomic<std::uint64_t>& totalFrames,
+                       const OpenMPTPlaybackInfo& info) {
     std::ifstream file(std::filesystem::path(path), std::ios::binary | std::ios::ate);
     if (!file) { error = L"Datei konnte nicht geoeffnet werden."; return false; }
     const std::streamoff size = file.tellg();
@@ -134,7 +148,7 @@ bool PlayOpenMPT(const std::wstring& path, const std::atomic_bool& cancel,
         error = L"Datei konnte nicht vollstaendig gelesen werden.";
         return false;
     }
-    return PlayOpenMPTMemory(bytes, cancel, audio, error, totalFrames);
+    return PlayOpenMPTMemory(bytes, cancel, audio, error, totalFrames, info);
 }
 
 // UADE only overlaps OpenMPT on MOD. Do not open WaveOut or render PCM.

@@ -16,6 +16,7 @@ enum class SidBackend { Sidplay, ReSID, FastSID, Frodo };
 struct SidSubsongInfo {
     uint16_t count = 0;
     uint16_t startSong = 0;
+    bool ntsc = false; // effective clock in Auto mode
     unsigned frodoModel = 0; // effective MOS model (6581/8580), 0 if not loaded
 };
 bool ReadSidSubsongInfo(const std::wstring& path, SidSubsongInfo& out);

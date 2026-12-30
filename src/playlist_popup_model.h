@@ -5,12 +5,30 @@
 #include <cstddef>
 
 namespace playlistpopup {
-constexpr int kRowHeight = 22;
-constexpr int kPadding = 9;
+constexpr int kMinVerticalPadding = 6;
+constexpr int kHighlightInset = 4;
+struct RowMetrics {
+    int rowHeight;
+    float fontPixels;
+};
+// Fixed, readable physical pixel fonts, matched to the three player heights
+// (120 / 168 / 240). All paint, scroll and hit testing use the same metrics.
+inline constexpr RowMetrics MetricsForHeight(int height) {
+    return height < 144 ? RowMetrics{15, 11.0f}
+         : height < 204 ? RowMetrics{17, 12.5f}
+                        : RowMetrics{20, 13.5f};
+}
 constexpr int kWheelRows = 3;
 constexpr int kFastWheelRows = 10 * kWheelRows;
 constexpr int kTextMargin = 12;    // Same symmetrical inset as the i-popup
 constexpr int kColumnGap = 7;     // Clear space between index and filename
+
+// High Contrast White: the text does not inherit the theme color offset.
+// Background, hover and selection remain theme-tinted.
+struct TextRgb { int r, g, b; };
+inline constexpr TextRgb kFilenameInk{255, 255, 255};
+inline constexpr TextRgb kNumberInk{225, 231, 239};
+inline constexpr TextRgb kSelectedNumberInk{240, 244, 250};
 
 // One fixed filename origin for the entire popup. The index is drawn in a
 // separate right-aligned column, so "1.", "10." and "100." never shift names.
@@ -39,7 +57,15 @@ inline int FitWidth(int contentWidth, int availableWidth) {
 }
 
 inline int VisibleRows(int clientHeight) {
-    return std::max(1, (clientHeight - 2 * kPadding) / kRowHeight);
+    const auto metrics = MetricsForHeight(clientHeight);
+    return std::max(1, (clientHeight - 2 * kMinVerticalPadding) / metrics.rowHeight);
+}
+inline int TopPadding(int clientHeight) {
+    return std::max(0, (clientHeight - VisibleRows(clientHeight) *
+                        MetricsForHeight(clientHeight).rowHeight) / 2);
+}
+inline int RowTop(int row, int clientHeight) {
+    return TopPadding(clientHeight) + row * MetricsForHeight(clientHeight).rowHeight;
 }
 inline int MaxScroll(std::size_t count, int clientHeight) {
     return std::max(0, static_cast<int>(count) - VisibleRows(clientHeight));
@@ -60,6 +86,16 @@ inline int EnsureVisible(int scroll, std::size_t selected, std::size_t count, in
     else if (index >= result + rows) result = index - rows + 1;
     return ClampScroll(result, count, clientHeight);
 }
+// Keep the current track visible when the popup shrinks if it was in view
+// before. Deliberate browsing away from the active track remains undisturbed.
+inline int ResizeScroll(int scroll, std::size_t selected, std::size_t count,
+                        int oldHeight, int newHeight) {
+    const int oldFirst = ClampScroll(scroll, count, oldHeight);
+    const int index = static_cast<int>(selected);
+    if (selected < count && index >= oldFirst && index < oldFirst + VisibleRows(oldHeight))
+        return EnsureVisible(scroll, selected, count, newHeight);
+    return ClampScroll(scroll, count, newHeight);
+}
 inline int WheelNotches(int delta, int& remainder) {
     constexpr int kWheelDelta = 120; // Win32 WHEEL_DELTA
     remainder += delta;
@@ -73,9 +109,11 @@ inline int ScrollWheel(int scroll, int notches, std::size_t count, int clientHei
                        count, clientHeight);
 }
 inline int RowAt(int x, int y, int width, int height, int scroll, std::size_t count) {
-    if (x < kPadding || x >= width - kPadding ||
-        y < kPadding || y >= height - kPadding) return -1;
-    const int row = (y - kPadding) / kRowHeight;
+    const int top = TopPadding(height);
+    const auto metrics = MetricsForHeight(height);
+    if (x < kHighlightInset || x >= width - kHighlightInset ||
+        y < top || y >= height) return -1;
+    const int row = (y - top) / metrics.rowHeight;
     if (row >= VisibleRows(height)) return -1;
     const int index = scroll + row;
     return index >= 0 && static_cast<std::size_t>(index) < count ? index : -1;

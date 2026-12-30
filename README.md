@@ -37,7 +37,7 @@ ModS3MPlayer brings 16 replay-engine families together in a lightweight C/C++ ap
 
 Unlike a player with a single fixed decoder, ModS3MPlayer lets you select alternative compatible replay engines and compare their playback behavior and sound without converting the original music file.
 
-> **Project status:** Version 1.4.0 — release candidate prepared from the final UADE replayer integration. Native Windows release builds, runtime checks and third-party redistribution clearance are required before publication. See [release checklist](docs/releases/RELEASE_CHECKLIST.md) and [License and credits](#license-and-credits).
+> **Project status:** Version 1.4.1 — maintenance release candidate with automatic configuration and playlist-source restoration and the FFT long-run cursor fix. Native Windows release builds, runtime checks and third-party redistribution clearance are required before publication. See [release checklist](docs/releases/RELEASE_CHECKLIST.md) and [License and credits](#license-and-credits).
 
 [Features](#key-features) · [Replay engines](#replay-engines) · [Audio and DSP](#audio-architecture) · [Screenshots](#screenshots) · [Documentation](#documentation) · [Build](#build-from-source)
 
@@ -55,7 +55,7 @@ Portable Windows x64 and x86 packages and, when cleared for redistribution, an e
 - **DSP suite:** 10-band equalizer, independent preamp, Crystalizer and Bauer BS2B headphone crossfeed.
 - **Visualization:** up to four waveform groups or a 28-band logarithmic FFT spectrum with 44 color profiles in an interactive 11 × 4 palette.
 - **Eight UI themes**, adjustable transparency and 50%, 70% or 100% window scaling.
-- **Portable configuration:** explicitly save and restore audio, DSP and interface preferences beside the executable.
+- **Portable configuration:** save audio, DSP and interface preferences beside the executable; restore them automatically at startup or manually; rebuild the last playlist from saved folder/ZIP sources.
 - **Playback convenience:** drag-and-drop, playlists of up to 5,000 tracks, subsongs and detailed metadata where supported.
 - **Archive support:** ZIP and supported LHA/LZH entries in memory, including one LHA/LZH nesting level inside ZIP.
 - **Native Windows application:** replay libraries are integrated into the solution; no separate codec plug-in DLLs are required.
@@ -107,7 +107,7 @@ Five SID replay engines provide different emulation approaches: classic Sidplay,
 | MSX and other computers | KSS, AY and supported GME formats |
 | Consoles and sound logs | NSF, NSFE, SPC, GBS, HES, GYM, VGM, VGZ, S98, DRO |
 
-UADE recognizes **175 replayer names and 375 distinct filename identifiers** in version 1.4.0. These identifiers are not 375 independently verified music formats. MikMod includes 20 active loaders; UNI/APUN are exclusive to MikMod in this build. Compatibility depends on the file variant and content detection.
+UADE recognizes **175 replayer names and 375 distinct filename identifiers** since version 1.4.0. These identifiers are not 375 independently verified music formats. MikMod includes 20 active loaders; UNI/APUN are exclusive to MikMod in this build. Compatibility depends on the file variant and content detection.
 
 For the complete format matrix see the [technical reference manuals](#documentation). SC68 is the default for Atari SC68 containers; AtariAudio retains priority for compatible native SNDH/SND files, with SC68 as an alternative. Pure Amiga SC68 containers are not supported; mixed containers expose only Atari tracks.
 
@@ -192,14 +192,14 @@ Effects are neutral or disabled by default. The former StereoWidener is no longe
 | Visualization — left click | Toggle waveform and FFT spectrum views |
 | Spectrum — right click | Hold the right mouse button, move to a color in the 11 × 4 palette and release to select; Esc or release outside cancels |
 | Double-click free window area | Cycle the 50%, 70% and 100% interface scales |
-| Playlist counter | Open the playlist window |
+| Playlist counter | Open the compact right-side playlist (7/9/11 visible rows at 50/70/100%) |
 | Close button — right click | Minimize while playback continues |
 
 The main progress bar displays playback time; seeking is not implemented.
 
 ### Portable configuration and themes
 
-The `Read Config` and `Write Config` buttons use `ModS3MPlayer.conf` in the executable's directory. Loading and saving are explicit operations: configuration is not automatically loaded on startup or saved on exit. Playlists, file paths and playback positions are not saved in this file.
+The `Read Config` and `Write Config` buttons use `ModS3MPlayer.conf` in the executable's directory. Since 1.4.1, the player automatically loads and applies an existing file at startup, before opening audio or playing a command-line track. A missing file leaves the defaults in place without a warning; an invalid or unreadable file produces a warning and leaves the defaults unchanged. Manual loading and saving remain available. On clean exit, the player automatically saves only the current playlist’s original folder and ZIP paths (not individual songs, nested archives, current track or playback position). Next startup rebuilds the playlist from those sources, with playback stopped. An explicit command-line input takes precedence. Missing sources are skipped and retained for a future launch. Other preferences are still saved manually; the exit update preserves previously saved preferences.
 
 Eight available themes: Flat Glas (default), Arctic Blue, Aqua Mint, Amiga Workbench, Graphite, Champagne, Emerald Glass and Slate Violet. The Amiga Workbench palette is inspired by the classic blue, white, black and orange interface; it is not an exact Workbench reproduction. FFT palettes remain independent.
 
@@ -232,7 +232,7 @@ The following 35-page technical reference manuals describe replay engines, forma
 | English | [Codec and Format Overview (PDF)](docs/ModS3MPlayer_Reference_EN.pdf) |
 | Deutsch | [Codec- und Formatübersicht (PDF)](docs/ModS3MPlayer_Reference_DE.pdf) |
 
-The manuals cover version 1.4.0, including SC68, Frodo, the UADE 3.05 replayer library on our enhanced 2.13 core, native Float32 / full 8× UADE rendering, automatic codec fallback and 44 FFT colors. See [v1.4.0 release notes](docs/releases/v1.4.0.md) and [changelog](CHANGELOG.md). Historical test reports are retained as such.
+The manuals cover version 1.4.0, including SC68, Frodo, the UADE 3.05 replayer library on our enhanced 2.13 core, native Float32 / full 8× UADE rendering, automatic codec fallback and 44 FFT colors. For the 1.4.1 startup configuration, playlist restoration and FFT maintenance changes, see [v1.4.1 release notes](docs/releases/v1.4.1.md) and the [changelog](CHANGELOG.md). The PDF manuals and historical test reports are retained from 1.4.0.
 
 Additional development notes in the source tree: [DSP Suite](docs/development/DSP_SUITE_UPDATE.md), [DSP control ranges](docs/development/DSP_CONTROLS_RANGE_UPDATE.md), [Float32 audio](docs/development/AUDIO_FLOAT32_UPDATE.md) and [MikMod integration](docs/development/MIKMOD_INTEGRATION.md). Older StereoWidener notes are historical only.
 
@@ -332,4 +332,4 @@ https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
 ---
 
-**Deutsch:** ModS3MPlayer ist ein kompakter nativer Windows-Player für Tracker-Musik, Chiptunes und klassische Computer-Musikformate. Er integriert 16 Replay-Engine-Familien, elf native Float32-Decoder, Blackman/SoXR-Resampling, eine DSP-Suite und acht GUI-Farbprofile. Die vollständige [deutsche technische Dokumentation](docs/ModS3MPlayer_Reference_DE.pdf) beschreibt Formate, Audiotechnik und bekannte Einschränkungen. Version 1.4.0 ist als Release-Kandidat vorbereitet; die öffentliche Freigabe von Quellcode und EXE steht noch unter dem Vorbehalt der Fremdlizenzprüfung.
+**Deutsch:** ModS3MPlayer ist ein kompakter nativer Windows-Player für Tracker-Musik, Chiptunes und klassische Computer-Musikformate. Er integriert 16 Replay-Engine-Familien, elf native Float32-Decoder, Blackman/SoXR-Resampling, eine DSP-Suite und acht GUI-Farbprofile. Die vollständige [deutsche technische Dokumentation](docs/ModS3MPlayer_Reference_DE.pdf) beschreibt Formate, Audiotechnik und bekannte Einschränkungen. Version 1.4.1 lädt die gespeicherte Konfiguration beim Start und enthält die FFT-Langzeitkorrektur. Sie ist als Release-Kandidat vorbereitet; die öffentliche Freigabe von Quellcode und EXE steht noch unter dem Vorbehalt der Fremdlizenzprüfung.

@@ -1,5 +1,7 @@
 # Portable player configuration (2026-11-29)
 
+> Historical 1.4.0 behavior below: as of 1.4.1, loading is automatic on startup. See [startup config update](STARTUP_CONFIG_UPDATE.md). Manual read/write and the file format are unchanged.
+
 Base: `ModS3MPlayer_VS2022_Intern_FC_Memory_Leak_Fix.zip`.
 
 ## Controls

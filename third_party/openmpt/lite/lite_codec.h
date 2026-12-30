@@ -14,6 +14,7 @@ OpenMPTLiteModule *OpenMPTLiteCreateXM(const void *data, size_t size, uint32_t m
 OpenMPTLiteModule *OpenMPTLiteCreateTracker(const void *data, size_t size, uint32_t mixerRate);
 OpenMPTLiteModule *OpenMPTLiteCreateExtended(const void *data, size_t size, uint32_t mixerRate);
 unsigned OpenMPTLiteChannels(const OpenMPTLiteModule *module);
+int OpenMPTLiteHasOPL(const OpenMPTLiteModule *module);
 void OpenMPTLiteDescribe(const OpenMPTLiteModule *module, void *context, void (*emit)(void*,unsigned,const wchar_t*));
 size_t OpenMPTLiteRender(OpenMPTLiteModule *module, int16_t *outInterleavedStereo, size_t frames);
 // PCM audio stays stereo. Optional fourVoices gets 4 interleaved, unprocessed

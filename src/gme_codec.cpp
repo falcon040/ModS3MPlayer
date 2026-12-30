@@ -4,6 +4,8 @@
 #include "configurable_downsampler.h"
 #include "zip_memory.h"
 #include "../third_party/libgme/gme/gme.h"
+#include "../third_party/libgme/gme/Nsf_Emu.h"
+#include "../third_party/libgme/gme/Kss_Emu.h"
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -34,6 +36,42 @@ struct GmeInput {
         return e;
     }
 };
+// The loaded emulator type is authoritative. Expansion chips are taken from
+// the validated emulator header, not guessed from a file extension.
+void DescribeHardware(const GmeInput& in, Music_Emu* e, GmeTrackInfo& out) {
+    const auto type=gme_type(e);
+    if(type==gme_ay_type){out.system=L"ZX Spectrum / Amstrad CPC";out.soundChips=L"AY-3-891x PSG / beeper capable";}
+    else if(type==gme_gbs_type)out.soundChips=L"Game Boy APU";
+    else if(type==gme_gym_type)out.soundChips=L"YM2612 / SN76489";
+    else if(type==gme_hes_type)out.soundChips=L"HuC6280 PSG";
+    else if(type==gme_spc_type)out.soundChips=L"S-DSP (SPC700 audio)";
+    else if(type==gme_sap_type)out.soundChips=out.voices==8?L"2x POKEY":L"POKEY";
+    else if(type==gme_nsf_type||type==gme_nsfe_type) {
+        const auto& h=static_cast<const Nsf_Emu*>(e)->header();
+        out.soundChips=L"NES APU (2A03/2A07)";
+#if !defined(NSF_EMU_APU_ONLY) || !NSF_EMU_APU_ONLY
+        const wchar_t* names[]={L"VRC6",L"VRC7",L"FDS",L"MMC5",L"N163",L"FME7"};
+        for(unsigned n=0;n<6;++n)if(h.chip_flags&(1u<<n))out.soundChips+=L" / "+std::wstring(names[n]);
+#endif
+        // The core may clear speed_flags after resolving the region. Do not infer it from that field here.
+    } else if(type==gme_kss_type) {
+        const auto flags=static_cast<const Kss_Emu*>(e)->header().device_flags;
+        out.system=(flags&2)?L"Sega / KSS":L"MSX";
+        out.soundChips=L"AY PSG";
+        if(!(flags&4))out.soundChips+=L" / SCC";
+        if(flags&2)out.soundChips+=L" / SN76489";
+        else {if(flags&1)out.soundChips+=L" / YM2413";if(flags&8)out.soundChips+=L" / Y8950";}
+    } else if(type==gme_vgm_type||type==gme_vgz_type) {
+        const auto& b=*in.data;
+        const auto le=[&](size_t o)->uint32_t {return o<=b.size()&&b.size()-o>=4?uint32_t(b[o])|(uint32_t(b[o+1])<<8)|(uint32_t(b[o+2])<<16)|(uint32_t(b[o+3])<<24):0;};
+        const auto version=le(8), ym2413=le(16), ym2612=le(44);
+        out.system=L"Soundchip log / system unknown";
+        out.soundChips=L"SN76489";
+        if(version<0x110&&ym2413)out.soundChips+=L" / FM (legacy log)";
+        else if(ym2612)out.soundChips+=L" / YM2612";
+        else if(ym2413)out.soundChips+=L" / YM2413";
+    }
+}
 bool Start(Music_Emu* e,int track) {
     gme_set_autoload_playback_limit(e,0);gme_ignore_silence(e,1);
     return !gme_start_track(e,track);
@@ -92,6 +130,7 @@ unsigned Length(const gme_info_t& i){return unsigned(std::clamp(i.play_length>0?
 bool ReadGmeInfoMemory(const std::vector<uint8_t>& b,const std::wstring& name,GmeTrackInfo& out){
     GmeInput input;if(!input.Load(b,name))return false;auto e=input.Open(44100);if(!e)return false;const int count=gme_track_count(e.get());if(count<=0||count>65535)return false;
     out={};out.songs=unsigned(count);out.voices=unsigned(std::max(0,gme_voice_count(e.get())));out.format=Wide(gme_type_extension(gme_type(e.get())));out.system=Wide(gme_type_system(gme_type(e.get())));
+    DescribeHardware(input,e.get(),out);
     auto info=Track(e.get(),0);if(info){out.title=Wide(*info->song?info->song:info->game);for(auto v:{std::make_pair(L"Spiel: ",info->game),std::make_pair(L"Titel: ",info->song),std::make_pair(L"Autor: ",info->author),std::make_pair(L"Copyright: ",info->copyright),std::make_pair(L"Kommentar: ",info->comment)})if(v.second&&*v.second)out.metadata.push_back(v.first+Wide(v.second));}
     out.metadata.insert(out.metadata.begin(),{L"Decoder: Game Music Emu 0.6.5",L"System: "+out.system,L"Format: "+out.format,L"Subtunes: "+std::to_wstring(count),L"Waveforms: bis zu 4 getrennte Stimmgruppen"});
     if(const char* w=gme_warning(e.get()))out.metadata.push_back(L"GME-Hinweis: "+Wide(w));

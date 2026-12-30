@@ -87,6 +87,7 @@ public:
     static constexpr unsigned kStartQueueBlocks = 2;
 
 private:
+    friend struct WaveOutSinkLongRunTest; // deterministic long-run regression
     struct Packet {
         std::array<float, kFramesPerBlock * 2> data{};
         unsigned frames = 0;
@@ -121,9 +122,8 @@ private:
     uint64_t submittedFrames_ = 0;
     uint64_t completedFrames_ = 0;
     uint64_t deviceFramesSubmitted_ = 0; // continuous, including idle PCM
-    mutable uint64_t deviceFramesPlayed_ = 0;
-    mutable uint32_t deviceLastRawFrame_ = 0;
-    mutable bool devicePositionKnown_ = false;
+    uint64_t deviceFramesCompleted_ = 0; // confirmed by WHDR_DONE, including idle PCM
+    mutable uint64_t deviceFramesPlayed_ = 0; // monotonic, bounded by the device queue
     std::atomic<int> stereoMonoPercent_{50};
     audio_dsp::Settings dspSettings_{}; // mutex_ only
     audio_dsp::Processor dsp_; // pump / mutex_ only

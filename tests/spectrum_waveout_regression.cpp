@@ -15,6 +15,7 @@ struct FakeWaveOut {
     uint64_t submitted=0, played=0;
     unsigned musicBlocks=0;
 };
+static bool failPosition = false;
 HANDLE CreateEventW(void*, BOOL, BOOL, const wchar_t*) { return new int(0); }
 BOOL CloseHandle(HANDLE h) { delete static_cast<int*>(h); return 1; }
 BOOL SetEvent(HANDLE) { return 1; }
@@ -27,7 +28,7 @@ MMRESULT waveOutReset(HWAVEOUT){return 0;}
 MMRESULT waveOutPrepareHeader(HWAVEOUT, WAVEHDR* h,UINT){h->dwFlags&=~WHDR_DONE;return 0;}
 MMRESULT waveOutUnprepareHeader(HWAVEOUT,WAVEHDR*,UINT){return 0;}
 MMRESULT waveOutGetErrorTextW(MMRESULT,wchar_t* p,UINT){std::wcscpy(p,L"mock");return 0;}
-MMRESULT waveOutGetPosition(HWAVEOUT d,MMTIME* p,UINT){p->wType=TIME_SAMPLES;p->u.sample=static_cast<DWORD>(d->played);return 0;}
+MMRESULT waveOutGetPosition(HWAVEOUT d,MMTIME* p,UINT){if(failPosition)return 1;p->wType=TIME_SAMPLES;p->u.sample=static_cast<DWORD>(d->played);return 0;}
 MMRESULT waveOutWrite(HWAVEOUT d,WAVEHDR* h,UINT){
     const unsigned stride=d->fmt.nBlockAlign;
     const unsigned frames=h->dwBufferLength/stride;
@@ -58,7 +59,13 @@ int main(){
             data[2*i]=v;data[2*i+1]=-v*.5f;
         }
         assert(sink.WriteFloat(data.data(),2048));assert(sink.WriteFloat(data.data()+4096,2048));assert(sink.Drain());
+        // The pump's completed-header position must be sufficient even before
+        // the first successful WinMM cursor query (future idle blocks excluded).
+        failPosition=true;
+        const auto fallback=sink.GetSpectrumSnapshot();
+        failPosition=false;
         auto snap=sink.GetSpectrumSnapshot();assert(snap.valid&&snap.rate==rate);
+        assert(fallback.valid&&fallback.stereo==snap.stereo);
         stereo_mono_mix::ApplyFloat(data.data(),spectrum::kFftSize,50);
         for(size_t i=0;i<data.size();++i){
             float want=data[i]*(80.f/100.f);

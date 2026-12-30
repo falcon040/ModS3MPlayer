@@ -59,6 +59,16 @@ MMRESULT waveOutWrite(HWAVEOUT d,WAVEHDR* h,UINT){
 }
 int main(){
     static_assert(AudioSettings{}.sampleRate==44100 && AudioSettings{}.outputBits==16 && AudioSettings{}.oversampling==4);
+    // Startup config is applied before opening any endpoint: only the saved
+    // output format may be opened, with no transient 44.1 kHz PCM16 device.
+    {
+        WaveOutSink boot;std::wstring startupError;
+        assert(boot.Reconfigure({48000,8,32},startupError));
+        assert(boot.IsOpen() && opened.size()==1);
+        assert(opened.back().nSamplesPerSec==48000 && opened.back().wBitsPerSample==32);
+        assert(boot.Settings().oversampling==8);
+        boot.Close();opened.clear();
+    }
     WaveOutSink sink;std::wstring error;assert(sink.Open(error));assert(sink.IsOpen());assert(opened.size()==1 && opened.back().wBitsPerSample==16);
     // Exercise all requested output combinations, including no reopen for OS-only change.
     for(unsigned rate:{44100u,48000u})for(unsigned bits:{16u,32u}){

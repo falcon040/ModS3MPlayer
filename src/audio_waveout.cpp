@@ -98,11 +98,9 @@ bool WaveOutSink::Reconfigure(AudioSettings requested, std::wstring& error) {
             trackActive_ = false;
             generation_ = 0;
             writtenFrames_ = submittedFrames_ = completedFrames_ = 0;
-            deviceFramesSubmitted_ = deviceFramesPlayed_ = 0;
+            deviceFramesSubmitted_ = deviceFramesCompleted_ = deviceFramesPlayed_ = 0;
             spectrumHistory_.Reset(0);
             dsp_.Reset();
-            deviceLastRawFrame_ = 0;
-            devicePositionKnown_ = false;
             channelFramesWritten_ = 0;
             visualGains_.fill(1.0f);
             pending_.clear();
@@ -222,9 +220,15 @@ void WaveOutSink::Pump() {
             for (auto& block : buffers_) {
                 if (block.prepared) {
                     if (!(block.header.dwFlags & WHDR_DONE)) continue;
+                    const uint64_t deviceFrameEnd = block.deviceFrameStart +
+                        block.header.dwBufferLength / settings_.OutputFrameBytes();
                     if (waveOutUnprepareHeader(output_, &block.header, sizeof(WAVEHDR)) !=
                         MMSYSERR_NOERROR) continue;
                     block.prepared = false;
+                    // Independent of GUI visibility, track changes and WinMM's
+                    // 32-bit cursor: a completed buffer is an absolute device
+                    // position, including idle audio.
+                    deviceFramesCompleted_ = std::max(deviceFramesCompleted_, deviceFrameEnd);
                     didWork = true;
                     if (block.generation == generation_ && block.songFrames)
                         completedFrames_ = std::max(completedFrames_,
@@ -433,45 +437,88 @@ std::wstring WaveOutSink::LastError() const {
     return lastError_;
 }
 
+namespace {
+constexpr uint64_t kCursorPeriod = uint64_t{1} << 32;
+
+// Map a wrapping position to the only possible value in the known queue
+// interval. Unlike a delta accumulator this also works on the first read
+// after any number of wraps, or after a skipped/invalid position report.
+bool ResolveDevicePosition(uint64_t raw, uint64_t period, uint64_t first,
+                           uint64_t last, uint64_t& position) noexcept {
+    if (raw >= period || first > last) return false;
+    const uint64_t remainder = first % period;
+    const uint64_t delta = raw >= remainder ? raw - remainder
+                                          : period - remainder + raw;
+    if (delta > last - first) return false;
+    position = first + delta;
+    return true;
+}
+}
+
 void WaveOutSink::ReadDevicePositionLocked() const {
     if (!output_) return;
+
+    // At most six device blocks can be outstanding, regardless of software
+    // FIFO size. Completed headers provide a tighter independent lower bound.
+    constexpr uint64_t maxQueued = uint64_t{kBufferCount} * kFramesPerBlock;
+    static_assert(spectrum::kHistoryFrames >= maxQueued + spectrum::kFftSize,
+                  "FFT history must hold all queued frames and one played window");
+    const uint64_t last = deviceFramesSubmitted_;
+    const uint64_t first = std::min(last, std::max(deviceFramesCompleted_,
+        last > maxQueued ? last - maxQueued : uint64_t{0}));
+    // If the driver fails, returns an unsupported type or gives a position
+    // inconsistent with the queue, use only confirmed/conservatively played
+    // frames. Never feed unplayed PCM to the FFT or let the cursor go stale.
+    uint64_t played = first;
+    uint64_t resolved = 0;
+    const uint64_t frameBytes = settings_.OutputFrameBytes();
+
     MMTIME cursor{};
     cursor.wType = TIME_SAMPLES;
-    if (waveOutGetPosition(output_, &cursor, sizeof(cursor)) != MMSYSERR_NOERROR) return;
-    uint32_t raw = 0;
-    uint32_t mask = UINT32_MAX;
-    switch (cursor.wType) {
-    case TIME_SAMPLES: raw = static_cast<uint32_t>(cursor.u.sample); break;
-    case TIME_MS:      raw = static_cast<uint32_t>(static_cast<uint64_t>(cursor.u.ms) * settings_.sampleRate / 1000); break;
-    case TIME_BYTES:   // 32-bit byte counter wraps earlier than a frame counter.
-        mask = UINT32_MAX / settings_.OutputFrameBytes();
-        raw = static_cast<uint32_t>(cursor.u.cb) / settings_.OutputFrameBytes();
-        break;
-    default: return;
+    if (waveOutGetPosition(output_, &cursor, sizeof(cursor)) == MMSYSERR_NOERROR) {
+        switch (cursor.wType) {
+        case TIME_SAMPLES: {
+            const uint64_t raw = static_cast<uint32_t>(cursor.u.sample);
+            // Prefer a genuine 32-bit sample counter. Some drivers can
+            // expose samples derived from a wrapping byte counter instead.
+            if (ResolveDevicePosition(raw, kCursorPeriod, first, last, resolved) ||
+                ResolveDevicePosition(raw, kCursorPeriod / frameBytes, first, last, resolved))
+                played = resolved;
+            break;
+        }
+        case TIME_BYTES:
+            if (ResolveDevicePosition(static_cast<uint32_t>(cursor.u.cb) / frameBytes,
+                                      kCursorPeriod / frameBytes, first, last, resolved))
+                played = resolved;
+            break;
+        case TIME_MS: {
+            // Recover the epoch in milliseconds BEFORE converting to frames.
+            // Converting the wrapped raw milliseconds to uint32_t frames loses
+            // the actual millisecond wrap period (especially at 44.1 kHz).
+            const uint64_t rate = settings_.sampleRate;
+            const uint64_t firstMs = first * 1000 / rate;
+            const uint64_t lastMs = (last * 1000 + rate - 1) / rate;
+            if (ResolveDevicePosition(static_cast<uint32_t>(cursor.u.ms),
+                                      kCursorPeriod, firstMs, lastMs, resolved))
+                played = std::clamp(resolved * rate / 1000, first, last);
+            break;
+        }
+        default: break;
+        }
     }
-    if (!devicePositionKnown_) {
-        deviceLastRawFrame_ = raw;
-        deviceFramesPlayed_ = raw;
-        devicePositionKnown_ = true;
-    } else {
-        const uint32_t delta = (raw - deviceLastRawFrame_) & mask;
-        if (delta <= mask / 2) deviceFramesPlayed_ += delta;
-        deviceLastRawFrame_ = raw;
-    }
+    deviceFramesPlayed_ = std::clamp(std::max(deviceFramesPlayed_, played), first, last);
 }
 
 bool WaveOutSink::WaveOutFramePositionLocked(uint64_t& frames) const {
     if (!output_ || cancelled_ || !trackActive_) return false;
     ReadDevicePositionLocked();
     uint64_t played = completedFrames_;
-    if (devicePositionKnown_) {
-        for (const auto& block : buffers_) {
-            if (!block.prepared || !block.songFrames || block.generation != generation_) continue;
-            if (deviceFramesPlayed_ <= block.deviceFrameStart) continue;
-            const uint64_t advanced = std::min<uint64_t>(block.songFrames,
-                deviceFramesPlayed_ - block.deviceFrameStart);
-            played = std::max(played, block.songFrameStart + advanced);
-        }
+    for (const auto& block : buffers_) {
+        if (!block.prepared || !block.songFrames || block.generation != generation_) continue;
+        if (deviceFramesPlayed_ <= block.deviceFrameStart) continue;
+        const uint64_t advanced = std::min<uint64_t>(block.songFrames,
+            deviceFramesPlayed_ - block.deviceFrameStart);
+        played = std::max(played, block.songFrameStart + advanced);
     }
     frames = std::min(played, writtenFrames_);
     return true;
@@ -560,7 +607,6 @@ spectrum::Snapshot WaveOutSink::GetSpectrumSnapshot() const {
     std::lock_guard<std::mutex> lock(mutex_);
     if (!output_ || deviceFailed_ || cancelled_ || paused_ || !trackActive_) return {};
     ReadDevicePositionLocked();
-    if (!devicePositionKnown_) return {};
     return spectrumHistory_.Read(deviceFramesPlayed_, deviceFramesSubmitted_,
                                  settings_.sampleRate, settings_.OutputFrameBytes());
 }

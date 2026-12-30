@@ -53,6 +53,9 @@ bool GetInfo(sc68_t* s,Sc68TrackInfo& info){
         if(sc68_play(s,i,1)!=0)continue;
         const int ms=sc68_cntl(s,SC68_GET_TRKLEN,i);
         info.tracks.push_back(i);info.durations.push_back(ms>0?ms/1000.0:0.0);
+        info.systems.push_back(m.trk.ste?L"Atari STE":m.trk.ym?L"Atari ST":L"Atari ST/STE");
+        info.soundChips.push_back(m.trk.ym?(m.trk.ste?L"YM2149 / STE DMA capable":L"YM2149"):m.trk.ste?L"STE hardware / YM2149 capable":L"YM2149 / STE DMA capable");
+        info.replayers.push_back(Wide(m.replay));
         if(info.tracks.size()==1||unsigned(i)==def.dsk.track){info.defaultSong=unsigned(info.tracks.size());info.title=Wide(m.title);info.author=Wide(m.artist);info.format=Wide(m.format);info.replay=Wide(m.replay);}
     }
     info.songs=unsigned(info.tracks.size());if(info.format.empty())info.format=L"SC68 / SNDH";

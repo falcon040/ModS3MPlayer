@@ -186,6 +186,7 @@ extern "C" OpenMPTLiteModule *OpenMPTLiteCreateExtended(const void *data, size_t
     return OpenMPTLiteCreateTyped(data,size,rate,OpenMPTLiteFormat::Extended);
 }
 extern "C" unsigned OpenMPTLiteChannels(const OpenMPTLiteModule *module) { return module ? module->snd.GetNumChannels() : 0; }
+extern "C" int OpenMPTLiteHasOPL(const OpenMPTLiteModule *module) { return module && module->snd.m_opl ? 1 : 0; }
 extern "C" void OpenMPTLiteDescribe(const OpenMPTLiteModule *module, void *context, void (*emit)(void*,unsigned,const wchar_t*)) {
     if (!module || !emit) return;
     const auto &snd=module->snd;

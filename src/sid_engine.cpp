@@ -245,6 +245,7 @@ bool ReadSidSubsongInfo(const std::wstring& path, SidSubsongInfo& out) {
     out.count = static_cast<uint16_t>(info.songs);
     out.startSong = static_cast<uint16_t>(info.startSong);
     out.frodoModel = FrodoModel(info);
+    out.ntsc = info.clock == SIDTUNE_CLOCK_NTSC;
     return true;
 }
 
@@ -450,6 +451,7 @@ bool ReadSidSubsongInfoMemory(const std::vector<uint8_t>& bytes,
     out.count = static_cast<uint16_t>(info.songs);
     out.startSong = static_cast<uint16_t>(info.startSong);
     out.frodoModel = FrodoModel(info);
+    out.ntsc = info.clock == SIDTUNE_CLOCK_NTSC;
     return true;
 }
 

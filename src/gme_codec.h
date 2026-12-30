@@ -5,7 +5,7 @@
 #include <vector>
 class WaveOutSink;
 struct GmeTrackInfo {
-    std::wstring title, format, system;
+    std::wstring title, format, system, soundChips;
     unsigned songs=0, voices=0;
     std::vector<unsigned> lengths;
     std::vector<std::wstring> metadata;
